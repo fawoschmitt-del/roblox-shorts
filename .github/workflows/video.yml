@@ -2,7 +2,7 @@ name: Taegliches Video
 
 on:
   schedule:
-    - cron: '0 12 * * *'        # 12:00 UTC = 13:00 Uhr deutscher Winterzeit
+    - cron: '0 9 * * *'         # 09:00 UTC = 10:00 Uhr Winterzeit; fertig ca. 13 Uhr, Post 14:30
   workflow_dispatch:
     inputs:
       test:
@@ -73,6 +73,8 @@ jobs:
   schnitt:
     needs: [stimme, bilder]
     runs-on: ubuntu-latest
+    env:
+      BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -94,6 +96,17 @@ jobs:
             arbeit/beschreibung.txt
             arbeit/kontrolle.png
           retention-days: 30
+      - name: Video oeffentlich ablegen und in Buffer einplanen
+        if: ${{ !inputs.test && env.BUFFER_KEY != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_KANAL: 6b0812448541f09ecbadfd9e
+          TT_KANAL: 6b07ebca8541f09ecbac83e4
+          UHRZEIT: '14:30'
+        run: |
+          TAG="video-${{ needs.stimme.outputs.id }}"
+          gh release create "$TAG" arbeit/video.mp4 --title "$TAG" --notes-file arbeit/beschreibung.txt
+          python3 cloud/buffer.py "https://github.com/${{ github.repository }}/releases/download/$TAG/video.mp4" arbeit/beschreibung.txt
       - name: Vorrat weiterzaehlen
         if: ${{ !inputs.test }}
         run: |
