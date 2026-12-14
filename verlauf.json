@@ -1,4 +1,5 @@
 [
   {"datum": "2026-12-12", "id": "every_lie_makes_you_taller", "titel": "Every Lie Makes You Taller", "regel": "Jede Lüge macht einen Zoll größer", "orte": ["strasse", "court", "klasse", "flur", "damm", "rohr", "zimmer"], "hochgeladen": false},
-  {"datum": "2026-12-13", "id": "test_lachen", "titel": "Laughing Makes You Shrink", "regel": "Wer jemanden auslacht, schrumpft", "orte": ["flur", "klasse", "court", "zimmer"], "hochgeladen": false}
+  {"datum": "2026-12-13", "id": "test_lachen", "titel": "Laughing Makes You Shrink", "regel": "Wer jemanden auslacht, schrumpft", "orte": ["flur", "klasse", "court", "zimmer"], "hochgeladen": false},
+  {"datum": "2026-12-14", "id": "2026-12-14_gifts_make_you_taller", "titel": "Every Gift You Give Makes You Taller", "regel": "In this town, every gift you give makes you taller. Max had nothing to give... or did he?", "orte": ["strasse", "zimmer"], "hochgeladen": false}
 ]
