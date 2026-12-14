@@ -10,7 +10,7 @@ Szene-Felder: `size` überschreibt Größen in dieser Szene (`{"chad": 0.35, "cr
   "title": "Every Lie Makes You Taller",
   "description": "Kurze Beschreibung fürs Hochladen.",
   "hashtags": ["#roblox", "#robloxstory", "#shorts"],
-  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "narrator": {"voice": "am_puck", "speed": 1.15},
   "cast": {
     "inch": {"name": "Inch", "voice": "af_bella", "speed": 1.15, "pitch": 1.15,
              "look": {"skin": "yellow", "shirt": "red", "pants": "grey", "shoes": "white",
@@ -57,7 +57,7 @@ Bleibend (gelten bis Szenenende): `grow` (+Beine), `shrink`, `walk` / `run` (lä
 - **scale**: Größe (Kind 0.5–0.7, Erwachsener 1.0), **head**: Kopfgröße, **face**: `smile` oder `flat`
 
 ## Stimmen (Kokoro)
-Erzähler fest: `am_puck`, speed 1.3.
+Erzähler fest: `am_puck`, speed 1.15 (Pausen zwischen Sätzen macht stimmen.py).
 Männer: `am_michael am_fenrir am_eric am_liam am_onyx am_echo bm_george bm_lewis`
 Frauen: `af_heart af_bella af_nicole af_sarah af_sky bf_emma bf_isabella`
 Kinder: Frauenstimme mit `"pitch": 1.15`–`1.25` (höher und schneller).
@@ -65,4 +65,4 @@ Kinder: Frauenstimme mit `"pitch": 1.15`–`1.25` (höher und schneller).
 ## Gute Geschichten (Stil wie @Gneef)
 - Erster Satz = Haken mit einer verrückten Regel/Welt („In this town, every lie makes you taller“).
 - Kleiner Held, Problem, Wendung, Held gewinnt durch genau seine Schwäche, kurzer witziger oder rührender Schluss.
-- 12–22 Beats, Sätze kurz. Figuren sprechen 3–6 Mal. Jeden Tag andere Regel, andere Orte, andere Figuren.
+- 18–26 Beats, Sätze kurz. Ziel: über 1 Minute (TikTok zahlt nur ab 1 Minute), also 180–220 Wörter in 4 Szenen. Figuren sprechen 3–6 Mal. Jeden Tag andere Regel, andere Orte, andere Figuren.

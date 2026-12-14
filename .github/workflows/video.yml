@@ -2,8 +2,8 @@ name: Taegliches Video
 
 on:
   schedule:
-    - cron: '0 9 * * *'         # 09:00 UTC = 10:00 Uhr Winterzeit; fertig ca. 13 Uhr, Post 14:30
-    - cron: '0 13 * * *'        # 13:00 UTC = 14:00 Uhr; fertig ca. 17 Uhr, Post 19:00
+    - cron: '0 5 * * *'         # 05:00 UTC = 06:00 Uhr; Videos jetzt >1 min, fertig ca. 11 Uhr, Post 14:30
+    - cron: '0 10 * * *'        # 10:00 UTC = 11:00 Uhr; fertig ca. 16 Uhr, Post 19:00
   workflow_dispatch:
     inputs:
       test:
@@ -103,7 +103,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           YT_KANAL: 6b0812448541f09ecbadfd9e
           TT_KANAL: 6b07ebca8541f09ecbac83e4
-          UHRZEIT: ${{ github.event.schedule == '0 13 * * *' && '19:00' || '14:30' }}
+          UHRZEIT: ${{ github.event.schedule == '0 10 * * *' && '19:00' || '14:30' }}
         run: |
           TAG="video-${{ needs.stimme.outputs.id }}"
           gh release create "$TAG" arbeit/video.mp4 --title "$TAG" --notes-file arbeit/beschreibung.txt

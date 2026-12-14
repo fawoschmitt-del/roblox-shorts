@@ -1,38 +1,305 @@
 {
-  "title": "Forget Please, Lose Your Voice",
-  "description": "In this town, if you forget to say please, you lose your voice. Rex never says please.",
-  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
-  "narrator": {"voice": "am_puck", "speed": 1.3},
-  "cast": {
-    "rex": {"name": "Rex", "voice": "am_liam", "speed": 1.1, "pitch": 1.15,
-            "look": {"skin": "yellow", "shirt": "black", "pants": "grey", "shoes": "red", "hair": "red", "style": "messy", "scale": 0.6, "head": 1.2, "face": "flat"}},
-    "cashier": {"name": "Cashier", "voice": "af_nicole", "speed": 1.1,
-                "look": {"skin": "tan", "shirt": "blue", "pants": "navy", "shoes": "black", "hair": "black", "style": "bun", "scale": 1.0, "extras": ["apron"]}},
-    "lucy": {"name": "Lucy", "voice": "af_bella", "speed": 1.1, "pitch": 1.2,
-             "look": {"skin": "dark", "shirt": "pink", "pants": "white", "shoes": "pink", "hair": "black", "style": "long", "scale": 0.6, "head": 1.2, "face": "smile"}}
+ "title": "Forget Please, Lose Your Voice",
+ "description": "In this town, if you forget to say please, you lose your voice. Rex never says please.",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#animation",
+  "#shorts"
+ ],
+ "narrator": {
+  "voice": "am_puck",
+  "speed": 1.15
+ },
+ "cast": {
+  "rex": {
+   "name": "Rex",
+   "voice": "am_liam",
+   "speed": 1.1,
+   "pitch": 1.15,
+   "look": {
+    "skin": "yellow",
+    "shirt": "black",
+    "pants": "grey",
+    "shoes": "red",
+    "hair": "red",
+    "style": "messy",
+    "scale": 0.6,
+    "head": 1.2,
+    "face": "flat"
+   }
   },
-  "scenes": [
-    {"place": "laden", "time": "tag", "mood": "frech", "cast": ["rex", "cashier"], "extras": 4,
-     "beats": [
-       {"say": "narrator", "text": "In this town, if you forget to say please, you lose your voice.", "shot": "wide"},
-       {"say": "rex", "text": "Give me candy. Now.", "shot": "close:rex", "act": {"rex": "point"}},
-       {"say": "cashier", "text": "What's the magic word, young man?", "shot": "close:cashier", "act": {"cashier": "think"}},
-       {"say": "rex", "text": "Now! I said now!", "shot": "close:rex", "act": {"rex": "angry"}, "then": {"rex": "shock"}, "sfx": ["pop"]},
-       {"say": "narrator", "text": "He opened his mouth. Nothing came out. Not even a squeak.", "shot": "medium:rex", "act": {"rex": "panic", "crowd": "laugh"}}
-     ]},
-    {"place": "park", "time": "tag", "mood": "chaos", "cast": ["rex", "lucy"], "extras": 4,
-     "beats": [
-       {"say": "narrator", "text": "Then his ice cream fell right into the pond.", "shot": "medium:rex", "act": {"rex": "cry"}, "sfx": ["drop"]},
-       {"say": "lucy", "text": "Oh no! Do you need help?", "shot": "close:lucy", "act": {"lucy": "wave"}},
-       {"say": "narrator", "text": "Rex couldn't say a word. So he pointed and waved and danced.", "shot": "medium:rex", "act": {"rex": "dance"}},
-       {"say": "lucy", "text": "I'll help you. But only if you say the magic word.", "shot": "close:lucy", "act": {"lucy": "laugh"}}
-     ]},
-    {"place": "park", "time": "abend", "mood": "froh", "cast": ["rex", "lucy"], "extras": 3,
-     "beats": [
-       {"say": "narrator", "text": "Rex tried with all his heart.", "shot": "close:rex", "act": {"rex": "think"}},
-       {"say": "rex", "text": "P... Please?", "shot": "close:rex", "act": {"rex": "talk"}, "then": {"crowd": "cheer"}, "sfx": ["magic"]},
-       {"say": "lucy", "text": "See? That wasn't so hard.", "shot": "two:lucy,rex", "act": {"lucy": "nod"}},
-       {"say": "narrator", "text": "His voice came back. And now he says please twice. Just to be safe.", "shot": "wide", "act": {"rex": "jump", "lucy": "cheer"}, "sfx": ["ding"], "hold": 0.5}
-     ]}
-  ]
+  "cashier": {
+   "name": "Cashier",
+   "voice": "af_nicole",
+   "speed": 1.1,
+   "look": {
+    "skin": "tan",
+    "shirt": "blue",
+    "pants": "navy",
+    "shoes": "black",
+    "hair": "black",
+    "style": "bun",
+    "scale": 1.0,
+    "extras": [
+     "apron"
+    ]
+   }
+  },
+  "lucy": {
+   "name": "Lucy",
+   "voice": "af_bella",
+   "speed": 1.1,
+   "pitch": 1.2,
+   "look": {
+    "skin": "dark",
+    "shirt": "pink",
+    "pants": "white",
+    "shoes": "pink",
+    "hair": "black",
+    "style": "long",
+    "scale": 0.6,
+    "head": 1.2,
+    "face": "smile"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "place": "laden",
+   "time": "tag",
+   "mood": "frech",
+   "cast": [
+    "rex",
+    "cashier"
+   ],
+   "extras": 4,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "In this town, if you forget to say please, you lose your voice.",
+     "shot": "wide"
+    },
+    {
+     "say": "rex",
+     "text": "Give me candy. Now.",
+     "shot": "close:rex",
+     "act": {
+      "rex": "point"
+     }
+    },
+    {
+     "say": "cashier",
+     "text": "What's the magic word, young man?",
+     "shot": "close:cashier",
+     "act": {
+      "cashier": "think"
+     }
+    },
+    {
+     "say": "rex",
+     "text": "Now! I said now!",
+     "shot": "close:rex",
+     "act": {
+      "rex": "angry"
+     },
+     "then": {
+      "rex": "shock"
+     },
+     "sfx": [
+      "pop"
+     ]
+    },
+    {
+     "say": "narrator",
+     "text": "He opened his mouth. Nothing came out. Not even a squeak.",
+     "shot": "medium:rex",
+     "act": {
+      "rex": "panic",
+      "crowd": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "place": "strasse",
+   "time": "tag",
+   "mood": "chaos",
+   "cast": [
+    "rex"
+   ],
+   "extras": 5,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "Rex ran home to tell his mom. But he couldn't say a word.",
+     "shot": "wide",
+     "act": {
+      "rex": "run"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "He tried writing it down. But his handwriting was terrible.",
+     "shot": "medium:rex",
+     "act": {
+      "rex": "think"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "He tried sign language. He accidentally ordered a pizza.",
+     "shot": "close:rex",
+     "act": {
+      "rex": "wave"
+     },
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "narrator",
+     "text": "He tried shouting at a dog. Even the dog ignored him.",
+     "shot": "wide",
+     "act": {
+      "crowd": "laugh"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "For the first time in his life, Rex felt really, really small.",
+     "shot": "top",
+     "act": {
+      "rex": "sad"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "And really, really hungry. The pizza never came.",
+     "shot": "medium:rex",
+     "act": {
+      "rex": "cry"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "That night, Rex lay in bed and thought about one tiny little word.",
+     "shot": "close:rex",
+     "act": {
+      "rex": "think"
+     }
+    }
+   ]
+  },
+  {
+   "place": "park",
+   "time": "tag",
+   "mood": "chaos",
+   "cast": [
+    "rex",
+    "lucy"
+   ],
+   "extras": 4,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "Then his ice cream fell right into the pond.",
+     "shot": "medium:rex",
+     "act": {
+      "rex": "cry"
+     },
+     "sfx": [
+      "drop"
+     ]
+    },
+    {
+     "say": "lucy",
+     "text": "Oh no! Do you need help?",
+     "shot": "close:lucy",
+     "act": {
+      "lucy": "wave"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Rex couldn't say a word. So he pointed and waved and danced.",
+     "shot": "medium:rex",
+     "act": {
+      "rex": "dance"
+     }
+    },
+    {
+     "say": "lucy",
+     "text": "I'll help you. But only if you say the magic word.",
+     "shot": "close:lucy",
+     "act": {
+      "lucy": "laugh"
+     }
+    }
+   ]
+  },
+  {
+   "place": "park",
+   "time": "abend",
+   "mood": "froh",
+   "cast": [
+    "rex",
+    "lucy"
+   ],
+   "extras": 3,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "Rex tried with all his heart.",
+     "shot": "close:rex",
+     "act": {
+      "rex": "think"
+     }
+    },
+    {
+     "say": "rex",
+     "text": "P... Please?",
+     "shot": "close:rex",
+     "act": {
+      "rex": "talk"
+     },
+     "then": {
+      "crowd": "cheer"
+     },
+     "sfx": [
+      "magic"
+     ]
+    },
+    {
+     "say": "lucy",
+     "text": "See? That wasn't so hard.",
+     "shot": "two:lucy,rex",
+     "act": {
+      "lucy": "nod"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "His voice came back. And now he says please twice. Just to be safe.",
+     "shot": "wide",
+     "act": {
+      "rex": "jump",
+      "lucy": "cheer"
+     },
+     "sfx": [
+      "ding"
+     ],
+     "hold": 0.5
+    },
+    {
+     "say": "narrator",
+     "text": "Would you survive in a world like this? Tell me in the comments!",
+     "shot": "wide",
+     "act": {
+      "crowd": "wave"
+     }
+    }
+   ]
+  }
+ ]
 }

@@ -1,38 +1,315 @@
 {
-  "title": "Getting Angry Makes You Spin",
-  "description": "In this town, every time you get angry, you spin like a tornado. Grumpy Mr. Grim was always spinning.",
-  "hashtags": ["#roblox", "#robloxstory", "#funny", "#shorts"],
-  "narrator": {"voice": "am_puck", "speed": 1.3},
-  "cast": {
-    "ivy": {"name": "Ivy", "voice": "bf_isabella", "speed": 1.1, "pitch": 1.2,
-            "look": {"skin": "tan", "shirt": "yellow", "pants": "navy", "shoes": "white", "hair": "brown", "style": "bun", "scale": 0.6, "head": 1.2, "face": "smile", "hold": "cake"}},
-    "grim": {"name": "Mr. Grim", "voice": "bm_lewis", "speed": 1.05,
-             "look": {"skin": "light", "shirt": "black", "pants": "grey", "shoes": "black", "hair": "grey", "style": "tophat", "scale": 1.0, "extras": ["mustache"]}}
+ "title": "Getting Angry Makes You Spin",
+ "description": "In this town, every time you get angry, you spin like a tornado. Grumpy Mr. Grim was always spinning.",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#funny",
+  "#shorts"
+ ],
+ "narrator": {
+  "voice": "am_puck",
+  "speed": 1.15
+ },
+ "cast": {
+  "ivy": {
+   "name": "Ivy",
+   "voice": "bf_isabella",
+   "speed": 1.1,
+   "pitch": 1.2,
+   "look": {
+    "skin": "tan",
+    "shirt": "yellow",
+    "pants": "navy",
+    "shoes": "white",
+    "hair": "brown",
+    "style": "bun",
+    "scale": 0.6,
+    "head": 1.2,
+    "face": "smile",
+    "hold": "cake"
+   }
   },
-  "scenes": [
-    {"place": "strasse", "time": "tag", "mood": "frech", "cast": ["grim", "ivy"], "extras": 4,
-     "beats": [
-       {"say": "narrator", "text": "In this town, every time you get angry, you spin like a tornado.", "shot": "wide", "act": {"crowd": "idle"}},
-       {"say": "narrator", "text": "Our neighbor, Mr. Grim, was angry all day long.", "shot": "low:grim", "act": {"grim": "angry"}},
-       {"say": "grim", "text": "Stop walking on my sidewalk!", "shot": "close:grim", "act": {"grim": "angry"}, "then": {"grim": "spin"}},
-       {"say": "narrator", "text": "He spun right into a trash can.", "shot": "medium:grim", "act": {"grim": "fall", "crowd": "laugh"}, "sfx": ["crash"]},
-       {"say": "narrator", "text": "Everybody laughed. Except me.", "shot": "close:ivy", "act": {"ivy": "think"}}
-     ]},
-    {"place": "zimmer", "time": "abend", "mood": "ruhig", "cast": ["ivy", "grim"], "extras": 0,
-     "beats": [
-       {"say": "narrator", "text": "So I baked a cake and knocked on his door.", "shot": "wide", "sfx": ["door"]},
-       {"say": "grim", "text": "What do you want? Go away!", "shot": "close:grim", "act": {"grim": "angry"}, "then": {"grim": "spin"}},
-       {"say": "ivy", "text": "Mr. Grim, why are you always so angry?", "shot": "close:ivy", "act": {"ivy": "talk"}},
-       {"say": "grim", "text": "Because nobody ever visits me. Not even on my birthday.", "shot": "medium:grim", "act": {"grim": "sad"}},
-       {"say": "ivy", "text": "Well, then happy birthday!", "shot": "two:ivy,grim", "act": {"ivy": "cheer"}, "sfx": ["ding"]}
-     ]},
-    {"place": "strasse", "time": "tag", "mood": "froh", "cast": ["grim", "ivy"], "extras": 5,
-     "beats": [
-       {"say": "narrator", "text": "The next day, Mr. Grim was a different man.", "shot": "wide", "act": {"grim": "wave"}},
-       {"say": "grim", "text": "Good morning, everyone! Please, walk on my sidewalk!", "shot": "medium:grim", "act": {"grim": "wave", "crowd": "shock"}},
-       {"say": "narrator", "text": "But then a kid kicked a ball right into his window.", "shot": "close:grim", "act": {"grim": "shock"}, "sfx": ["glass"]},
-       {"say": "grim", "text": "I am... not... angry.", "shot": "close:grim", "act": {"grim": "angry"}, "then": {"grim": "spin"}},
-       {"say": "narrator", "text": "Well. Baby steps.", "shot": "two:ivy,grim", "act": {"ivy": "laugh"}, "hold": 0.5}
-     ]}
-  ]
+  "grim": {
+   "name": "Mr. Grim",
+   "voice": "bm_lewis",
+   "speed": 1.05,
+   "look": {
+    "skin": "light",
+    "shirt": "black",
+    "pants": "grey",
+    "shoes": "black",
+    "hair": "grey",
+    "style": "tophat",
+    "scale": 1.0,
+    "extras": [
+     "mustache"
+    ]
+   }
+  }
+ },
+ "scenes": [
+  {
+   "place": "strasse",
+   "time": "tag",
+   "mood": "frech",
+   "cast": [
+    "grim",
+    "ivy"
+   ],
+   "extras": 4,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "In this town, every time you get angry, you spin like a tornado.",
+     "shot": "wide",
+     "act": {
+      "crowd": "idle"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Our neighbor, Mr. Grim, was angry all day long.",
+     "shot": "low:grim",
+     "act": {
+      "grim": "angry"
+     }
+    },
+    {
+     "say": "grim",
+     "text": "Stop walking on my sidewalk!",
+     "shot": "close:grim",
+     "act": {
+      "grim": "angry"
+     },
+     "then": {
+      "grim": "spin"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "He spun right into a trash can.",
+     "shot": "medium:grim",
+     "act": {
+      "grim": "fall",
+      "crowd": "laugh"
+     },
+     "sfx": [
+      "crash"
+     ]
+    },
+    {
+     "say": "narrator",
+     "text": "Everybody laughed. Except me.",
+     "shot": "close:ivy",
+     "act": {
+      "ivy": "think"
+     }
+    }
+   ]
+  },
+  {
+   "place": "strasse",
+   "time": "tag",
+   "mood": "chaos",
+   "cast": [
+    "grim",
+    "ivy"
+   ],
+   "extras": 5,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "Mr. Grim got angry at the mailman. Spin.",
+     "shot": "medium:grim",
+     "act": {
+      "grim": "spin"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "He got angry at a little bird. Spin again.",
+     "shot": "wide",
+     "act": {
+      "grim": "spin"
+     },
+     "sfx": [
+      "whoosh"
+     ]
+    },
+    {
+     "say": "grim",
+     "text": "Stop laughing at me! All of you!",
+     "shot": "close:grim",
+     "act": {
+      "grim": "angry"
+     },
+     "then": {
+      "grim": "spin"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "He spun so fast, he flew right over his own house.",
+     "shot": "top",
+     "act": {
+      "crowd": "laugh"
+     },
+     "sfx": [
+      "whoosh"
+     ]
+    },
+    {
+     "say": "ivy",
+     "text": "He doesn't look happy. He looks really lonely.",
+     "shot": "close:ivy",
+     "act": {
+      "ivy": "sad"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "So I decided to find out why.",
+     "shot": "medium:ivy",
+     "act": {
+      "ivy": "nod"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Because nobody in this town is angry for no reason. Not even Mr. Grim.",
+     "shot": "wide",
+     "act": {
+      "crowd": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "place": "zimmer",
+   "time": "abend",
+   "mood": "ruhig",
+   "cast": [
+    "ivy",
+    "grim"
+   ],
+   "extras": 0,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "So I baked a cake and knocked on his door.",
+     "shot": "wide",
+     "sfx": [
+      "door"
+     ]
+    },
+    {
+     "say": "grim",
+     "text": "What do you want? Go away!",
+     "shot": "close:grim",
+     "act": {
+      "grim": "angry"
+     },
+     "then": {
+      "grim": "spin"
+     }
+    },
+    {
+     "say": "ivy",
+     "text": "Mr. Grim, why are you always so angry?",
+     "shot": "close:ivy",
+     "act": {
+      "ivy": "talk"
+     }
+    },
+    {
+     "say": "grim",
+     "text": "Because nobody ever visits me. Not even on my birthday.",
+     "shot": "medium:grim",
+     "act": {
+      "grim": "sad"
+     }
+    },
+    {
+     "say": "ivy",
+     "text": "Well, then happy birthday!",
+     "shot": "two:ivy,grim",
+     "act": {
+      "ivy": "cheer"
+     },
+     "sfx": [
+      "ding"
+     ]
+    }
+   ]
+  },
+  {
+   "place": "strasse",
+   "time": "tag",
+   "mood": "froh",
+   "cast": [
+    "grim",
+    "ivy"
+   ],
+   "extras": 5,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "The next day, Mr. Grim was a different man.",
+     "shot": "wide",
+     "act": {
+      "grim": "wave"
+     }
+    },
+    {
+     "say": "grim",
+     "text": "Good morning, everyone! Please, walk on my sidewalk!",
+     "shot": "medium:grim",
+     "act": {
+      "grim": "wave",
+      "crowd": "shock"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "But then a kid kicked a ball right into his window.",
+     "shot": "close:grim",
+     "act": {
+      "grim": "shock"
+     },
+     "sfx": [
+      "glass"
+     ]
+    },
+    {
+     "say": "grim",
+     "text": "I am... not... angry.",
+     "shot": "close:grim",
+     "act": {
+      "grim": "angry"
+     },
+     "then": {
+      "grim": "spin"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Well. Baby steps.",
+     "shot": "two:ivy,grim",
+     "act": {
+      "ivy": "laugh"
+     },
+     "hold": 0.5
+    },
+    {
+     "say": "narrator",
+     "text": "Would you survive in a world like this? Tell me in the comments!",
+     "shot": "wide",
+     "act": {
+      "crowd": "wave"
+     }
+    }
+   ]
+  }
+ ]
 }

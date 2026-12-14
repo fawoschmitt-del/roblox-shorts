@@ -11,7 +11,7 @@ SR, FPS = 44100, 30
 k = Kokoro(os.path.join(KD, 'kokoro-v1.0.onnx'), os.path.join(KD, 'voices-v1.0.bin'))
 
 def voice_of(who):
-    if who == 'narrator': n = ST.get('narrator', {}); return n.get('voice', 'am_puck'), n.get('speed', 1.3), n.get('pitch', 1.0)
+    if who == 'narrator': n = ST.get('narrator', {}); return n.get('voice', 'am_puck'), n.get('speed', 1.15), n.get('pitch', 1.0)
     c = ST['cast'][who]; return c.get('voice', 'af_bella'), c.get('speed', 1.1), c.get('pitch', 1.0)
 
 def synth(text, who):
@@ -39,7 +39,7 @@ for si, sc in enumerate(ST['scenes']):
             dur = len(a) / SR; act = dur - .06
             for i, w in enumerate(ws): words.append([w, round(t + pos + edges[i] * act, 3), round(t + pos + edges[i + 1] * act, 3)])
             clip.append(a); pos += dur
-            gap = .09 if ph.endswith(',') else .16 if ph[-1:] in '.!?;:' else .05
+            gap = .12 if ph.endswith(',') else .28 if ph[-1:] in '.!?;:' else .05
             clip.append(np.zeros(int(gap * SR))); pos += gap
         a = np.concatenate(clip)[:-int(gap * SR) or None]; d = len(a) / SR
         a = a / (np.abs(a).max() + 1e-9) * .8; i0 = int(t * SR); voice[i0:i0 + len(a)] += a
@@ -47,9 +47,9 @@ for si, sc in enumerate(ST['scenes']):
         mx = np.percentile(env, 90) + 1e-9; env = [round(min(1, x / mx), 3) for x in env]
         hold = b.get('hold', 0) + (.85 if b.get('then') else 0)
         beats.append(dict(scene=si, beat=bi, say=who, t=round(t, 3), d=round(d, 3), end=round(t + d + hold, 3), words=words, env=env))
-        t += d + hold + .14
-    t += .1; scenes.append([round(s0 if si else 0, 3), round(t, 3)])
-END = round(t + .5, 3); scenes[-1][1] = END
+        t += d + hold + .3
+    t += .5; scenes.append([round(s0 if si else 0, 3), round(t, 3)])
+END = round(t + 1.2, 3); scenes[-1][1] = END
 for i in range(len(beats) - 1):                         # Beat-Bereich = bis zum naechsten Beat
     beats[i]['until'] = beats[i + 1]['t'] - (.1 if beats[i + 1]['scene'] != beats[i]['scene'] else .07)
 beats[-1]['until'] = END
