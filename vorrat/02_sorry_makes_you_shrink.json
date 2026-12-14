@@ -1,0 +1,41 @@
+{
+  "title": "Saying Sorry Makes You Shrink",
+  "description": "In this school, every time you say sorry, you shrink. So nobody ever apologizes. Until Lily...",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "lily": {"name": "Lily", "voice": "af_bella", "speed": 1.1, "pitch": 1.2,
+             "look": {"skin": "yellow", "shirt": "pink", "pants": "navy", "shoes": "white", "hair": "orange", "style": "long", "scale": 0.6, "head": 1.2, "face": "smile"}},
+    "tank": {"name": "Tank", "voice": "am_fenrir", "speed": 1.1, "pitch": 1.05,
+             "look": {"skin": "tan", "shirt": "red", "pants": "black", "shoes": "black", "hair": "black", "style": "cap", "scale": 0.95, "hold": "ball"}},
+    "coach": {"name": "Coach", "voice": "am_onyx", "speed": 1.1,
+              "look": {"skin": "brown", "shirt": "blue", "pants": "grey", "shoes": "white", "hair": "black", "style": "bald", "scale": 1.0, "extras": ["mustache"]}}
+  },
+  "scenes": [
+    {"place": "flur", "time": "tag", "mood": "frech", "cast": ["tank", "lily"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this school, every time you say sorry, you shrink.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "narrator", "text": "That's why Tank never apologized. Not once. Ever.", "shot": "low:tank", "act": {"tank": "nod"}},
+       {"say": "narrator", "text": "He bumped right into me and knocked my books everywhere.", "shot": "two:tank,lily", "act": {"lily": "fall"}, "sfx": ["drop"]},
+       {"say": "tank", "text": "Watch where you're going, shrimp!", "shot": "close:tank", "act": {"tank": "angry"}},
+       {"say": "lily", "text": "Sorry! My bad!", "shot": "close:lily", "act": {"lily": "talk"}, "then": {"lily": "shrink"}},
+       {"say": "narrator", "text": "Even when it wasn't my fault. I just say sorry a lot.", "shot": "top", "act": {"lily": "sad"}}
+     ]},
+    {"place": "court", "time": "tag", "mood": "spannung", "cast": ["coach", "tank", "lily"], "extras": 4, "size": {"lily": 0.35},
+     "beats": [
+       {"say": "coach", "text": "Final round! Whoever wins gets the golden trophy!", "shot": "medium:coach", "act": {"coach": "point"}},
+       {"say": "narrator", "text": "Tank threw the ball at my head. On purpose.", "shot": "medium:tank", "act": {"tank": "laugh"}, "sfx": ["hit"]},
+       {"say": "coach", "text": "Tank! Apologize right now, or you're out!", "shot": "close:coach", "act": {"coach": "angry"}},
+       {"say": "tank", "text": "Fine. I am... so... sorry.", "shot": "close:tank", "act": {"tank": "sad"}, "then": {"tank": "shrink", "crowd": "shock"}},
+       {"say": "narrator", "text": "But Tank had never said it before. So he shrank all at once.", "shot": "wide", "act": {"crowd": "laugh"}}
+     ]},
+    {"place": "court", "time": "abend", "mood": "froh", "cast": ["lily", "tank"], "extras": 4, "size": {"lily": 0.35, "tank": 0.2},
+     "beats": [
+       {"say": "tank", "text": "Hey! Help! I'm the size of a peanut!", "shot": "low:tank", "act": {"tank": "panic"}},
+       {"say": "narrator", "text": "I picked him up and put him on my shoulder.", "shot": "two:lily,tank", "act": {"lily": "nod"}},
+       {"say": "tank", "text": "Why are you being nice to me?", "shot": "close:tank", "act": {"tank": "think"}},
+       {"say": "lily", "text": "Because small people have to stick together.", "shot": "close:lily", "act": {"lily": "laugh"}, "then": {"crowd": "cheer"}},
+       {"say": "narrator", "text": "We won the trophy together. And Tank never called anyone shrimp again.", "shot": "wide", "act": {"crowd": "cheer", "lily": "jump"}, "sfx": ["ding"], "hold": 0.5}
+     ]}
+  ]
+}

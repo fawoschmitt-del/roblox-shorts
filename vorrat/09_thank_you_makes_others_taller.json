@@ -1,0 +1,40 @@
+{
+  "title": "Saying Thank You Makes Others Taller",
+  "description": "In this school, every thank you makes the other person taller. Nobody ever thanked the janitor...",
+  "hashtags": ["#roblox", "#robloxstory", "#wholesome", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "ava": {"name": "Ava", "voice": "af_bella", "speed": 1.1, "pitch": 1.2,
+            "look": {"skin": "dark", "shirt": "yellow", "pants": "navy", "shoes": "white", "hair": "black", "style": "bun", "scale": 0.6, "head": 1.2, "face": "smile", "hold": "book"}},
+    "joe": {"name": "Joe", "voice": "am_michael", "speed": 1.05,
+            "look": {"skin": "tan", "shirt": "grey", "pants": "navy", "shoes": "brown", "hair": "grey", "style": "cap", "scale": 0.45, "extras": ["mustache", "apron"]}},
+    "chloe": {"name": "Chloe", "voice": "af_nicole", "speed": 1.15, "pitch": 1.12,
+              "look": {"skin": "light", "shirt": "pink", "pants": "white", "shoes": "pink", "hair": "gold", "style": "long", "scale": 0.8, "extras": ["crown"]}}
+  },
+  "scenes": [
+    {"place": "flur", "time": "tag", "mood": "ruhig", "cast": ["joe", "chloe"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this school, every thank you makes the other person taller.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "narrator", "text": "Joe the janitor cleaned up after everyone. Every single day.", "shot": "medium:joe", "act": {"joe": "idle"}},
+       {"say": "narrator", "text": "But nobody ever thanked him. So he was tiny.", "shot": "top", "act": {"joe": "sad"}},
+       {"say": "chloe", "text": "Ew, janitor, there's gum on my shoe. Fix it.", "shot": "close:chloe", "act": {"chloe": "point"}},
+       {"say": "joe", "text": "Right away, miss.", "shot": "close:joe", "act": {"joe": "nod"}}
+     ]},
+    {"place": "flur", "time": "tag", "mood": "froh", "cast": ["ava", "joe"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "That made me really sad. So I had an idea.", "shot": "close:ava", "act": {"ava": "think"}},
+       {"say": "ava", "text": "Joe, thank you for keeping our school so clean!", "shot": "two:ava,joe", "act": {"ava": "wave"}, "then": {"joe": "grow"}},
+       {"say": "joe", "text": "Whoa. Nobody has said that to me in twenty years.", "shot": "medium:joe", "act": {"joe": "shock"}, "sfx": ["magic"]},
+       {"say": "narrator", "text": "I told the whole class. And they all said it too.", "shot": "wide", "act": {"crowd": "wave"}, "then": {"joe": "big"}},
+       {"say": "narrator", "text": "Joe became the tallest person in school.", "shot": "low:joe", "act": {"joe": "laugh", "crowd": "cheer"}}
+     ]},
+    {"place": "flur", "time": "tag", "mood": "frech", "cast": ["chloe", "joe", "ava"], "extras": 4, "size": {"joe": 1.6},
+     "beats": [
+       {"say": "chloe", "text": "Janitor! My locker is stuck. It's on the top shelf.", "shot": "close:chloe", "act": {"chloe": "angry"}},
+       {"say": "joe", "text": "No problem. I can reach it now.", "shot": "low:joe", "act": {"joe": "nod"}, "sfx": ["click"]},
+       {"say": "narrator", "text": "Chloe stared at him. Then she said something she'd never said before.", "shot": "two:chloe,joe", "act": {"chloe": "think"}},
+       {"say": "chloe", "text": "Um... thank you?", "shot": "close:chloe", "act": {"chloe": "talk"}, "then": {"joe": "grow"}},
+       {"say": "narrator", "text": "Joe hit his head on the ceiling. Worth it.", "shot": "wide", "act": {"crowd": "laugh", "ava": "laugh"}, "sfx": ["hit"], "hold": 0.5}
+     ]}
+  ]
+}

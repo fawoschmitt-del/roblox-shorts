@@ -1,0 +1,40 @@
+{
+  "title": "Every Gift You Give Makes You Taller",
+  "description": "In this town, every gift you give makes you taller. Max had nothing to give... or did he?",
+  "hashtags": ["#roblox", "#robloxstory", "#christmas", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "max": {"name": "Max", "voice": "af_sky", "speed": 1.1, "pitch": 1.2,
+            "look": {"skin": "yellow", "shirt": "green", "pants": "navy", "shoes": "white", "hair": "brown", "style": "messy", "scale": 0.55, "head": 1.2, "face": "smile", "extras": ["hood"]}},
+    "brad": {"name": "Brad", "voice": "am_liam", "speed": 1.15, "pitch": 1.1,
+             "look": {"skin": "light", "shirt": "gold", "pants": "black", "shoes": "black", "hair": "gold", "style": "slab", "scale": 0.8, "hold": "gift"}},
+    "grandma": {"name": "Grandma", "voice": "af_nicole", "speed": 1.05,
+                "look": {"skin": "light", "shirt": "pink", "pants": "beige", "shoes": "brown", "hair": "white", "style": "bun", "scale": 0.9, "extras": ["glasses"]}}
+  },
+  "scenes": [
+    {"place": "strasse", "time": "abend", "mood": "froh", "cast": ["max", "brad"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this town, every gift you give makes you taller.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "narrator", "text": "Brad was rich. So Brad was huge.", "shot": "low:brad", "act": {"brad": "wave"}, "then": {"brad": "grow"}},
+       {"say": "brad", "text": "Here, peasants! Take my old socks!", "shot": "medium:brad", "act": {"brad": "point", "crowd": "shock"}},
+       {"say": "narrator", "text": "And I was the smallest kid in town. I had no money for gifts.", "shot": "close:max", "act": {"max": "sad"}},
+       {"say": "brad", "text": "Ha! Enjoy the view from down there, tiny!", "shot": "two:brad,max", "act": {"brad": "laugh", "max": "sad"}}
+     ]},
+    {"place": "zimmer", "time": "nacht", "mood": "ruhig", "cast": ["max", "grandma"], "extras": 0,
+     "beats": [
+       {"say": "narrator", "text": "That night I visited my grandma. She lives all alone.", "shot": "wide"},
+       {"say": "grandma", "text": "Nobody has visited me in years, sweetie.", "shot": "close:grandma", "act": {"grandma": "sad"}},
+       {"say": "max", "text": "I don't have a present. But I can stay and play cards with you.", "shot": "close:max", "act": {"max": "nod"}},
+       {"say": "narrator", "text": "We played all night. She laughed so hard she cried.", "shot": "two:max,grandma", "act": {"grandma": "laugh", "max": "laugh"}},
+       {"say": "narrator", "text": "And then something weird happened.", "shot": "medium:max", "act": {"max": "shock"}, "then": {"max": "grow"}, "hold": 0.3}
+     ]},
+    {"place": "strasse", "time": "tag", "mood": "spannung", "cast": ["brad", "max"], "extras": 5, "size": {"max": 1.3},
+     "beats": [
+       {"say": "narrator", "text": "The next morning, I was taller than Brad!", "shot": "low:max", "act": {"crowd": "shock"}, "sfx": ["magic"]},
+       {"say": "brad", "text": "What? That's impossible! You can't even afford a candy cane!", "shot": "close:brad", "act": {"brad": "angry"}},
+       {"say": "max", "text": "Turns out time is the best gift.", "shot": "medium:max", "act": {"max": "point"}},
+       {"say": "brad", "text": "Fine! Then I'll give everyone my time! Ten seconds each!", "shot": "medium:brad", "act": {"brad": "wave"}, "then": {"brad": "shrink"}},
+       {"say": "narrator", "text": "Apparently, that doesn't count.", "shot": "top", "act": {"crowd": "laugh"}, "hold": 0.6}
+     ]}
+  ]
+}

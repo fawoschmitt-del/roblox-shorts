@@ -1,0 +1,39 @@
+{
+  "title": "Bad Jokes Knock People Over",
+  "description": "In this school, every bad joke knocks the listeners to the ground. Sam has the worst jokes ever.",
+  "hashtags": ["#roblox", "#robloxstory", "#funny", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "sam": {"name": "Sam", "voice": "af_sky", "speed": 1.15, "pitch": 1.2,
+            "look": {"skin": "yellow", "shirt": "orange", "pants": "navy", "shoes": "white", "hair": "brown", "style": "cap", "scale": 0.6, "head": 1.2, "face": "smile"}},
+    "teacher": {"name": "Mr. Bolt", "voice": "bm_george", "speed": 1.1,
+                "look": {"skin": "light", "shirt": "grey", "pants": "navy", "shoes": "black", "hair": "grey", "style": "bald", "scale": 1.0, "extras": ["glasses", "mustache"]}},
+    "principal": {"name": "Principal", "voice": "af_nicole", "speed": 1.05,
+                  "look": {"skin": "brown", "shirt": "navy", "pants": "black", "shoes": "black", "hair": "black", "style": "bun", "scale": 1.05, "extras": ["glasses"]}}
+  },
+  "scenes": [
+    {"place": "klasse", "time": "tag", "mood": "frech", "cast": ["teacher", "sam"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this school, every bad joke knocks the listeners to the ground.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "narrator", "text": "And I have the worst jokes in history.", "shot": "close:sam", "act": {"sam": "laugh"}},
+       {"say": "sam", "text": "Why did the math book look sad? It had too many problems!", "shot": "medium:sam", "act": {"sam": "point"}, "then": {"crowd": "fall", "teacher": "fall"}, "sfx": []},
+       {"say": "teacher", "text": "Sam! Detention! Again!", "shot": "low:teacher", "act": {"teacher": "angry"}},
+       {"say": "narrator", "text": "Fifth detention this week. My jokes were a weapon.", "shot": "close:sam", "act": {"sam": "sad"}}
+     ]},
+    {"place": "flur", "time": "tag", "mood": "chaos", "cast": ["principal", "sam"], "extras": 6,
+     "beats": [
+       {"say": "narrator", "text": "Then the school got a visit. A giant robot was stomping down the hall.", "shot": "wide", "act": {"crowd": "panic"}, "sfx": ["crash"]},
+       {"say": "principal", "text": "Everybody run! Nothing can stop it!", "shot": "medium:principal", "act": {"principal": "panic"}},
+       {"say": "narrator", "text": "Nothing, except one really terrible joke.", "shot": "close:sam", "act": {"sam": "think"}},
+       {"say": "sam", "text": "Hey robot! What do you call a fake noodle? An impasta!", "shot": "low:sam", "act": {"sam": "point"}, "then": {"crowd": "fall", "principal": "fall"}, "sfx": ["crash"]},
+       {"say": "narrator", "text": "The robot fell over. So did everyone else.", "shot": "top", "act": {"sam": "jump"}}
+     ]},
+    {"place": "klasse", "time": "tag", "mood": "froh", "cast": ["principal", "sam", "teacher"], "extras": 5,
+     "beats": [
+       {"say": "principal", "text": "Sam, you saved the whole school.", "shot": "two:principal,sam", "act": {"principal": "nod"}},
+       {"say": "principal", "text": "From now on, you are our official joke defense system.", "shot": "medium:principal", "act": {"principal": "point", "crowd": "cheer"}, "sfx": ["ding"]},
+       {"say": "sam", "text": "Thank you! I'm on a roll. Like a sandwich.", "shot": "close:sam", "act": {"sam": "laugh"}, "then": {"principal": "fall", "teacher": "fall", "crowd": "fall"}},
+       {"say": "teacher", "text": "Detention.", "shot": "close:teacher", "act": {"teacher": "angry"}, "hold": 0.5}
+     ]}
+  ]
+}

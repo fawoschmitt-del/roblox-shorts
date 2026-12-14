@@ -1,0 +1,38 @@
+{
+  "title": "Saying Boring Makes You Fall Asleep",
+  "description": "In this school, if you say the word boring, you fall asleep on the spot. Big test today...",
+  "hashtags": ["#roblox", "#robloxstory", "#school", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "ella": {"name": "Ella", "voice": "bf_emma", "speed": 1.1, "pitch": 1.2,
+             "look": {"skin": "light", "shirt": "orange", "pants": "navy", "shoes": "white", "hair": "red", "style": "long", "scale": 0.6, "head": 1.2, "face": "smile", "hold": "book"}},
+    "jake": {"name": "Jake", "voice": "am_eric", "speed": 1.15, "pitch": 1.1,
+             "look": {"skin": "tan", "shirt": "black", "pants": "grey", "shoes": "black", "hair": "brown", "style": "cap", "scale": 0.75}},
+    "teacher": {"name": "Mr. Dull", "voice": "bm_george", "speed": 1.0,
+                "look": {"skin": "light", "shirt": "brown", "pants": "beige", "shoes": "brown", "hair": "grey", "style": "bald", "scale": 1.0, "extras": ["glasses", "mustache"]}}
+  },
+  "scenes": [
+    {"place": "klasse", "time": "tag", "mood": "frech", "cast": ["teacher", "jake", "ella"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this school, if you say the word boring, you instantly fall asleep.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "teacher", "text": "Today we will learn about the history of paper clips.", "shot": "medium:teacher", "act": {"teacher": "talk"}},
+       {"say": "jake", "text": "Ugh. This is so boring.", "shot": "close:jake", "act": {"jake": "sad"}, "then": {"jake": "fall"}},
+       {"say": "narrator", "text": "Jake was out cold. Again. Third time today.", "shot": "two:jake,ella", "act": {"ella": "laugh"}}
+     ]},
+    {"place": "klasse", "time": "tag", "mood": "spannung", "cast": ["teacher", "ella"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "Then Mr. Dull announced a surprise test. A really hard one.", "shot": "medium:teacher", "act": {"teacher": "point", "crowd": "panic"}, "sfx": ["bell"]},
+       {"say": "narrator", "text": "I hadn't studied at all. I was doomed.", "shot": "close:ella", "act": {"ella": "panic"}},
+       {"say": "narrator", "text": "Unless the teacher fell asleep first.", "shot": "close:ella", "act": {"ella": "think"}},
+       {"say": "ella", "text": "Mr. Dull, how would you describe paper clips in one word?", "shot": "two:ella,teacher", "act": {"ella": "point"}},
+       {"say": "teacher", "text": "Hmm. Fascinating. Thrilling. And a little bit... boring.", "shot": "close:teacher", "act": {"teacher": "think"}, "then": {"teacher": "fall", "crowd": "cheer"}}
+     ]},
+    {"place": "flur", "time": "tag", "mood": "froh", "cast": ["ella", "jake"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "No test! The whole class went free!", "shot": "wide", "act": {"crowd": "cheer", "ella": "jump"}, "sfx": ["ding"]},
+       {"say": "jake", "text": "Ella, you're a genius! How did you do that?", "shot": "close:jake", "act": {"jake": "shock"}},
+       {"say": "ella", "text": "Easy. I just used a really boring question.", "shot": "close:ella", "act": {"ella": "laugh"}, "then": {"ella": "fall"}},
+       {"say": "jake", "text": "And she's out.", "shot": "two:jake,ella", "act": {"jake": "laugh"}, "hold": 0.5}
+     ]}
+  ]
+}

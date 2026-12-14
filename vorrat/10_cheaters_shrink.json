@@ -1,0 +1,40 @@
+{
+  "title": "Every Time You Cheat, You Shrink",
+  "description": "On this court, every time you cheat, you shrink. The champion has been cheating for years...",
+  "hashtags": ["#roblox", "#robloxstory", "#basketball", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "kai": {"name": "Kai", "voice": "af_sky", "speed": 1.1, "pitch": 1.2,
+            "look": {"skin": "brown", "shirt": "blue", "pants": "white", "shoes": "white", "hair": "black", "style": "messy", "scale": 0.6, "head": 1.2, "face": "smile"}},
+    "duke": {"name": "Duke", "voice": "am_onyx", "speed": 1.15, "pitch": 1.05,
+             "look": {"skin": "light", "shirt": "gold", "pants": "black", "shoes": "gold", "hair": "black", "style": "slab", "scale": 0.9, "hold": "trophy"}},
+    "ref": {"name": "Referee", "voice": "am_eric", "speed": 1.1,
+            "look": {"skin": "tan", "shirt": "white", "pants": "black", "shoes": "black", "hair": "brown", "style": "cap", "scale": 1.0}}
+  },
+  "scenes": [
+    {"place": "court", "time": "tag", "mood": "frech", "cast": ["duke", "kai"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "On this court, every time you cheat, you shrink.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "narrator", "text": "Duke was the champion. Ten years in a row.", "shot": "low:duke", "act": {"duke": "cheer"}},
+       {"say": "narrator", "text": "But he was also wearing stilts. Very tall stilts.", "shot": "medium:duke", "act": {"duke": "nod"}},
+       {"say": "duke", "text": "Nobody can beat me, kid. Go home.", "shot": "two:duke,kai", "act": {"duke": "laugh"}},
+       {"say": "kai", "text": "I challenge you. One game. Today.", "shot": "close:kai", "act": {"kai": "point", "crowd": "shock"}}
+     ]},
+    {"place": "court", "time": "abend", "mood": "spannung", "cast": ["ref", "duke", "kai"], "extras": 5,
+     "beats": [
+       {"say": "ref", "text": "Final game! First to score wins! Go!", "shot": "medium:ref", "act": {"ref": "point"}, "sfx": ["bell"]},
+       {"say": "narrator", "text": "Duke tripped me with his foot.", "shot": "two:duke,kai", "act": {"kai": "fall"}, "then": {"duke": "shrink"}},
+       {"say": "narrator", "text": "Then he pushed me. Then he stole the ball.", "shot": "medium:duke", "act": {"duke": "laugh"}, "then": {"duke": "shrink"}},
+       {"say": "duke", "text": "Why is the hoop getting higher?", "shot": "low:duke", "act": {"duke": "shock"}},
+       {"say": "ref", "text": "It's not, Duke. You're getting smaller.", "shot": "close:ref", "act": {"ref": "shake"}}
+     ]},
+    {"place": "court", "time": "abend", "mood": "froh", "cast": ["kai", "duke", "ref"], "extras": 5, "size": {"duke": 0.3},
+     "beats": [
+       {"say": "narrator", "text": "I got up. Took the ball. And played fair.", "shot": "close:kai", "act": {"kai": "nod"}},
+       {"say": "narrator", "text": "Swish!", "shot": "low:kai", "act": {"kai": "jump", "crowd": "cheer"}, "sfx": ["ding"]},
+       {"say": "ref", "text": "Kai wins! New champion!", "shot": "wide", "act": {"ref": "cheer", "crowd": "cheer"}},
+       {"say": "duke", "text": "Fine. You won fair and square.", "shot": "top", "act": {"duke": "sad"}, "then": {"duke": "grow"}},
+       {"say": "narrator", "text": "Turns out honesty makes you grow back. Who knew?", "shot": "two:kai,duke", "act": {"kai": "laugh", "duke": "laugh"}, "hold": 0.5}
+     ]}
+  ]
+}

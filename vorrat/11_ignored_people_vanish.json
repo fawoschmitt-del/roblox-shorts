@@ -1,0 +1,39 @@
+{
+  "title": "If Nobody Notices You, You Disappear",
+  "description": "In this school, if nobody notices you, you turn invisible. Toby has been invisible for a month.",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "toby": {"name": "Toby", "voice": "af_sky", "speed": 1.1, "pitch": 1.2,
+             "look": {"skin": "light", "shirt": "grey", "pants": "navy", "shoes": "white", "hair": "brown", "style": "messy", "scale": 0.6, "head": 1.2, "face": "flat", "extras": ["hood", "glasses"]}},
+    "rosa": {"name": "Rosa", "voice": "af_bella", "speed": 1.1, "pitch": 1.18,
+             "look": {"skin": "tan", "shirt": "red", "pants": "black", "shoes": "white", "hair": "black", "style": "long", "scale": 0.65, "head": 1.15, "face": "smile"}},
+    "teacher": {"name": "Mrs. Fig", "voice": "af_sarah", "speed": 1.1,
+                "look": {"skin": "dark", "shirt": "green", "pants": "navy", "shoes": "black", "hair": "black", "style": "bun", "scale": 1.0, "extras": ["glasses"]}}
+  },
+  "scenes": [
+    {"place": "klasse", "time": "tag", "mood": "ruhig", "cast": ["teacher", "toby"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this school, if nobody notices you, you turn invisible.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "teacher", "text": "Okay class, attendance. Toby? Toby? Nobody? Okay.", "shot": "medium:teacher", "act": {"teacher": "look_up"}},
+       {"say": "toby", "text": "I'm right here.", "shot": "close:toby", "act": {"toby": "wave"}, "then": {"toby": "hide"}},
+       {"say": "narrator", "text": "Nobody heard me. And just like that, I was gone.", "shot": "two:teacher,toby", "act": {"teacher": "idle"}, "sfx": ["magic"]}
+     ]},
+    {"place": "flur", "time": "tag", "mood": "frech", "cast": ["toby", "rosa"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "Being invisible was actually kind of fun at first.", "shot": "wide", "act": {"toby": "hide"}},
+       {"say": "narrator", "text": "I could skip lines. I could eat lunch twice.", "shot": "medium:rosa", "act": {"toby": "hide", "crowd": "shock"}},
+       {"say": "narrator", "text": "But nobody laughed at my jokes. Nobody said hi. It got lonely.", "shot": "top", "act": {"toby": "hide"}},
+       {"say": "rosa", "text": "Wait. Why is there a backpack floating by itself?", "shot": "close:rosa", "act": {"rosa": "point"}},
+       {"say": "rosa", "text": "Is somebody there? Hi! I'm Rosa!", "shot": "medium:rosa", "act": {"rosa": "wave"}, "then": {"toby": "show"}, "sfx": ["pop"]}
+     ]},
+    {"place": "klasse", "time": "tag", "mood": "froh", "cast": ["toby", "rosa", "teacher"], "extras": 5,
+     "beats": [
+       {"say": "toby", "text": "You can see me? Nobody has seen me in a month!", "shot": "close:toby", "act": {"toby": "shock"}},
+       {"say": "rosa", "text": "Now I can. Want to sit with me?", "shot": "two:rosa,toby", "act": {"rosa": "laugh"}},
+       {"say": "narrator", "text": "One friend was all it took.", "shot": "wide", "act": {"toby": "cheer"}},
+       {"say": "teacher", "text": "Toby! You're back! Great. You have thirty missing homeworks.", "shot": "medium:teacher", "act": {"teacher": "point"}},
+       {"say": "toby", "text": "On second thought, please stop noticing me.", "shot": "close:toby", "act": {"toby": "panic"}, "then": {"toby": "hide"}, "hold": 0.5}
+     ]}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Bragging Makes You Big",
+  "description": "In this town, every brag makes you bigger. Kevin bragged a little too much...",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "nico": {"name": "Nico", "voice": "af_sky", "speed": 1.1, "pitch": 1.22,
+             "look": {"skin": "brown", "shirt": "blue", "pants": "grey", "shoes": "white", "hair": "black", "style": "messy", "scale": 0.6, "head": 1.2, "face": "smile", "extras": ["glasses"]}},
+    "kevin": {"name": "Kevin", "voice": "am_eric", "speed": 1.15, "pitch": 1.1,
+              "look": {"skin": "light", "shirt": "white", "pants": "navy", "shoes": "black", "hair": "gold", "style": "slab", "scale": 0.75, "extras": ["cape"]}},
+    "lifeguard": {"name": "Lifeguard", "voice": "am_onyx", "speed": 1.1,
+                  "look": {"skin": "tan", "shirt": "red", "pants": "red", "shoes": "white", "hair": "black", "style": "cap", "scale": 1.0}}
+  },
+  "scenes": [
+    {"place": "strand", "time": "tag", "mood": "froh", "cast": ["kevin", "nico"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this town, every time you brag, you get bigger.", "shot": "wide", "act": {"crowd": "idle"}},
+       {"say": "kevin", "text": "I'm the fastest swimmer on this beach!", "shot": "medium:kevin", "act": {"kevin": "point"}, "then": {"kevin": "grow"}},
+       {"say": "kevin", "text": "And the strongest! And the smartest!", "shot": "low:kevin", "act": {"kevin": "cheer"}, "then": {"kevin": "big"}},
+       {"say": "narrator", "text": "I never bragged. Mostly because I was bad at everything.", "shot": "close:nico", "act": {"nico": "sad"}},
+       {"say": "kevin", "text": "Look at you, tiny Nico! Can you even swim?", "shot": "two:kevin,nico", "act": {"kevin": "laugh"}}
+     ]},
+    {"place": "strand", "time": "tag", "mood": "spannung", "cast": ["lifeguard", "kevin", "nico"], "extras": 5, "size": {"kevin": 1.8},
+     "beats": [
+       {"say": "lifeguard", "text": "Help! A kid dropped his phone into a tiny crab hole!", "shot": "medium:lifeguard", "act": {"lifeguard": "panic", "crowd": "panic"}},
+       {"say": "kevin", "text": "Step aside! I'm the best hero in the world!", "shot": "low:kevin", "act": {"kevin": "point"}, "then": {"kevin": "grow"}},
+       {"say": "narrator", "text": "But Kevin's hand was now the size of a car.", "shot": "top", "act": {"kevin": "shock"}},
+       {"say": "kevin", "text": "It doesn't fit! Why doesn't it fit?", "shot": "close:kevin", "act": {"kevin": "angry"}}
+     ]},
+    {"place": "strand", "time": "abend", "mood": "froh", "cast": ["nico", "kevin", "lifeguard"], "extras": 5, "size": {"kevin": 2.2},
+     "beats": [
+       {"say": "narrator", "text": "So I reached in with my tiny little hand.", "shot": "close:nico", "act": {"nico": "nod"}},
+       {"say": "nico", "text": "Got it! The phone is safe!", "shot": "medium:nico", "act": {"nico": "jump", "crowd": "cheer"}, "sfx": ["ding"]},
+       {"say": "lifeguard", "text": "Kid, you're a real hero!", "shot": "two:lifeguard,nico", "act": {"lifeguard": "cheer"}},
+       {"say": "nico", "text": "Nah. Anyone could do it.", "shot": "close:nico", "act": {"nico": "shake"}},
+       {"say": "kevin", "text": "Okay, that was actually pretty cool.", "shot": "low:kevin", "act": {"kevin": "nod"}, "then": {"kevin": "shrink"}},
+       {"say": "narrator", "text": "One nice word, and Kevin finally shrank back to normal. Humble looks good on him.", "shot": "wide", "act": {"crowd": "laugh"}, "hold": 0.5}
+     ]}
+  ]
+}

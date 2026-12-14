@@ -1,0 +1,68 @@
+# Geschichten-Format (story.json)
+
+Jedes Video ist ein Ordner `videos/<id>/` mit einer `story.json`. Daraus macht `machen.ps1` das fertige Video.
+Sprache der Texte: Englisch (Kanal ist englisch). Länge: 50–70 Sekunden. Der Erzähler spricht schnell: 150 Wörter ≈ 38 s, also 200–270 Wörter schreiben.
+Szene-Felder: `size` überschreibt Größen in dieser Szene (`{"chad": 0.35, "crowd": 0.35}`), z. B. wenn jemand in einer früheren Szene geschrumpft ist (Zustände gelten nur innerhalb einer Szene).
+
+```json
+{
+  "id": "2026-12-14_kurzname",
+  "title": "Every Lie Makes You Taller",
+  "description": "Kurze Beschreibung fürs Hochladen.",
+  "hashtags": ["#roblox", "#robloxstory", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "inch": {"name": "Inch", "voice": "af_bella", "speed": 1.15, "pitch": 1.15,
+             "look": {"skin": "yellow", "shirt": "red", "pants": "grey", "shoes": "white",
+                      "hair": "teal", "style": "messy", "scale": 0.5, "head": 1.2, "face": "flat",
+                      "extras": ["hood"], "hold": null}},
+    "mayor": {"name": "Mayor", "voice": "am_onyx", "speed": 1.1,
+              "look": {"skin": "tan", "shirt": "purple", "pants": "darkpurple", "hair": "black",
+                       "style": "tophat", "scale": 1.0, "extras": ["sash"]}}
+  },
+  "scenes": [
+    {"place": "strasse", "time": "tag", "mood": "froh", "cast": ["inch", "mayor"], "extras": 4,
+     "pos": {"mayor": "back"},
+     "beats": [
+       {"say": "narrator", "text": "In this town, every lie makes you taller!", "shot": "wide"},
+       {"say": "mayor", "text": "The dam is perfectly safe!", "shot": "low:mayor",
+        "act": {"mayor": "wave", "crowd": "cheer"}, "then": {"mayor": "grow"}, "sfx": []}
+     ]}
+  ]
+}
+```
+
+## Felder
+- **say**: `narrator` oder ein Schlüssel aus `cast`. Spricht eine Figur, bewegt sich ihr Mund automatisch, alle anderen schauen sie an.
+- **shot** (Kamera): `wide` (alle), `two:a,b`, `medium:a` (ganze Figur), `close:a` (Gesicht), `low:a` (von unten, wirkt groß), `top` (von oben). Ohne Angabe: spricht eine Figur → `close`, sonst `wide`. Abwechseln! Jeder Beat ist ein eigener Schnitt.
+- **act**: Aktionen während des Satzes. `crowd` = alle Statisten.
+- **then**: Aktionen direkt nach dem Satz (mit kurzer Pause, gut für Pointen: Lügner wächst, alle erschrecken).
+- **hold**: zusätzliche Pause in Sekunden nach dem Beat.
+- **sfx**: Geräusche am Beat-Anfang: `pop grow shrink boing hit crash glass ding click whoosh magic error bell coin drop creak laser zap door`. `grow`, `shrink`, `jump`, `fall` machen ihr Geräusch automatisch.
+
+## Aktionen
+Kurz (nur während des Beats): `idle talk jump cheer panic shock sad angry point wave look_up laugh dance think eat cry scared spin nod shake`
+Bleibend (gelten bis Szenenende): `grow` (+Beine), `shrink`, `walk` / `run` (läuft nach vorne), `fall` (liegt), `hide`, `show`, `turn` (dreht sich um), `big` (Figur x1.6), `small` (x0.6)
+
+## Orte (`place`)
+`strasse` (Stadtstraße), `park`, `klasse` (Klassenzimmer), `flur` (Schulflur mit Spinden), `zimmer` (Wohnzimmer), `kueche`, `court` (Basketballplatz), `strand`, `laden` (Supermarkt)
+`time`: `tag`, `abend`, `nacht`. `mood` (Musik): `froh frech spannung ruhig chaos`.
+`pos`: `front` (Standard), `back` (hinten, für Riesen), `left`, `right`.
+
+## Aussehen (`look`)
+- Farben: Hex (`"e8323c"`) oder Name: `yellow white black red blue green pink purple orange grey brown teal gold tan darkpurple beige navy`; Haut: `yellow light tan brown dark`.
+- **style** (Haare/Kopf): `messy slab bun cap long tophat bald crown`
+- **extras**: `hood glasses sash cape apron mustache crown`
+- **hold** (in der Hand): `broccoli ball phone book cake icecream trophy gift wand`
+- **scale**: Größe (Kind 0.5–0.7, Erwachsener 1.0), **head**: Kopfgröße, **face**: `smile` oder `flat`
+
+## Stimmen (Kokoro)
+Erzähler fest: `am_puck`, speed 1.3.
+Männer: `am_michael am_fenrir am_eric am_liam am_onyx am_echo bm_george bm_lewis`
+Frauen: `af_heart af_bella af_nicole af_sarah af_sky bf_emma bf_isabella`
+Kinder: Frauenstimme mit `"pitch": 1.15`–`1.25` (höher und schneller).
+
+## Gute Geschichten (Stil wie @Gneef)
+- Erster Satz = Haken mit einer verrückten Regel/Welt („In this town, every lie makes you taller“).
+- Kleiner Held, Problem, Wendung, Held gewinnt durch genau seine Schwäche, kurzer witziger oder rührender Schluss.
+- 12–22 Beats, Sätze kurz. Figuren sprechen 3–6 Mal. Jeden Tag andere Regel, andere Orte, andere Figuren.

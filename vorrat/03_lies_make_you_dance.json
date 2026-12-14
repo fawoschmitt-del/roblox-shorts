@@ -1,0 +1,40 @@
+{
+  "title": "Every Lie Makes You Dance",
+  "description": "In this house, every time you lie, you have to dance. Dad has a secret...",
+  "hashtags": ["#roblox", "#robloxstory", "#funny", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "zoe": {"name": "Zoe", "voice": "bf_emma", "speed": 1.1, "pitch": 1.2,
+            "look": {"skin": "light", "shirt": "teal", "pants": "navy", "shoes": "white", "hair": "black", "style": "bun", "scale": 0.6, "head": 1.2, "face": "smile"}},
+    "dad": {"name": "Dad", "voice": "am_michael", "speed": 1.1,
+            "look": {"skin": "light", "shirt": "orange", "pants": "brown", "shoes": "brown", "hair": "brown", "style": "messy", "scale": 1.0, "extras": ["glasses"]}},
+    "mom": {"name": "Mom", "voice": "af_heart", "speed": 1.1,
+            "look": {"skin": "light", "shirt": "purple", "pants": "beige", "shoes": "black", "hair": "gold", "style": "long", "scale": 1.0}}
+  },
+  "scenes": [
+    {"place": "kueche", "time": "tag", "mood": "frech", "cast": ["zoe", "dad"], "extras": 0,
+     "beats": [
+       {"say": "narrator", "text": "In this house, every time you lie, you have to dance.", "shot": "wide"},
+       {"say": "narrator", "text": "My dad is the worst liar in the world.", "shot": "medium:dad", "act": {"dad": "idle"}},
+       {"say": "zoe", "text": "Dad, did you eat my birthday cake?", "shot": "close:zoe", "act": {"zoe": "point"}},
+       {"say": "dad", "text": "Cake? What cake? I've never seen a cake in my life.", "shot": "close:dad", "act": {"dad": "shake"}, "then": {"dad": "dance"}},
+       {"say": "narrator", "text": "He danced for two whole minutes.", "shot": "two:zoe,dad", "act": {"dad": "dance", "zoe": "laugh"}}
+     ]},
+    {"place": "zimmer", "time": "abend", "mood": "spannung", "cast": ["zoe", "dad", "mom"], "extras": 0,
+     "beats": [
+       {"say": "narrator", "text": "But tonight was a big deal. It was Mom's birthday.", "shot": "wide"},
+       {"say": "mom", "text": "Honey, did you forget my birthday again?", "shot": "close:mom", "act": {"mom": "angry"}},
+       {"say": "dad", "text": "Forget? Me? Never!", "shot": "close:dad", "act": {"dad": "shake"}, "then": {"dad": "dance"}},
+       {"say": "mom", "text": "You're dancing. You forgot.", "shot": "medium:mom", "act": {"mom": "angry"}},
+       {"say": "narrator", "text": "This was a disaster. I had to save him.", "shot": "close:zoe", "act": {"zoe": "think"}}
+     ]},
+    {"place": "zimmer", "time": "abend", "mood": "chaos", "cast": ["zoe", "dad", "mom"], "extras": 0,
+     "beats": [
+       {"say": "zoe", "text": "Mom! The dance IS the present! He practiced it for weeks!", "shot": "medium:zoe", "act": {"zoe": "wave"}, "then": {"zoe": "dance"}},
+       {"say": "narrator", "text": "Oh no. That was a lie too.", "shot": "two:zoe,dad", "act": {"zoe": "dance", "dad": "dance"}},
+       {"say": "mom", "text": "You two are terrible liars.", "shot": "close:mom", "act": {"mom": "shake"}},
+       {"say": "mom", "text": "But this is the best birthday dance ever!", "shot": "medium:mom", "act": {"mom": "laugh"}, "then": {"mom": "dance"}},
+       {"say": "narrator", "text": "Wait. Mom was lying too?", "shot": "wide", "act": {"zoe": "dance", "dad": "dance", "mom": "dance"}, "hold": 0.6}
+     ]}
+  ]
+}

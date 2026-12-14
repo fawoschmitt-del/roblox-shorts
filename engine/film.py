@@ -1,0 +1,212 @@
+"""Eine Szene rendern.  blender -b --factory-startup -P film.py -- <videoordner> <szene> anim|still"""
+import bpy, sys, os, json, math, random, time, zlib
+ENG = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ENG)
+A = sys.argv[sys.argv.index('--') + 1:]; V, SI, MODE = os.path.abspath(A[0]), int(A[1]), A[2]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+from lib import *
+import orte
+from mathutils import Vector
+
+ST = json.load(open(os.path.join(V, 'story.json'), encoding='utf8')); TL = json.load(open(os.path.join(V, 'timing.json')))
+SC = ST['scenes'][SI]; BEATS = [b for b in TL['beats'] if b['scene'] == SI]; S0, S1 = TL['scenes'][SI]
+R = random.Random(zlib.crc32(f"{ST.get('id')}{SI}".encode()))
+so, bg2 = world(SC.get('time', 'tag')); INFO = orte.build(SC['place'], SC.get('time', 'tag'), R, so, bg2)
+SIZE = SC.get('size', {}); POS = SC.get('pos', {})
+
+# ---------------------------------------------------------------- Figuren
+def make(key, look, loc, rotz, size):
+    shirt = col(look.get('shirt', 'blue'))
+    f = figure(key, loc, rotz, size, col(look.get('skin', 'yellow'), True), shirt, col(look.get('pants', 'navy')), col(look.get('shoes', 'black')),
+               col(look.get('hair', 'brown')), look.get('style', 'slab'), look.get('face', 'smile'), look.get('head', 1.0))
+    extras(f, look.get('extras'), shirt)
+    if look.get('hold'): prop(look['hold'], f.hand_r)
+    f.base, f.rot0, f.size = Vector(loc), rotz, size; return f
+CAST = {}
+front = [k for k in SC['cast'] if POS.get(k, 'front') != 'back']; back = [k for k in SC['cast'] if POS.get(k) == 'back']
+def row(keys, y, gap=.45):
+    sz = [SIZE.get(k, ST['cast'][k]['look'].get('scale', 1)) for k in keys]; w = [max(1.0, 1.55 * s) + gap for s in sz]
+    x = -sum(w) / 2
+    for k, s, wi in zip(keys, sz, w):
+        cx = x + wi / 2; x += wi; p = POS.get(k, ''); cx += -1.2 if p == 'left' else 1.2 if p == 'right' else 0
+        CAST[k] = make(k, ST['cast'][k]['look'], (cx, y, 0), -.28 * (1 if cx > .1 else -1 if cx < -.1 else 0), s)
+row(front, 0); row(back, INFO['back'], 1.5)
+SK = ['f5c199', '8d5a3a', 'ffddb8', 'e0a878', '6f4630']; SH = ['f15fa6', '37b36a', 'ffc928', 'f2f2f2', 'ff8a3d', '43b7e8', '9a6be0']
+HR = ['2a1b18', 'ff8a1f', 'f0c860', '6b3f22', '8c2f2f']; STY = ['bun', 'cap', 'long', 'slab', 'messy']
+CROWD = []; (x0, x1), (y0, y1) = INFO['crowd']
+for i in range(SC.get('extras', 0)):
+    for _ in range(40):
+        p = (R.uniform(x0, x1), R.uniform(y0, y1))
+        if all((p[0] - c.base.x) ** 2 + (p[1] - c.base.y) ** 2 > 1.7 for c in CROWD + list(CAST.values())): break
+    j = R.randrange(100); s = SIZE.get('crowd', R.uniform(.82, 1.02))
+    f = figure(f'p{i}', (*p, 0), R.uniform(-.4, .4), s, mat('sk' + SK[j % 5], SK[j % 5]), mat('sh' + SH[j % 7], SH[j % 7]),
+               [mat('jeans', '35508f'), mat('dk', '3b3f4d'), mat('beige', 'd2a468')][j % 3], [WHITE, BLACK][j % 2], mat('hr' + HR[j % 5], HR[j % 5]), STY[j % 5])
+    f.base, f.rot0, f.size = Vector((*p, 0)), f.root.rotation_euler.z, s; CROWD.append(f)
+ALL = list(CAST.values()) + CROWD
+for i, f in enumerate(ALL): f.seed = i * 1.37
+
+# ---------------------------------------------------------------- Bewegungen
+def mouth(f, o, smile=1, flat=None):
+    flat = (.05 if f.flat else 1) if flat is None else flat
+    f.open.scale = (1, .2, .01 + 1.0 * o); k = 1 if o < .12 else .01; f.mouth.scale = (k * smile, k, k * flat)
+def blink(f, T, size=1):
+    u = (T + f.seed * .77) % 2.9; b = 1 - .93 * math.exp(-((u - 1.4) / .05) ** 2)
+    for e in f.eyes: e.scale = (size, 1, size * b)
+def brows(f, up, tilt=0):
+    for b, sx in zip(f.brows, (-1, 1)): b.location.z = .78 + up; b.rotation_euler.y = sx * tilt
+def arm(f, l=None, r=None):
+    if l: f.arms[0].rotation_euler = l
+    if r: f.arms[1].rotation_euler = r
+def reset(f):
+    f.root.rotation_euler = (0, 0, f.rot0); f.hip.rotation_euler = (0, 0, 0); f.head.rotation_euler = (0, 0, 0)
+    for i, l in enumerate(f.legs): l.rotation_euler = (0, 0, 0); f.feet[i].location = ((-.3, .3)[i], 0, 0); f.feet[i].rotation_euler = (0, 0, 0)
+    brows(f, 0); mouth(f, 0)
+def idle(f, T):
+    s = f.seed; blink(f, T); f.head.rotation_euler = (.03 * sin(T * 3 + s), 0, .08 * sin(T * 1.7 + s * 2))
+    arm(f, (.1 * sin(T * 3 + s), .05, 0), (-.1 * sin(T * 3 + s), -.05, 0))
+def walkcycle(f, T, v=6, a=.5):
+    for i, q in enumerate((0, pi)):
+        r = a * sin(T * v + f.seed + q); f.legs[i].rotation_euler.x = r; L = f.hip.location.z
+        f.feet[i].location = (f.feet[i].location.x, L * sin(r), L * (1 - cos(r))); f.feet[i].rotation_euler.x = r; f.arms[1 - i].rotation_euler = (r * .9, 0, 0)
+def act(f, a, T, u):
+    s, k = f.seed, f.root.scale.x; z = f.root.location
+    if a == 'jump': z.z += .55 * k * abs(sin(u * 8))
+    elif a == 'cheer':
+        z.z += .3 * k * abs(sin(T * 8 + s)); f.head.rotation_euler = (-.35, 0, .1 * sin(T * 9 + s)); mouth(f, .8)
+        arm(f, (-2.8 + .3 * sin(T * 14 + s), .2, 0), (-2.8 + .3 * sin(T * 14 + s + 1), -.2, 0))
+    elif a in ('panic', 'scared'):
+        z.z += .15 * k * abs(sin(T * 12 + s)); f.head.rotation_euler = (-.1, 0, .25 * sin(T * 15 + s)); mouth(f, .95); brows(f, .1, -.35)
+        arm(f, (-2.6 + .5 * sin(T * 19 + s), .3, 0), (-2.6 - .5 * sin(T * 19 + s), -.3, 0))
+        if a == 'panic':
+            for l, q in zip(f.legs, (0, pi)): l.rotation_euler.x = .5 * sin(T * 14 + s + q)
+    elif a == 'shock':
+        for e in f.eyes: e.scale = (1.2, 1, 1.25)
+        brows(f, .12); mouth(f, .9); arm(f, (-.6, 1.1, 0), (-.6, -1.1, 0)); f.hip.rotation_euler.x = .1
+        if u < .3: z.z += .25 * k * sin(u / .3 * pi)
+    elif a == 'sad': f.head.rotation_euler = (.35, 0, .05 * sin(T * 2)); brows(f, .02, -.4); mouth(f, 0, 1, -.8); arm(f, (.05, .02, 0), (.05, -.02, 0))
+    elif a == 'cry': f.head.rotation_euler = (.3, 0, .12 * sin(T * 18)); brows(f, .03, -.45); mouth(f, .45 + .1 * sin(T * 20), 1, -1); arm(f, (-2.0, .35, 0), (-2.0, -.35, 0))
+    elif a == 'angry': brows(f, -.03, .45); mouth(f, 0, 1, -1); arm(f, (-.3 + .2 * sin(T * 22), .35, 0), (-.3 - .2 * sin(T * 22), -.35, 0)); z.z += .05 * k * abs(sin(T * 22))
+    elif a == 'point': arm(f, None, (-1.6, -.05, 0)); f.head.rotation_euler.x = .05
+    elif a == 'wave': arm(f, None, (0, -2.5 + .4 * sin(T * 10), 0))
+    elif a == 'look_up': f.head.rotation_euler = (-.6, 0, .05 * sin(T * 3))
+    elif a == 'laugh':
+        q = abs(sin(T * 14)); z.z += .07 * k * q; f.head.rotation_euler = (-.25 + .1 * q, 0, 0); mouth(f, .55 + .4 * q)
+        for e in f.eyes: e.scale = (1, 1, .3)
+        arm(f, (-.8, .25, 0), (-.8, -.25, 0)); f.hip.rotation_euler.x = -.08 * q
+    elif a == 'dance': f.hip.rotation_euler.y = .25 * sin(T * 8); z.z += .12 * k * abs(sin(T * 8)); arm(f, (-2.5 * (sin(T * 8) > 0), .3, 0), (-2.5 * (sin(T * 8) <= 0), -.3, 0))
+    elif a == 'think': arm(f, None, (-2.35, .45, 0)); f.head.rotation_euler = (-.2, 0, .25); brows(f, .06, .15)
+    elif a == 'eat': arm(f, None, (-2.4 + .15 * sin(T * 10), .35, 0)); mouth(f, .5 + .5 * sin(T * 12))
+    elif a == 'spin': f.root.rotation_euler.z += 2 * pi * ss(0, .8, u)
+    elif a == 'nod': f.head.rotation_euler.x = .22 * sin(u * 13) * math.exp(-u * 1.5)
+    elif a == 'shake': f.head.rotation_euler.z = .35 * sin(u * 14) * math.exp(-u * 1.2)
+    elif a == 'walk': walkcycle(f, T, 6, .45)
+    elif a == 'run': walkcycle(f, T, 11, .7); f.hip.rotation_euler.x = .15
+def pop(u): return 1 - math.exp(-u * 14) * cos(u * 26)
+PERSIST = {'grow', 'shrink', 'big', 'small', 'walk', 'run', 'fall', 'hide', 'show', 'turn'}
+def targets(who): return CROWD if who == 'crowd' else [CAST[who]] if who in CAST else []
+def acts_at(T):
+    """liefert (dauerhafte Zustaende, laufende kurze Aktionen)"""
+    st = {f: dict(h=1.0, m=1.0, dy=0.0, fall=0.0, hid=False, turn=0.0) for f in ALL}; now = []
+    for b in BEATS:
+        sb = SC['beats'][b['beat']]
+        for acts, t0 in ((sb.get('act', {}), b['t'] - .05), (sb.get('then', {}), b['t'] + b['d'] + .05)):
+            if T < t0: continue
+            u = T - t0
+            for who, al in acts.items():
+                for a in str(al).split():
+                    for f in targets(who):
+                        q = st[f]; p = pop(u)
+                        if a == 'grow': q['h'] += .7 * p
+                        elif a == 'shrink': q['m'] *= lerp(1, .62, p)
+                        elif a == 'big': q['m'] *= lerp(1, 1.6, p)
+                        elif a == 'small': q['m'] *= lerp(1, .4, p)
+                        elif a in ('walk', 'run'): q['dy'] -= min(u, max(0, b['until'] - t0)) * (1.1 if a == 'walk' else 2.4) * f.size
+                        elif a == 'fall': q['fall'] = ss(0, .35, u)
+                        elif a == 'hide': q['hid'] = True
+                        elif a == 'show': q['hid'] = False
+                        elif a == 'turn': q['turn'] = pi * ss(0, .4, u)
+                        if T < b['until'] and (a not in PERSIST or a in ('walk', 'run')): now.append((f, a, u))
+    return st, now
+
+def beat_at(T):
+    for b in BEATS:
+        if b['cut'] <= T < b['cut_end']: return b
+    return BEATS[-1] if T >= BEATS[-1]['cut'] else BEATS[0]
+def env(b, T):
+    k = (T - b['t']) * 30; e = b['env']
+    if k < 0 or k >= len(e) - 1: return 0
+    i = int(k); return lerp(e[i], e[i + 1], k - i)
+
+def pose(T):
+    b = beat_at(T); spk = CAST.get(b['say']); st, now = acts_at(T)
+    for f in ALL:
+        q = st[f]; reset(f); f.root.scale = (f.size * q['m'],) * 3; stretch(f, q['h']); hide(f.root, q['hid'])
+        f.root.location = f.base + Vector((0, q['dy'], 0)); f.root.rotation_euler.z = f.rot0 + q['turn']; idle(f, T)
+        if spk and f is not spk and not q['hid']:                      # Zuhoerer schauen den Sprecher an
+            d = spk.root.location - f.root.location; a = math.atan2(d.x, -d.y) - f.root.rotation_euler.z
+            a = (a + pi) % (2 * pi) - pi; f.head.rotation_euler.z = max(-.7, min(.7, a))
+            hz = (spk.size * st[spk]['m']) * (LEG * st[spk]['h'] + TOR + .5) - (f.size * q['m']) * (LEG * q['h'] + TOR + .5)
+            f.head.rotation_euler.x = -max(-.4, min(.6, math.atan2(hz, max(.5, d.length)) * .8))
+    for f, a, u in now: act(f, a, T, u)
+    if spk and b['t'] <= T <= b['t'] + b['d'] + .1:
+        o = min(1, env(b, T) * 1.15)
+        if not any(f is spk and a == 'laugh' for f, a, u in now): mouth(spk, o)
+    for f in ALL:
+        fl = st[f]['fall']
+        if fl: f.root.rotation_euler.x = -pi / 2 * fl; f.root.location.z += .31 * f.root.scale.x * fl
+    return b, st
+
+# ---------------------------------------------------------------- Kamera
+CAM = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); COL.objects.link(CAM); S.camera = CAM; CAM.data.clip_end = 600; CAM.data.clip_start = .03
+def aim(pos, tgt, lens):
+    CAM.data.lens = lens; CAM.location = pos; CAM.rotation_euler = (Vector(tgt) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
+def head(f): return f.head.matrix_world @ Vector((0, 0, .5))
+def top(f): return (f.head.matrix_world @ Vector((0, 0, f.top))).z
+def facing(f):
+    d = f.root.matrix_world.to_3x3() @ Vector((0, -1, 0)); d.z = 0
+    if d.length < .2: d = Vector((0, -1, 0))
+    return d.normalized()
+def group(keys, st):
+    fs = [CAST[k] for k in keys if k in CAST and not st[CAST[k]]['hid']]
+    return fs or [f for f in ALL if not st[f]['hid']] or ALL
+def shot(b, st, u):
+    sb = SC['beats'][b['beat']]; spec = sb.get('shot') or (f"close:{b['say']}" if b['say'] in CAST else 'wide')
+    kind, _, who = spec.partition(':'); who = [w.strip() for w in who.split(',') if w.strip()]
+    dr = (zlib.crc32(f"{SI}{b['beat']}".encode()) % 3 - 1) * .5
+    if kind in ('close', 'medium', 'low') and who and who[0] in CAST and not st[CAST[who[0]]]['hid']:
+        f = CAST[who[0]]; d = facing(f); side = Vector((-d.y, d.x, 0)); hp = head(f); s = f.head.matrix_world.to_scale().x; base = f.root.location
+        H = max(.4, top(f) - base.z)
+        if kind == 'close': aim(hp + d * (3.7 * s * (1 - .07 * u)) + side * (.5 * s * dr) + Vector((0, 0, .15 * s)), hp + Vector((0, 0, -.12 * s)), 32)
+        elif kind == 'medium': tg = Vector((base.x, base.y, base.z + .55 * H)); aim(tg + d * ((1.2 * H + .5) * (1 - .06 * u)) + side * (.25 * H * dr) + Vector((0, 0, .1 * H)), tg, 30)
+        else: aim(base + d * max(1.1, .8 * H) * (1 - .05 * u) + side * (.3 * dr) + Vector((0, 0, .22 * min(1.5, H))), Vector((base.x, base.y, base.z + .8 * H)), 20)
+        return
+    fs = group(who if kind == 'two' else [], st) if kind in ('two',) else [f for f in CAST.values() if not st[f]['hid']] or group([], st)
+    xs = [f.root.location.x for f in fs]; ys = [f.root.location.y for f in fs]; Hm = max(top(f) for f in fs)
+    w = max(xs) - min(xs) + 1.6 * max(f.root.scale.x for f in fs); cx = (max(xs) + min(xs)) / 2; cy = sum(ys) / len(ys)
+    if kind == 'top':
+        zc = 4.5 if INFO['indoor'] else max(9, 2.2 * Hm); aim((cx + .3 * dr, cy - .35 * zc, zc * (1 - .06 * u)), (cx, cy, 0), 16 if INFO['indoor'] else 26); return
+    dist = max((w / 2 + .5) / .36, (Hm * .6) / .643 + .6, 3.2) * (1 - .07 * u)
+    aim((cx + dr * .6 + .4 * u * dr, min(ys) - dist, min(Hm * .55, 2.4) + .25), (cx, cy, Hm * .45), 28)
+
+# ---------------------------------------------------------------- Render
+S.render.engine = 'BLENDER_EEVEE'; S.eevee.taa_render_samples = 24
+for k_, v_ in (('use_raytracing', False), ('use_shadows', True), ('use_fast_gi', True)):
+    if hasattr(S.eevee, k_): setattr(S.eevee, k_, v_)
+S.render.resolution_x, S.render.resolution_y = 1080, 1920; S.render.fps = 30; S.view_settings.view_transform = 'Standard'
+S.render.image_settings.file_format = 'PNG'; S.render.use_persistent_data = True
+def render(T, path):
+    b, st = pose(T); bpy.context.view_layer.update(); shot(b, st, (T - b['cut']) / max(.01, b['cut_end'] - b['cut']))
+    S.render.filepath = path; bpy.ops.render.render(write_still=True)
+if MODE == 'still':
+    S.render.resolution_percentage = 35; os.makedirs(os.path.join(V, 'stills'), exist_ok=True)
+    for b in BEATS:
+        for q in (.25, .85):
+            render(lerp(b['cut'], b['cut_end'], q), os.path.join(V, 'stills', f'{SI:02d}_{b["beat"]:02d}_{int(q*100):02d}.png'))
+else:
+    os.makedirs(os.path.join(V, 'frames'), exist_ok=True); tt = time.time(); c = 0
+    PART, OF = (int(A[3]), int(A[4])) if len(A) > 4 else (0, 1)   # Aufteilen auf mehrere Rechner
+    for fr in range(round(S0 * 30), round(S1 * 30)):
+        if fr % OF != PART: continue
+        p = os.path.join(V, 'frames', f'f_{fr:05d}.png')
+        if not os.path.exists(p): render(fr / 30, p); c += 1
+    print(f'SZENE {SI} {c} Bilder {time.time() - tt:.0f}s', flush=True)
+print('FERTIG')

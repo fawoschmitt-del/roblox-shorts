@@ -1,0 +1,96 @@
+name: Taegliches Video
+
+on:
+  schedule:
+    - cron: '0 12 * * *'        # 12:00 UTC = 13:00 Uhr deutscher Winterzeit
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Nur Test (Geschichte bleibt im Vorrat)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: video
+
+jobs:
+  stimme:
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.n.outputs.id }}
+      szenen: ${{ steps.n.outputs.szenen }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/kokoro, key: kokoro-v1.0 }
+      - name: Kokoro laden
+        run: |
+          mkdir -p ~/kokoro; cd ~/kokoro
+          U=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f kokoro-v1.0.onnx ] || curl -fsSLO $U/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ] || curl -fsSLO $U/voices-v1.0.bin
+          pip install -q kokoro-onnx
+      - id: n
+        run: python cloud/naechste.py
+      - run: KOKORO_DIR=~/kokoro python stimmen.py arbeit
+      - uses: actions/upload-artifact@v4
+        with: { name: arbeit, path: arbeit/, retention-days: 2 }
+
+  bilder:
+    needs: stimme
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.3.1 }
+      - run: bash cloud/blender.sh
+      - uses: actions/download-artifact@v4
+        with: { name: arbeit, path: arbeit }
+      - name: Bilder rendern
+        run: |
+          for i in $(seq 0 $(( ${{ needs.stimme.outputs.szenen }} - 1 ))); do
+            bash cloud/b.sh engine/film.py -- arbeit $i anim ${{ matrix.teil }} 20
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: 'bilder-${{ matrix.teil }}', path: arbeit/frames/, retention-days: 2 }
+
+  schnitt:
+    needs: [stimme, bilder]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.3.1 }
+      - run: bash cloud/blender.sh
+      - uses: actions/download-artifact@v4
+        with: { name: arbeit, path: arbeit }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'bilder-*', path: arbeit/frames, merge-multiple: true }
+      - name: Ton, Untertitel, Video
+        run: bash cloud/b.sh schnitt.py -- arbeit
+      - name: Kontrollbogen
+        run: xvfb-run -a blender -b --factory-startup -P bogen.py -- arbeit/kontrolle.png 10 180 $(ls arbeit/check/*.png | sort) > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 'VIDEO-${{ needs.stimme.outputs.id }}'
+          path: |
+            arbeit/video.mp4
+            arbeit/beschreibung.txt
+            arbeit/kontrolle.png
+          retention-days: 30
+      - name: Vorrat weiterzaehlen
+        if: ${{ !inputs.test }}
+        run: |
+          python3 cloud/naechste.py fertig
+          git config user.name "video-bot"; git config user.email "video-bot@users.noreply.github.com"
+          git add vorrat fertig verlauf.json
+          git commit -m "Video ${{ needs.stimme.outputs.id }}"
+          git push
