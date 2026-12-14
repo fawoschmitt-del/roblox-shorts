@@ -21,6 +21,40 @@ def palm(x, y, s=1):
     for i in range(7): cone('st', .28 - i * .02, .26 - i * .02, .75, (i * .08, 0, .37 + i * .7), mat('palmst', 'a87a4a', .9), r, 8, (0, .06, 0))
     for i in range(7): a = i * 2 * pi / 7; box('bl', (2.6, .55, .06), (.56 + cos(a) * 1.2, sin(a) * 1.2, 5.0 - .25), mat('palmbl', '3faa4a', .8), r, .02, (0, .35, a)).scale.x = 1
 def lamp(x, y): cone('p', .07, .05, 4, (x, y, 2), mat('pole', '3a4054', .4), None, 8); ball('b', .22, (x, y, 4.1), mat('bulb', 'fff3c0', .3, .5))
+CARS = ['e8323c', '2f7ff0', 'ffd23e', 'ffffff', '33b36b', 'ff8a2a']
+def car(x, y, rot, i):
+    r = empty('car', (x, y, 0)); r.rotation_euler.z = rot; m = mat(f'car{i%6}', CARS[i % 6], .35)
+    box('cb', (1.8, 3.8, .8), (0, 0, .7), m, r, .12); box('ct', (1.6, 2, .7), (0, -.2, 1.42), m, r, .12)
+    gl = mat('glass', '9fe3ff', .12); box('cw', (1.64, 1.6, .5), (0, -.2, 1.45), gl, r, .06)
+    for a in (-1, 1):
+        for b in (-1.2, 1.2): cone('rad', .38, .38, .3, (a * .86, b, .38), mat('reifen', '222630', .8), r, 12, (0, pi / 2, 0))
+    for a in (-.6, .6): box('li', (.35, .08, .2), (a, -1.9, .8), mat('scheinw', 'fff7d0', .3, 1.5), r, .02)
+def bench(x, y, rot=0):
+    r = empty('bench', (x, y, 0)); r.rotation_euler.z = rot; bk = mat('bank', 'a0623a', .7); pl = mat('pole', '3a4054', .4)
+    box('bs', (2.2, .65, .12), (0, 0, .62), bk, r); box('bl', (2.2, .12, .6), (0, .3, 1.0), bk, r)
+    for q in (-.9, .9): box('bb', (.1, .55, .62), (q, 0, .31), pl, r, .02)
+def hydrant(x, y):
+    m = mat('hydr', 'e8323c', .4); cone('h', .2, .2, .7, (x, y, .35), m, None, 10); ball('hk', .2, (x, y, .72), m)
+    cone('hs', .08, .08, .5, (x, y, .5), m, None, 8, (0, pi / 2, 0))
+def bin_(x, y, c='3d8a4a'):
+    cone('tonne', .32, .28, .9, (x, y, .45), mat('tonne' + c, c, .6), None, 12); cone('deckel', .36, .36, .08, (x, y, .93), mat('pole', '3a4054', .4), None, 12)
+def bush(x, y, s=1):
+    m = mat('busch', '3aa047', .9)
+    for dx, dy, q in ((0, 0, .7), (.5, .1, .5), (-.45, 0, .55)): ball('bu', q * s, (x + dx * s, y + dy * s, q * s * .7), m, low=True)
+def sign(x, y, txt, c='2f7ff0', rot=0):
+    r = empty('sign', (x, y, 0)); r.rotation_euler.z = rot
+    cone('sp', .06, .06, 2.6, (0, 0, 1.3), mat('pole', '3a4054', .4), r, 8); box('sb', (1.6, .08, .6), (0, -.06, 2.5), mat('schild' + c, c, .5), r, .03)
+    text('st', txt, .3, (0, -.12, 2.5), WHITE, r)
+def fence(x0, x1, y, c='ffffff'):
+    m = mat('zaun' + c, c, .7); n = int(abs(x1 - x0) / .6)
+    for i in range(n + 1): box('zl', (.12, .08, 1), (x0 + (x1 - x0) * i / n, y, .5), m, None, .02)
+    for z in (.35, .75): box('zq', (abs(x1 - x0), .06, .1), ((x0 + x1) / 2, y, z), m, None, 0)
+def flowerpot(x, y, i=0):
+    cone('topf', .4, .3, .6, (x, y, .3), mat('topf', 'c46a3a', .8), None, 10)
+    for j in range(5): ball('bp', .13, (x + cos(j * 1.26) * .2, y + sin(j * 1.26) * .2, .7), mat(f'bl{(i+j)%4}', ['ff6b8a', 'ffd23e', 'ffffff', 'b07cff'][(i + j) % 4], .6), low=True)
+def mailbox(x, y):
+    m = mat('post', 'ffcc00', .5); cone('mp', .06, .06, 1, (x, y, .5), mat('pole', '3a4054', .4), None, 8); box('mb', (.5, .7, .45), (x, y, 1.2), m, None, .1)
+
 def clouds(R, n=12, y=(85, 150), night=False):
     cm = mat('cloudn', '8090b8', 1, .05) if night else mat('cloud', 'ffffff', 1, .12)
     for i in range(n):
@@ -56,6 +90,19 @@ def build(place, time, R, so, bg2):
                 house(s * 9.3, y + R.uniform(-.4, .4), s, k, R); k += 1
                 if k % 2: tree(s * 5.4, y + 3.5, R.uniform(.8, 1.05))
                 else: lamp(s * 4.1, y + 3.5)
+        for j, y in enumerate(range(9, 64, 9)):                # geparkte Autos am Strassenrand
+            for sd in (-1, 1):
+                if R.random() < .7: car(sd * 2.4, y + R.uniform(-1, 1), pi if sd > 0 else 0, j * 2 + (sd > 0) + R.randint(0, 5))
+        for y in range(8, 64, 5):
+            for sd in (-1, 1):
+                c = R.randint(0, 4)
+                if c == 0: hydrant(sd * 3.9, y + 1)
+                elif c == 1: bin_(sd * 5.5, y + 1, R.choice(['3d8a4a', '2f6bd0', '9a9a9a']))
+                elif c == 2: bush(sd * 6.3, y + 1.5, R.uniform(.8, 1.1))
+                elif c == 3: flowerpot(sd * 5.6, y + 1, y)
+                else: mailbox(sd * 6.0, y + 1)
+        sign(5.3, 12, 'MAIN ST', '2f9a4a'); sign(-5.3, 30, 'SCHOOL', 'f0a020')
+        lamp(-3.4, 7.5); sign(3.3, 7.5, 'STOP', 'e8323c'); flowerpot(-3.9, 1.5, 1); hydrant(3.8, 1.5)
         mountains(); sky_extras(time, R); info['width'] = 6.5
     elif place == 'park':
         grass('62c752'); box('weg', (3.2, 160, .05), (0, 30, -.1), mat('weg', 'd9c49a', .9), bevel=0)
@@ -66,6 +113,11 @@ def build(place, time, R, so, bg2):
         bk = mat('bank', 'a0623a', .7)
         for dx in (-3.5, 3.5):
             box('bs', (2.4, .7, .12), (dx, 6, .7), bk); box('bl', (2.4, .12, .7), (dx, 6.35, 1.1), bk); [box('bb', (.1, .6, .7), (dx + q, 6, .35), mat('pole', '3a4054')) for q in (-1, 1)]
+        for x, y in ((-7, 10), (7, 10), (-2.5, 18), (2.5, 24)): lamp(x, y)
+        for x, y in ((-5.5, 7), (5.5, 7.5), (-3, 16)): bin_(x, y)
+        bench(-3.2, 16, 0); bench(3.2, 20, 0)
+        for x, y in ((-6.5, 12), (8, 15), (-9, 18), (6, 22), (-4.5, 26)): bush(x, y, R.uniform(.9, 1.3))
+        sign(9.5, 8, 'CITY PARK', '2f9a4a'); lamp(-3.6, 7.5); sign(3.6, 7.5, 'CITY PARK', '2f9a4a'); bush(-4, 2, 1.2); bin_(3.9, 2)
         for i in range(40): ball('blume', .14, (R.uniform(-9, 9), R.uniform(3, 14), .1), mat(f'bl{i%4}', ['ff6b8a', 'ffd23e', 'ffffff', 'b07cff'][i % 4], .6), low=True)
         mountains(); sky_extras(time, R)
     elif place == 'court':
@@ -76,6 +128,10 @@ def build(place, time, R, so, bg2):
         box('post', (.25, .25, 5), (1.3, 8, 2.5), mat('pole', '3a4054'), bevel=.03); box('board', (2.6, .12, 1.7), (1.3, 7.8, 5.2), WHITE, bevel=.04)
         box('sq', (1, .14, .7), (1.3, 7.78, 4.95), mat('red', 'e8323c'), bevel=.02); torus('rim', .5, .045, (1.3, 7.15, 4.5), mat('rim', 'ff5a1f'))
         for i in range(10): a = i * pi / 5; cone('net', .015, .015, .75, (1.3 + cos(a) * .42, 7.15 + sin(a) * .42, 4.13), WHITE, None, 5, (sin(a) * .2, -cos(a) * .2, 0))
+        fence(-10, 10, 13.5, '9aa3b5'); fence(-10, 10, -6, '9aa3b5')
+        for sd in (-1, 1): bench(sd * 7, 10.5, 0); bin_(sd * 8.8, 11, '2f6bd0'); lamp(sd * 10, 12.5)
+        for x in (-12, 12): car(x, 18, pi / 2, int(x > 0) + 1)
+        lamp(-4, 9); bin_(4, 2, '2f6bd0'); bench(-4.5, 2.5, pi / 2)
         sky_extras(time, R)
     elif place == 'strand':
         box('sand', (300, 60, .1), (0, -10, -.1), mat('sand', 'f3d9a4', .95), bevel=0); box('meer', (300, 200, .1), (0, 120, -.25), mat('meer', '2fa6e8', .08, .1), bevel=0)
@@ -84,6 +140,15 @@ def build(place, time, R, so, bg2):
         sch = empty('schirm', (4, 5, 0)); cone('sst', .05, .05, 2.8, (0, 0, 1.4), WHITE, sch, 8)
         for i in range(8): a = i * pi / 4; cone('ss', 1.6, .02, .6, (0, 0, 2.9), mat(f'sc{i%2}', 'ff4d6d' if i % 2 else 'ffffff', .6), sch, 8)
         box('tuch', (1.4, 2.4, .03), (-3.5, 4, .0), mat('tuch', '4aa8ff', .8), None, .01)
+        t = empty('turm', (-9, 11, 0)); wd = mat('holzt', 'e8e2d0', .8)
+        for a in (-1, 1):
+            for b in (-1, 1): cone('tb', .1, .1, 3, (a * .8, b * .8, 1.5), wd, t, 6)
+        box('tp', (2.2, 2.2, .15), (0, 0, 3), wd, t); box('th', (2, 2, 1.3), (0, 0, 3.7), mat('turmr', 'e8323c', .6), t, .05)
+        box('tr', (2.4, 2.4, .2), (0, 0, 4.4), wd, t, .05)
+        for i, (x, y) in enumerate(((5.5, 3), (-1.5, 9), (9, 12))): ball('wball', .45, (x, y, .4), mat(f'bball{i%2}', ['ff4d6d', '2f7ff0'][i % 2], .4))
+        for i, x in enumerate((8.5, 9.3)): box('surf', (.6, .12, 2.6), (x, 7, 1.3), mat(f'surf{i}', ['ffd23e', '33c3a0'][i], .4), None, .25, (0, .15, 0))
+        cone('eimer', .3, .22, .45, (-2.5, 6.5, .22), mat('eimer', '2f7ff0', .5), None, 10)
+        bin_(-11.5, 6, 'ff8a2a'); sign(3.6, 8, 'BEACH', '2fa6e8'); ball('wball', .45, (3.6, 1.5, .4), mat('bball0', 'ff4d6d', .4))
         if time != 'nacht': ball('sonne', 9, (40, 170, 40), mat('sonne', 'fff1a8', .5, 3))
         sky_extras(time, R); info['crowd'] = ((-6, 6), (3, 8))
     elif place == 'klasse':
