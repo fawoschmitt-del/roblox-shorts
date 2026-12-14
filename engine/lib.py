@@ -63,7 +63,8 @@ def arc(name, w, dip, thick, loc, parent):
     sp = cu.splines.new('POLY'); n = 14; sp.points.add(n)
     for i in range(n + 1): t = i / n * 2 - 1; sp.points[i].co = (t * w, 0, dip * (t * t - 1), 1)
     o = bpy.data.objects.new(name, cu); COL.objects.link(o); cu.materials.append(BLACK); o.location = loc; o.parent = parent; return o
-FONT = bpy.data.fonts.load('C:/Windows/Fonts/ariblk.ttf')
+import glob as _g, os
+FONT = bpy.data.fonts.load(next(p for p in [os.environ.get('FONT', ''), 'C:/Windows/Fonts/ariblk.ttf', *_g.glob('/usr/share/fonts/**/Roboto-Black.ttf', recursive=True), *_g.glob('/usr/share/fonts/**/DejaVuSans-Bold.ttf', recursive=True)] if p and os.path.exists(p)))
 def text(name, body, size, loc, m, parent=None, rot=(pi / 2, 0, 0)):
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = body; cu.size = size; cu.font = FONT; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     cu.materials.append(m); o = bpy.data.objects.new(name, cu); COL.objects.link(o); o.location = loc; o.rotation_euler = rot; o.parent = parent; return o

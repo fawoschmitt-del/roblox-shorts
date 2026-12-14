@@ -40,8 +40,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: arbeit, path: arbeit/, retention-days: 2 }
 
+  blender:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.3.1 }
+      - run: bash cloud/blender.sh
+
   bilder:
-    needs: stimme
+    needs: [stimme, blender]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
