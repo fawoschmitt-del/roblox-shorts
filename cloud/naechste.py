@@ -10,6 +10,7 @@ AR = os.path.join(R, 'arbeit')
 if len(sys.argv) > 1 and sys.argv[1] == 'fertig':
     info = json.load(open(os.path.join(AR, 'quelle.json'), encoding='utf8'))
     ST = json.load(open(os.path.join(AR, 'story.json'), encoding='utf8'))
+    os.makedirs(os.path.join(R, 'fertig'), exist_ok=True)
     shutil.move(os.path.join(R, 'vorrat', info['datei']), os.path.join(R, 'fertig', info['datei']))
     vp = os.path.join(R, 'verlauf.json'); v = json.load(open(vp, encoding='utf8'))
     v.append(dict(datum=heute, id=ST['id'], titel=ST['title'], regel=ST.get('description', ''),
