@@ -1,0 +1,36 @@
+{
+  "title": "If You Trip Someone, You Slip On Everything",
+  "description": "In this school, if you trip someone, you slip on everything for a whole day. Chad thought it was funny.",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "chad": {"name": "Chad", "voice": "am_fenrir", "speed": 1.1, "pitch": 1.05,
+             "look": {"skin": "light", "shirt": "gold", "pants": "black", "shoes": "white", "hair": "gold", "style": "slab", "scale": 0.85, "head": 1.1, "face": "flat"}},
+    "timmy": {"name": "Timmy", "voice": "af_sky", "speed": 1.1, "pitch": 1.22,
+              "look": {"skin": "yellow", "shirt": "green", "pants": "blue", "shoes": "white", "hair": "brown", "style": "messy", "scale": 0.5, "head": 1.25, "face": "smile", "extras": ["glasses"], "hold": "book"}}
+  },
+  "scenes": [
+    {"place": "flur", "time": "tag", "mood": "frech", "cast": ["chad", "timmy"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this school, if you trip someone, you slip on everything for a whole day.", "shot": "wide"},
+       {"say": "narrator", "text": "Chad thought tripping people was the funniest thing ever.", "shot": "medium:chad", "act": {"chad": "laugh"}},
+       {"say": "chad", "text": "Oops! Watch your step, Timmy!", "shot": "two:chad,timmy", "act": {"chad": "point"}, "then": {"timmy": "fall", "crowd": "laugh"}, "sfx": ["crash"]},
+       {"say": "narrator", "text": "Everybody laughed. But then Chad took one single step.", "shot": "medium:chad", "then": {"chad": "fall"}}
+     ]},
+    {"place": "klasse", "time": "tag", "mood": "chaos", "cast": ["chad", "timmy"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "He slipped in class. He slipped on the stairs. He slipped on nothing.", "shot": "wide", "act": {"chad": "fall", "crowd": "laugh"}, "sfx": ["boing"]},
+       {"say": "chad", "text": "Why is the floor so slippery today?", "shot": "close:chad", "act": {"chad": "panic"}},
+       {"say": "timmy", "text": "It's not the floor, Chad. It's you.", "shot": "close:timmy", "act": {"timmy": "laugh"}},
+       {"say": "narrator", "text": "By lunch, Chad had fallen forty-seven times.", "shot": "top", "act": {"chad": "fall"}}
+     ]},
+    {"place": "flur", "time": "abend", "mood": "froh", "cast": ["chad", "timmy"], "extras": 4,
+     "beats": [
+       {"say": "narrator", "text": "So Chad helped Timmy pick up all his books.", "shot": "two:chad,timmy", "act": {"chad": "nod"}},
+       {"say": "chad", "text": "Sorry about this morning, Timmy. That wasn't cool.", "shot": "close:chad", "act": {"chad": "sad"}},
+       {"say": "narrator", "text": "And just like that, his feet stopped slipping.", "shot": "medium:chad", "act": {"chad": "jump"}, "sfx": ["magic"]},
+       {"say": "timmy", "text": "Wanna walk to class together? Carefully?", "shot": "close:timmy", "act": {"timmy": "laugh"}, "then": {"chad": "laugh"}},
+       {"say": "narrator", "text": "They did. And neither of them fell. Well, almost.", "shot": "wide", "act": {"crowd": "laugh"}, "then": {"chad": "fall"}, "hold": 0.5}
+     ]}
+  ]
+}

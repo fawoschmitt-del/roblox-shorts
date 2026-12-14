@@ -1,0 +1,38 @@
+{
+  "title": "Too Loud? You Get Muted",
+  "description": "In this school, if you're too loud, you get muted. Just like in a video game. Max is VERY loud.",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "max": {"name": "Max", "voice": "am_liam", "speed": 1.15, "pitch": 1.15,
+            "look": {"skin": "yellow", "shirt": "red", "pants": "blue", "shoes": "white", "hair": "orange", "style": "messy", "scale": 0.6, "head": 1.25, "face": "smile"}},
+    "teacher": {"name": "Mrs. Lane", "voice": "bf_isabella", "speed": 1.1,
+                "look": {"skin": "tan", "shirt": "purple", "pants": "grey", "shoes": "black", "hair": "black", "style": "bun", "scale": 1.0, "extras": ["glasses"]}},
+    "eva": {"name": "Eva", "voice": "af_bella", "speed": 1.1, "pitch": 1.2,
+            "look": {"skin": "light", "shirt": "teal", "pants": "black", "shoes": "white", "hair": "gold", "style": "long", "scale": 0.6, "head": 1.2, "face": "smile", "hold": "ball"}}
+  },
+  "scenes": [
+    {"place": "klasse", "time": "tag", "mood": "frech", "cast": ["max", "teacher"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "In this school, if you're too loud, you get muted. Just like in a video game.", "shot": "wide"},
+       {"say": "max", "text": "Hey everybody! Guess what I had for breakfast!", "shot": "close:max", "act": {"max": "cheer"}},
+       {"say": "teacher", "text": "Max. Inside voice, please.", "shot": "medium:teacher", "act": {"teacher": "point"}},
+       {"say": "max", "text": "This is my inside voice!", "shot": "close:max", "act": {"max": "talk"}, "then": {"max": "shock"}, "sfx": ["error"]},
+       {"say": "narrator", "text": "And just like that, Max was muted.", "shot": "medium:max", "act": {"max": "panic", "crowd": "laugh"}}
+     ]},
+    {"place": "court", "time": "tag", "mood": "spannung", "cast": ["max", "eva"], "extras": 4,
+     "beats": [
+       {"say": "narrator", "text": "He yelled. He screamed. Not a single sound came out.", "shot": "close:max", "act": {"max": "angry"}},
+       {"say": "narrator", "text": "Then at the big game, his best friend Eva got the ball.", "shot": "wide", "act": {"eva": "run", "crowd": "cheer"}},
+       {"say": "narrator", "text": "She didn't see the other team coming. Max had to warn her. But he couldn't shout.", "shot": "medium:max", "act": {"max": "panic"}},
+       {"say": "max", "text": "Eva... behind you.", "shot": "close:max", "act": {"max": "talk"}, "then": {"eva": "jump"}, "sfx": ["whoosh"]}
+     ]},
+    {"place": "court", "time": "abend", "mood": "froh", "cast": ["max", "eva"], "extras": 4,
+     "beats": [
+       {"say": "narrator", "text": "And she heard him. She dodged and scored.", "shot": "wide", "act": {"eva": "jump", "crowd": "cheer"}, "sfx": ["ding"]},
+       {"say": "eva", "text": "How did I hear you over all that noise?", "shot": "close:eva", "act": {"eva": "think"}},
+       {"say": "max", "text": "Turns out quiet works better.", "shot": "close:max", "act": {"max": "laugh"}},
+       {"say": "narrator", "text": "Max got unmuted that night. But he kept his inside voice. Mostly.", "shot": "wide", "act": {"crowd": "laugh"}, "hold": 0.5}
+     ]}
+  ]
+}

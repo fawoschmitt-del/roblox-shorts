@@ -1,0 +1,35 @@
+{
+  "title": "Fear Makes You Tiny",
+  "description": "In this town, being scared makes you smaller and being brave makes you bigger. Finn is scared of everything.",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "finn": {"name": "Finn", "voice": "am_echo", "speed": 1.1, "pitch": 1.18,
+             "look": {"skin": "yellow", "shirt": "green", "pants": "blue", "shoes": "white", "hair": "gold", "style": "messy", "scale": 0.6, "head": 1.2, "face": "flat"}},
+    "sara": {"name": "Sara", "voice": "af_heart", "speed": 1.1, "pitch": 1.2,
+             "look": {"skin": "tan", "shirt": "orange", "pants": "white", "shoes": "white", "hair": "brown", "style": "long", "scale": 0.6, "head": 1.2, "face": "smile", "hold": "ball"}}
+  },
+  "scenes": [
+    {"place": "strand", "time": "tag", "mood": "froh", "cast": ["finn", "sara"], "extras": 4,
+     "beats": [
+       {"say": "narrator", "text": "In this town, being scared makes you smaller. Being brave makes you bigger.", "shot": "wide"},
+       {"say": "narrator", "text": "Finn was scared of everything. Waves, crabs, even sand.", "shot": "medium:finn", "act": {"finn": "scared"}, "then": {"finn": "shrink"}},
+       {"say": "sara", "text": "Come on, Finn! The water is super warm!", "shot": "close:sara", "act": {"sara": "wave"}},
+       {"say": "finn", "text": "No way! What if there's a shark?", "shot": "close:finn", "act": {"finn": "panic"}, "then": {"finn": "shrink"}}
+     ]},
+    {"place": "strand", "time": "tag", "mood": "spannung", "cast": ["finn", "sara"], "extras": 4, "size": {"finn": 0.25},
+     "beats": [
+       {"say": "narrator", "text": "By lunch, Finn was smaller than a seashell.", "shot": "top"},
+       {"say": "narrator", "text": "Then a big wave pulled Sara's ball far out into the sea.", "shot": "wide", "act": {"sara": "shock"}, "sfx": ["whoosh"]},
+       {"say": "sara", "text": "My ball! My grandpa gave me that ball!", "shot": "close:sara", "act": {"sara": "cry"}},
+       {"say": "finn", "text": "I... I'll get it.", "shot": "low:finn", "act": {"finn": "nod"}, "then": {"finn": "grow"}}
+     ]},
+    {"place": "strand", "time": "abend", "mood": "froh", "cast": ["finn", "sara"], "extras": 4, "size": {"finn": 0.6},
+     "beats": [
+       {"say": "narrator", "text": "With every brave step into the water, Finn got bigger.", "shot": "medium:finn", "act": {"finn": "walk"}},
+       {"say": "narrator", "text": "He swam out, grabbed the ball and came back a giant.", "shot": "low:finn", "act": {"finn": "cheer"}, "then": {"finn": "grow"}},
+       {"say": "sara", "text": "Finn! You're the bravest kid on the whole beach!", "shot": "close:sara", "act": {"sara": "jump"}},
+       {"say": "finn", "text": "Thanks. Can we go home now? I just saw a crab.", "shot": "close:finn", "act": {"finn": "laugh"}, "then": {"crowd": "laugh"}, "sfx": ["boing"], "hold": 0.5}
+     ]}
+  ]
+}

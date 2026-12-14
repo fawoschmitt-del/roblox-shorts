@@ -1,0 +1,38 @@
+{
+  "title": "Rage Quitters Explode Into Confetti",
+  "description": "In this house, if you rage quit a game, you explode into confetti. Dylan rage quits every day.",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#gaming", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "dylan": {"name": "Dylan", "voice": "am_echo", "speed": 1.1, "pitch": 1.15,
+              "look": {"skin": "yellow", "shirt": "black", "pants": "grey", "shoes": "white", "hair": "teal", "style": "messy", "scale": 0.65, "head": 1.2, "face": "flat", "extras": ["hood"], "hold": "phone"}},
+    "lea": {"name": "Lea", "voice": "af_sky", "speed": 1.1, "pitch": 1.25,
+            "look": {"skin": "yellow", "shirt": "pink", "pants": "white", "shoes": "pink", "hair": "gold", "style": "bun", "scale": 0.45, "head": 1.25, "face": "smile"}},
+    "mom": {"name": "Mom", "voice": "af_nicole", "speed": 1.1,
+            "look": {"skin": "yellow", "shirt": "blue", "pants": "navy", "shoes": "black", "hair": "brown", "style": "long", "scale": 1.0}}
+  },
+  "scenes": [
+    {"place": "zimmer", "time": "abend", "mood": "frech", "cast": ["dylan", "lea"], "extras": 0,
+     "beats": [
+       {"say": "narrator", "text": "In this house, if you rage quit a game, you explode into confetti.", "shot": "wide"},
+       {"say": "narrator", "text": "Dylan was just one single point away from winning the game.", "shot": "medium:dylan", "act": {"dylan": "think"}},
+       {"say": "narrator", "text": "Then his little sister Lea beat him. With one hand.", "shot": "two:dylan,lea", "act": {"lea": "cheer"}},
+       {"say": "dylan", "text": "No! This game is broken! I quit!", "shot": "close:dylan", "act": {"dylan": "angry"}, "then": {"dylan": "hide"}, "sfx": ["pop"]},
+       {"say": "lea", "text": "Uh oh. Not again.", "shot": "close:lea", "act": {"lea": "laugh"}}
+     ]},
+    {"place": "zimmer", "time": "abend", "mood": "chaos", "cast": ["lea", "mom"], "extras": 0,
+     "beats": [
+       {"say": "mom", "text": "Lea! Why is there confetti everywhere?", "shot": "medium:mom", "act": {"mom": "shock"}},
+       {"say": "lea", "text": "That's Dylan. He rage quit again.", "shot": "close:lea", "act": {"lea": "point"}},
+       {"say": "narrator", "text": "It took them two whole hours to sweep him back together.", "shot": "wide", "act": {"mom": "sad"}, "sfx": ["magic"]}
+     ]},
+    {"place": "zimmer", "time": "nacht", "mood": "froh", "cast": ["dylan", "lea"], "extras": 0,
+     "beats": [
+       {"say": "dylan", "text": "Okay. Rematch. And I promise I won't quit.", "shot": "close:dylan", "act": {"dylan": "nod"}},
+       {"say": "narrator", "text": "He lost again. His face turned red. His hands started shaking.", "shot": "close:dylan", "act": {"dylan": "angry"}},
+       {"say": "dylan", "text": "Good... game... Lea.", "shot": "close:dylan", "act": {"dylan": "talk"}, "then": {"lea": "cheer"}},
+       {"say": "lea", "text": "You did it! No confetti!", "shot": "close:lea", "act": {"lea": "jump"}},
+       {"say": "narrator", "text": "No explosion. Just a really proud little sister.", "shot": "wide", "act": {"lea": "dance"}, "sfx": ["ding"], "hold": 0.5}
+     ]}
+  ]
+}

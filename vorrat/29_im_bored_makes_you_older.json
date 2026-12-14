@@ -1,0 +1,35 @@
+{
+  "title": "Saying I'm Bored Makes You Older",
+  "description": "In this house, every time you say I'm bored, you get one year older. Noah said it fifty times.",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "noah": {"name": "Noah", "voice": "am_echo", "speed": 1.1, "pitch": 1.18,
+             "look": {"skin": "brown", "shirt": "yellow", "pants": "navy", "shoes": "white", "hair": "black", "style": "messy", "scale": 0.5, "head": 1.25, "face": "flat"}},
+    "grandma": {"name": "Grandma", "voice": "bf_emma", "speed": 1.05,
+                "look": {"skin": "brown", "shirt": "pink", "pants": "beige", "shoes": "brown", "hair": "white", "style": "bun", "scale": 0.9, "extras": ["glasses", "apron"]}}
+  },
+  "scenes": [
+    {"place": "zimmer", "time": "tag", "mood": "froh", "cast": ["noah", "grandma"], "extras": 0,
+     "beats": [
+       {"say": "narrator", "text": "In this house, every time you say I'm bored, you get one year older.", "shot": "wide"},
+       {"say": "noah", "text": "Grandma, I'm bored.", "shot": "close:noah", "act": {"noah": "sad"}, "then": {"noah": "grow"}},
+       {"say": "grandma", "text": "Careful what you say, sweetie.", "shot": "close:grandma", "act": {"grandma": "laugh"}},
+       {"say": "noah", "text": "But I'm so bored! So, so, so bored!", "shot": "close:noah", "act": {"noah": "angry"}, "then": {"noah": "grow"}}
+     ]},
+    {"place": "zimmer", "time": "tag", "mood": "chaos", "cast": ["noah", "grandma"], "extras": 0, "size": {"noah": 1.1},
+     "beats": [
+       {"say": "narrator", "text": "By lunch, Noah was taller than his dad. And his back hurt.", "shot": "low:noah", "act": {"noah": "shock"}},
+       {"say": "noah", "text": "Wait! I'm way too old for cartoons now!", "shot": "close:noah", "act": {"noah": "panic"}},
+       {"say": "grandma", "text": "Then stop being bored. Come help me bake a cake.", "shot": "medium:grandma", "act": {"grandma": "wave"}},
+       {"say": "narrator", "text": "Noah rolled his eyes really hard. But he helped her anyway.", "shot": "two:noah,grandma", "act": {"noah": "nod"}}
+     ]},
+    {"place": "kueche", "time": "abend", "mood": "froh", "cast": ["noah", "grandma"], "extras": 0, "size": {"noah": 1.1},
+     "beats": [
+       {"say": "narrator", "text": "They baked. They danced. They made a giant mess.", "shot": "wide", "act": {"noah": "dance", "grandma": "dance"}, "sfx": ["pop"]},
+       {"say": "noah", "text": "Grandma, that was actually really fun.", "shot": "close:noah", "act": {"noah": "laugh"}, "then": {"noah": "shrink"}},
+       {"say": "narrator", "text": "And with every laugh, Noah got a little younger again.", "shot": "medium:noah", "then": {"noah": "shrink"}},
+       {"say": "grandma", "text": "See? Having fun keeps you young.", "shot": "close:grandma", "act": {"grandma": "laugh"}, "sfx": ["ding"], "hold": 0.5}
+     ]}
+  ]
+}

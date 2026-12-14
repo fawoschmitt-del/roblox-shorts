@@ -1,0 +1,39 @@
+{
+  "title": "Saying Later Freezes You",
+  "description": "In this house, every time you say later, you freeze for one hour. Emma says later a LOT.",
+  "hashtags": ["#roblox", "#robloxstory", "#animation", "#shorts"],
+  "narrator": {"voice": "am_puck", "speed": 1.3},
+  "cast": {
+    "emma": {"name": "Emma", "voice": "af_sky", "speed": 1.1, "pitch": 1.22,
+             "look": {"skin": "light", "shirt": "purple", "pants": "grey", "shoes": "white", "hair": "gold", "style": "long", "scale": 0.6, "head": 1.2, "face": "smile"}},
+    "mom": {"name": "Mom", "voice": "af_heart", "speed": 1.1,
+            "look": {"skin": "light", "shirt": "green", "pants": "navy", "shoes": "brown", "hair": "brown", "style": "bun", "scale": 1.0, "extras": ["apron"]}},
+    "teacher": {"name": "Mr. Hill", "voice": "bm_george", "speed": 1.1,
+                "look": {"skin": "dark", "shirt": "white", "pants": "brown", "shoes": "black", "hair": "black", "style": "bald", "scale": 1.0, "extras": ["glasses"]}}
+  },
+  "scenes": [
+    {"place": "zimmer", "time": "tag", "mood": "froh", "cast": ["emma", "mom"], "extras": 0,
+     "beats": [
+       {"say": "narrator", "text": "In this house, every time you say later, you freeze for one hour.", "shot": "wide"},
+       {"say": "mom", "text": "Emma, clean your room please!", "shot": "close:mom", "act": {"mom": "point"}},
+       {"say": "emma", "text": "Later, Mom!", "shot": "close:emma", "act": {"emma": "wave"}, "then": {"emma": "shock"}, "sfx": ["zap"]},
+       {"say": "narrator", "text": "And just like that, Emma froze. Like a statue.", "shot": "medium:emma", "act": {"emma": "shock"}},
+       {"say": "mom", "text": "I told you, sweetie.", "shot": "close:mom", "act": {"mom": "laugh"}}
+     ]},
+    {"place": "klasse", "time": "tag", "mood": "spannung", "cast": ["emma", "teacher"], "extras": 5,
+     "beats": [
+       {"say": "narrator", "text": "The next morning at school, it got even worse. Way worse.", "shot": "wide"},
+       {"say": "teacher", "text": "Emma, can you answer question one?", "shot": "medium:teacher", "act": {"teacher": "point"}},
+       {"say": "emma", "text": "Um... later?", "shot": "close:emma", "act": {"emma": "think"}, "then": {"emma": "shock", "crowd": "laugh"}, "sfx": ["zap"]},
+       {"say": "narrator", "text": "Frozen again. Right in the middle of math class. For a whole hour.", "shot": "top", "act": {"crowd": "laugh"}}
+     ]},
+    {"place": "zimmer", "time": "abend", "mood": "froh", "cast": ["emma", "mom"], "extras": 0,
+     "beats": [
+       {"say": "narrator", "text": "So Emma made a plan. No more later. Only now.", "shot": "close:emma", "act": {"emma": "nod"}},
+       {"say": "narrator", "text": "She cleaned her whole room in five minutes flat.", "shot": "medium:emma", "act": {"emma": "dance"}, "sfx": ["whoosh"]},
+       {"say": "mom", "text": "Wow! What happened to you?", "shot": "close:mom", "act": {"mom": "shock"}},
+       {"say": "emma", "text": "I'm doing everything now. Even dessert!", "shot": "close:emma", "act": {"emma": "laugh"}, "then": {"mom": "laugh"}},
+       {"say": "narrator", "text": "And that's how Emma ate three cakes in a row.", "shot": "wide", "act": {"emma": "eat"}, "sfx": ["ding"], "hold": 0.5}
+     ]}
+  ]
+}
