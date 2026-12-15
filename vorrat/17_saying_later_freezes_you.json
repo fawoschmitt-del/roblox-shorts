@@ -1,6 +1,6 @@
 {
  "title": "Saying Later Freezes You",
- "description": "In this house, every time you say later, you freeze for one hour. Emma says later a LOT.",
+ "description": "In this house, every time you say later, you freeze for one hour. Max says later a LOT.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "emma": {
-   "name": "Emma",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.22,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "light",
-    "shirt": "purple",
-    "pants": "grey",
+    "skin": "yellow",
+    "shirt": "green",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "gold",
-    "style": "long",
+    "hair": "brown",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "smile"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "mom": {
@@ -70,33 +73,36 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "emma",
+    "max",
     "mom"
    ],
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this house, every time you say later, you freeze for one hour.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "mom",
-     "text": "Emma, clean your room please!",
+     "text": "Max, clean your room please!",
      "shot": "close:mom",
      "act": {
       "mom": "point"
      }
     },
     {
-     "say": "emma",
+     "say": "max",
      "text": "Later, Mom!",
-     "shot": "close:emma",
+     "shot": "close:max",
      "act": {
-      "emma": "wave"
+      "max": "wave"
      },
      "then": {
-      "emma": "shock"
+      "max": "shock"
      },
      "sfx": [
       "zap"
@@ -104,10 +110,10 @@
     },
     {
      "say": "narrator",
-     "text": "And just like that, Emma froze. Like a statue.",
-     "shot": "medium:emma",
+     "text": "And just like that, I froze. Like a statue.",
+     "shot": "medium:max",
      "act": {
-      "emma": "shock"
+      "max": "shock"
      }
     },
     {
@@ -125,7 +131,7 @@
    "time": "tag",
    "mood": "spannung",
    "cast": [
-    "emma",
+    "max",
     "teacher"
    ],
    "extras": 5,
@@ -137,21 +143,21 @@
     },
     {
      "say": "teacher",
-     "text": "Emma, can you answer question one?",
+     "text": "Max, can you answer question one?",
      "shot": "medium:teacher",
      "act": {
       "teacher": "point"
      }
     },
     {
-     "say": "emma",
+     "say": "max",
      "text": "Um... later?",
-     "shot": "close:emma",
+     "shot": "close:max",
      "act": {
-      "emma": "think"
+      "max": "think"
      },
      "then": {
-      "emma": "shock",
+      "max": "shock",
       "crowd": "laugh"
      },
      "sfx": [
@@ -173,7 +179,7 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "emma",
+    "max",
     "teacher"
    ],
    "extras": 5,
@@ -185,21 +191,21 @@
     },
     {
      "say": "teacher",
-     "text": "Emma, it's your turn to read out loud.",
+     "text": "Max, it's your turn to read out loud.",
      "shot": "medium:teacher",
      "act": {
       "teacher": "point"
      }
     },
     {
-     "say": "emma",
+     "say": "max",
      "text": "La... I mean... wait!",
-     "shot": "close:emma",
+     "shot": "close:max",
      "act": {
-      "emma": "panic"
+      "max": "panic"
      },
      "then": {
-      "emma": "shock"
+      "max": "shock"
      },
      "sfx": [
       "zap"
@@ -215,26 +221,26 @@
     },
     {
      "say": "narrator",
-     "text": "The other kids used her as a coat rack. For a whole hour.",
+     "text": "The other kids used me as a coat rack. For a whole hour.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
      }
     },
     {
-     "say": "emma",
+     "say": "max",
      "text": "I've been frozen for six hours today. That's a new record.",
-     "shot": "close:emma",
+     "shot": "close:max",
      "act": {
-      "emma": "cry"
+      "max": "cry"
      }
     },
     {
      "say": "narrator",
-     "text": "And for the first time, Emma knew something had to change.",
-     "shot": "medium:emma",
+     "text": "And for the first time, I knew something had to change.",
+     "shot": "medium:max",
      "act": {
-      "emma": "nod"
+      "max": "nod"
      }
     },
     {
@@ -252,25 +258,25 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "emma",
+    "max",
     "mom"
    ],
    "extras": 0,
    "beats": [
     {
      "say": "narrator",
-     "text": "So Emma made a plan. No more later. Only now.",
-     "shot": "close:emma",
+     "text": "So I made a plan. No more later. Only now.",
+     "shot": "close:max",
      "act": {
-      "emma": "nod"
+      "max": "nod"
      }
     },
     {
      "say": "narrator",
-     "text": "She cleaned her whole room in five minutes flat.",
-     "shot": "medium:emma",
+     "text": "I cleaned my whole room in five minutes flat.",
+     "shot": "medium:max",
      "act": {
-      "emma": "dance"
+      "max": "dance"
      },
      "sfx": [
       "whoosh"
@@ -285,11 +291,11 @@
      }
     },
     {
-     "say": "emma",
+     "say": "max",
      "text": "I'm doing everything now. Even dessert!",
-     "shot": "close:emma",
+     "shot": "close:max",
      "act": {
-      "emma": "laugh"
+      "max": "laugh"
      },
      "then": {
       "mom": "laugh"
@@ -297,10 +303,10 @@
     },
     {
      "say": "narrator",
-     "text": "And that's how Emma ate three cakes in a row.",
+     "text": "And that's how I ate three cakes in a row.",
      "shot": "wide",
      "act": {
-      "emma": "eat"
+      "max": "eat"
      },
      "sfx": [
       "ding"
@@ -308,11 +314,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

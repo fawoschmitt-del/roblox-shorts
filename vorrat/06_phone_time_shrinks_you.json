@@ -9,7 +9,8 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
   "mia": {
@@ -30,21 +31,23 @@
     "hold": "phone"
    }
   },
-  "leo": {
-   "name": "Leo",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.25,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "light",
+    "skin": "yellow",
     "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "pink",
+    "hair": "brown",
     "style": "messy",
-    "scale": 0.5,
-    "head": 1.2,
+    "scale": 0.6,
+    "head": 1.25,
     "face": "smile",
+    "extras": [
+     "hood"
+    ],
     "hold": "ball"
    }
   },
@@ -73,14 +76,17 @@
    "mood": "frech",
    "cast": [
     "mia",
-    "leo"
+    "max"
    ],
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, every minute on your phone makes you smaller.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
@@ -91,16 +97,16 @@
      }
     },
     {
-     "say": "leo",
+     "say": "max",
      "text": "Mia, do you want to play ball with me?",
-     "shot": "close:leo",
+     "shot": "close:max",
      "act": {
-      "leo": "jump"
+      "max": "jump"
      }
     },
     {
      "say": "mia",
-     "text": "Not now, Leo. I'm watching a video of someone playing ball.",
+     "text": "Not now, Max. I'm watching a video of someone playing ball.",
      "shot": "close:mia",
      "act": {
       "mia": "shake"
@@ -112,9 +118,9 @@
     {
      "say": "narrator",
      "text": "Every day she got a little bit smaller.",
-     "shot": "two:mia,leo",
+     "shot": "two:mia,max",
      "act": {
-      "leo": "sad"
+      "max": "sad"
      }
     }
    ]
@@ -125,7 +131,7 @@
    "mood": "spannung",
    "cast": [
     "mom",
-    "leo",
+    "max",
     "mia"
    ],
    "extras": 0,
@@ -146,7 +152,7 @@
      "text": "We found her inside a cereal box. Still scrolling.",
      "shot": "top",
      "act": {
-      "leo": "shock",
+      "max": "shock",
       "mom": "shock"
      },
      "sfx": [
@@ -162,11 +168,11 @@
      }
     },
     {
-     "say": "leo",
+     "say": "max",
      "text": "Mia, you're the size of a cornflake!",
-     "shot": "close:leo",
+     "shot": "close:max",
      "act": {
-      "leo": "panic"
+      "max": "panic"
      }
     }
    ]
@@ -177,7 +183,7 @@
    "mood": "spannung",
    "cast": [
     "mia",
-    "leo"
+    "max"
    ],
    "extras": 0,
    "size": {
@@ -197,18 +203,18 @@
     },
     {
      "say": "mia",
-     "text": "No, no, no! Where is the charger? Leo, help me!",
+     "text": "No, no, no! Where is the charger? Max, help me!",
      "shot": "close:mia",
      "act": {
       "mia": "cry"
      }
     },
     {
-     "say": "leo",
+     "say": "max",
      "text": "I'll help you. But only if you come outside with me tomorrow.",
-     "shot": "close:leo",
+     "shot": "close:max",
      "act": {
-      "leo": "point"
+      "max": "point"
      }
     },
     {
@@ -222,7 +228,7 @@
     {
      "say": "narrator",
      "text": "She thought about it for a really, really long time.",
-     "shot": "two:mia,leo",
+     "shot": "two:mia,max",
      "act": {
       "mia": "think"
      },
@@ -239,9 +245,9 @@
     {
      "say": "narrator",
      "text": "Ten minutes. That was all I needed. I had a plan.",
-     "shot": "medium:leo",
+     "shot": "medium:max",
      "act": {
-      "leo": "laugh"
+      "max": "laugh"
      }
     }
    ]
@@ -252,7 +258,7 @@
    "mood": "froh",
    "cast": [
     "mia",
-    "leo"
+    "max"
    ],
    "extras": 3,
    "size": {
@@ -267,10 +273,10 @@
     {
      "say": "narrator",
      "text": "She put the phone down and played ball with me.",
-     "shot": "two:mia,leo",
+     "shot": "two:mia,max",
      "act": {
       "mia": "jump",
-      "leo": "laugh"
+      "max": "laugh"
      },
      "then": {
       "mia": "grow"
@@ -288,11 +294,11 @@
      ]
     },
     {
-     "say": "leo",
+     "say": "max",
      "text": "See? The real world has amazing graphics.",
-     "shot": "close:leo",
+     "shot": "close:max",
      "act": {
-      "leo": "nod"
+      "max": "nod"
      }
     },
     {
@@ -311,16 +317,17 @@
      "text": "Some people never learn.",
      "shot": "wide",
      "act": {
-      "leo": "shake"
+      "max": "shake"
      },
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

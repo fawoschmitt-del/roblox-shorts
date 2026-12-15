@@ -1,6 +1,6 @@
 {
  "title": "Saying I'm Bored Makes You Older",
- "description": "In this house, every time you say I'm bored, you get one year older. Noah said it fifty times.",
+ "description": "In this house, every time you say I'm bored, you get one year older. Max said it fifty times.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "noah": {
-   "name": "Noah",
-   "voice": "am_echo",
-   "speed": 1.1,
-   "pitch": 1.18,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "brown",
-    "shirt": "yellow",
+    "skin": "yellow",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "black",
+    "hair": "brown",
     "style": "messy",
-    "scale": 0.5,
+    "scale": 0.6,
     "head": 1.25,
-    "face": "flat"
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "grandma": {
@@ -54,25 +57,28 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "noah",
+    "max",
     "grandma"
    ],
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this house, every time you say I'm bored, you get one year older.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
-     "say": "noah",
+     "say": "max",
      "text": "Grandma, I'm bored.",
-     "shot": "close:noah",
+     "shot": "close:max",
      "act": {
-      "noah": "sad"
+      "max": "sad"
      },
      "then": {
-      "noah": "grow"
+      "max": "grow"
      }
     },
     {
@@ -84,14 +90,14 @@
      }
     },
     {
-     "say": "noah",
+     "say": "max",
      "text": "But I'm so bored! So, so, so bored!",
-     "shot": "close:noah",
+     "shot": "close:max",
      "act": {
-      "noah": "angry"
+      "max": "angry"
      },
      "then": {
-      "noah": "grow"
+      "max": "grow"
      }
     }
    ]
@@ -101,39 +107,39 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "noah",
+    "max",
     "grandma"
    ],
    "extras": 0,
    "size": {
-    "noah": 0.8
+    "max": 0.8
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Noah said it again. And again. And again.",
-     "shot": "medium:noah",
+     "text": "I said it again. And again. And again.",
+     "shot": "medium:max",
      "act": {
-      "noah": "sad"
+      "max": "sad"
      },
      "then": {
-      "noah": "grow"
+      "max": "grow"
      }
     },
     {
      "say": "narrator",
      "text": "Ten years older. Then twenty.",
-     "shot": "low:noah",
+     "shot": "low:max",
      "act": {
-      "noah": "shock"
+      "max": "shock"
      }
     },
     {
-     "say": "noah",
+     "say": "max",
      "text": "Grandma! I need glasses! And my knees are making noises!",
-     "shot": "close:noah",
+     "shot": "close:max",
      "act": {
-      "noah": "panic"
+      "max": "panic"
      },
      "sfx": [
       "creak"
@@ -149,34 +155,34 @@
     },
     {
      "say": "narrator",
-     "text": "He tried to play video games. But he fell asleep at eight o'clock.",
+     "text": "I tried to play video games. But I fell asleep at eight o'clock.",
      "shot": "wide",
      "act": {
-      "noah": "fall"
+      "max": "fall"
      }
     },
     {
-     "say": "noah",
+     "say": "max",
      "text": "This is so... no! Not bored! I'm not bored!",
-     "shot": "close:noah",
+     "shot": "close:max",
      "act": {
-      "noah": "angry"
+      "max": "angry"
      }
     },
     {
      "say": "narrator",
-     "text": "His hair turned grey. He started saying things like, back in my day.",
-     "shot": "medium:noah",
+     "text": "My back started hurting. I started saying things like, back in my day.",
+     "shot": "medium:max",
      "act": {
-      "noah": "think"
+      "max": "think"
      }
     },
     {
-     "say": "noah",
+     "say": "max",
      "text": "Back in my day, we had... wait. My day was this morning!",
-     "shot": "close:noah",
+     "shot": "close:max",
      "act": {
-      "noah": "shock"
+      "max": "shock"
      }
     }
    ]
@@ -186,28 +192,28 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "noah",
+    "max",
     "grandma"
    ],
    "extras": 0,
    "size": {
-    "noah": 1.1
+    "max": 1.1
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "By lunch, Noah was taller than his dad. And his back hurt.",
-     "shot": "low:noah",
+     "text": "By lunch, I was taller than my dad. And I really wanted a nap.",
+     "shot": "low:max",
      "act": {
-      "noah": "shock"
+      "max": "shock"
      }
     },
     {
-     "say": "noah",
+     "say": "max",
      "text": "Wait! I'm way too old for cartoons now!",
-     "shot": "close:noah",
+     "shot": "close:max",
      "act": {
-      "noah": "panic"
+      "max": "panic"
      }
     },
     {
@@ -220,10 +226,10 @@
     },
     {
      "say": "narrator",
-     "text": "Noah rolled his eyes really hard. But he helped her anyway.",
-     "shot": "two:noah,grandma",
+     "text": "I rolled my eyes really hard. But I helped her anyway.",
+     "shot": "two:max,grandma",
      "act": {
-      "noah": "nod"
+      "max": "nod"
      }
     }
    ]
@@ -233,20 +239,20 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "noah",
+    "max",
     "grandma"
    ],
    "extras": 0,
    "size": {
-    "noah": 1.1
+    "max": 1.1
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "They baked. They danced. They made a giant mess.",
+     "text": "We baked. We danced. We made a giant mess.",
      "shot": "wide",
      "act": {
-      "noah": "dance",
+      "max": "dance",
       "grandma": "dance"
      },
      "sfx": [
@@ -254,22 +260,22 @@
      ]
     },
     {
-     "say": "noah",
+     "say": "max",
      "text": "Grandma, that was actually really fun.",
-     "shot": "close:noah",
+     "shot": "close:max",
      "act": {
-      "noah": "laugh"
+      "max": "laugh"
      },
      "then": {
-      "noah": "shrink"
+      "max": "shrink"
      }
     },
     {
      "say": "narrator",
-     "text": "And with every laugh, Noah got a little younger again.",
-     "shot": "medium:noah",
+     "text": "And with every laugh, I got a little younger again.",
+     "shot": "medium:max",
      "then": {
-      "noah": "shrink"
+      "max": "shrink"
      }
     },
     {
@@ -285,11 +291,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

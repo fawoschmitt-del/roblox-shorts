@@ -1,7 +1,7 @@
 """Plant das fertige Video in Buffer ein (YouTube + TikTok).
 python3 cloud/buffer.py <video-url> <beschreibung.txt>
 Braucht env BUFFER_KEY, YT_KANAL, TT_KANAL, optional UHRZEIT (HH:MM, deutsche Zeit, Standard 14:30)."""
-import datetime as dt, json, os, sys, urllib.request
+import datetime as dt, json, os, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 URL, BESCHR = sys.argv[1], sys.argv[2]
@@ -14,8 +14,7 @@ TEXT = '\n'.join(zeilen).strip()
 h, m = map(int, os.environ.get('UHRZEIT', '14:30').split(':'))
 berlin = ZoneInfo('Europe/Berlin')
 jetzt = dt.datetime.now(berlin)
-ziel = max(jetzt.replace(hour=h, minute=m, second=0, microsecond=0), jetzt + dt.timedelta(minutes=10))
-DUE = ziel.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+ZIEL = max(jetzt.replace(hour=h, minute=m, second=0, microsecond=0), jetzt + dt.timedelta(minutes=10))
 
 MUT = """mutation P($input: CreatePostInput!) {
   createPost(input: $input) {
@@ -25,9 +24,10 @@ MUT = """mutation P($input: CreatePostInput!) {
 }"""
 
 
-def posten(kanal, meta):
+def posten(kanal, meta, spaeter=0):
+    due = (ZIEL + dt.timedelta(minutes=spaeter)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     eingabe = dict(text=TEXT, channelId=kanal, schedulingType='automatic', mode='customScheduled',
-                   dueAt=DUE, needsApproval=False, assets=[{'video': {'url': URL}}])
+                   dueAt=due, needsApproval=False, assets=[{'video': {'url': URL}}])
     if meta:
         eingabe['metadata'] = meta
     req = urllib.request.Request('https://api.buffer.com', method='POST',
@@ -42,11 +42,21 @@ def posten(kanal, meta):
     print('GEPLANT', kanal, r['post']['dueAt'])
 
 
-fehler = []
-for kanal, meta in [(os.environ['YT_KANAL'], {'youtube': {'title': TITEL, 'categoryId': '24', 'type': 'short'}}),
-                    (os.environ['TT_KANAL'], {})]:
-    try:
-        posten(kanal, meta)
-    except SystemExit as e:
-        print(e); fehler.append(kanal)
+def versuchen(kanal, meta):
+    """Frische Videos kann Buffer manchmal noch nicht lesen (warten); Tageslimit gilt pro 24 h (etwas spaeter posten)."""
+    spaeter = 0
+    for n in range(6):
+        try:
+            posten(kanal, meta, spaeter); return True
+        except SystemExit as e:
+            print(e, flush=True); m = str(e)
+        if 'could not be read' in m: time.sleep(60)
+        elif 'Limit reached' in m: spaeter += 15
+        else: return False                             # andere Fehler nicht wiederholen (sonst doppelte Posts)
+    return False
+
+
+time.sleep(45)
+fehler = [k for k, meta in [(os.environ['YT_KANAL'], {'youtube': {'title': TITEL, 'categoryId': '24', 'type': 'short'}}),
+                            (os.environ['TT_KANAL'], {})] if k and not versuchen(k, meta)]
 sys.exit(1 if fehler else 0)

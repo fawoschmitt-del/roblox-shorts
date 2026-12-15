@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "ella": {
-   "name": "Ella",
-   "voice": "bf_emma",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "light",
-    "shirt": "orange",
+    "skin": "yellow",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "red",
-    "style": "long",
+    "hair": "brown",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
+    "head": 1.25,
     "face": "smile",
+    "extras": [
+     "hood"
+    ],
     "hold": "book"
    }
   },
@@ -72,16 +75,17 @@
    "cast": [
     "teacher",
     "jake",
-    "ella"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this school, if you say the word boring, you instantly fall asleep.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
@@ -106,9 +110,9 @@
     {
      "say": "narrator",
      "text": "Jake was out cold. Again. Third time today.",
-     "shot": "two:jake,ella",
+     "shot": "two:jake,max",
      "act": {
-      "ella": "laugh"
+      "max": "laugh"
      }
     }
    ]
@@ -118,7 +122,7 @@
    "time": "tag",
    "mood": "frech",
    "cast": [
-    "ella",
+    "max",
     "jake"
    ],
    "extras": 5,
@@ -140,11 +144,11 @@
      }
     },
     {
-     "say": "ella",
+     "say": "max",
      "text": "Only the whole morning. And your own birthday party.",
-     "shot": "close:ella",
+     "shot": "close:max",
      "act": {
-      "ella": "laugh"
+      "max": "laugh"
      }
     },
     {
@@ -164,11 +168,11 @@
      }
     },
     {
-     "say": "ella",
+     "say": "max",
      "text": "Don't say it!",
-     "shot": "close:ella",
+     "shot": "close:max",
      "act": {
-      "ella": "panic"
+      "max": "panic"
      },
      "then": {
       "jake": "fall"
@@ -191,11 +195,11 @@
      }
     },
     {
-     "say": "ella",
+     "say": "max",
      "text": "One day, that word is going to save us. I just know it.",
-     "shot": "close:ella",
+     "shot": "close:max",
      "act": {
-      "ella": "think"
+      "max": "think"
      }
     }
    ]
@@ -206,7 +210,7 @@
    "mood": "spannung",
    "cast": [
     "teacher",
-    "ella"
+    "max"
    ],
    "extras": 5,
    "beats": [
@@ -225,25 +229,25 @@
     {
      "say": "narrator",
      "text": "I hadn't studied at all. I was doomed.",
-     "shot": "close:ella",
+     "shot": "close:max",
      "act": {
-      "ella": "panic"
+      "max": "panic"
      }
     },
     {
      "say": "narrator",
      "text": "Unless the teacher fell asleep first.",
-     "shot": "close:ella",
+     "shot": "close:max",
      "act": {
-      "ella": "think"
+      "max": "think"
      }
     },
     {
-     "say": "ella",
+     "say": "max",
      "text": "Mr. Dull, how would you describe paper clips in one word?",
-     "shot": "two:ella,teacher",
+     "shot": "two:max,teacher",
      "act": {
-      "ella": "point"
+      "max": "point"
      }
     },
     {
@@ -265,7 +269,7 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "ella",
+    "max",
     "jake"
    ],
    "extras": 5,
@@ -276,7 +280,7 @@
      "shot": "wide",
      "act": {
       "crowd": "cheer",
-      "ella": "jump"
+      "max": "jump"
      },
      "sfx": [
       "ding"
@@ -284,38 +288,39 @@
     },
     {
      "say": "jake",
-     "text": "Ella, you're a genius! How did you do that?",
+     "text": "Max, you're a genius! How did you do that?",
      "shot": "close:jake",
      "act": {
       "jake": "shock"
      }
     },
     {
-     "say": "ella",
+     "say": "max",
      "text": "Easy. I just used a really boring question.",
-     "shot": "close:ella",
+     "shot": "close:max",
      "act": {
-      "ella": "laugh"
+      "max": "laugh"
      },
      "then": {
-      "ella": "fall"
+      "max": "fall"
      }
     },
     {
      "say": "jake",
      "text": "And she's out.",
-     "shot": "two:jake,ella",
+     "shot": "two:jake,max",
      "act": {
       "jake": "laugh"
      },
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

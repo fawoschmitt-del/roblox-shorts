@@ -1,6 +1,6 @@
 {
  "title": "Fear Makes You Tiny",
- "description": "In this town, being scared makes you smaller and being brave makes you bigger. Finn is scared of everything.",
+ "description": "In this town, being scared makes you smaller and being brave makes you bigger. Max is scared of everything.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "finn": {
-   "name": "Finn",
-   "voice": "am_echo",
-   "speed": 1.1,
-   "pitch": 1.18,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
     "shirt": "green",
-    "pants": "blue",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "gold",
+    "hair": "brown",
     "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "flat"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "sara": {
@@ -54,44 +57,47 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "finn",
+    "max",
     "sara"
    ],
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, being scared makes you smaller. Being brave makes you bigger.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
-     "text": "Finn was scared of everything. Waves, crabs, even sand.",
-     "shot": "medium:finn",
+     "text": "And I was scared of everything. Waves, crabs, even sand.",
+     "shot": "medium:max",
      "act": {
-      "finn": "scared"
+      "max": "scared"
      },
      "then": {
-      "finn": "shrink"
+      "max": "shrink"
      }
     },
     {
      "say": "sara",
-     "text": "Come on, Finn! The water is super warm!",
+     "text": "Come on, Max! The water is super warm!",
      "shot": "close:sara",
      "act": {
       "sara": "wave"
      }
     },
     {
-     "say": "finn",
+     "say": "max",
      "text": "No way! What if there's a shark?",
-     "shot": "close:finn",
+     "shot": "close:max",
      "act": {
-      "finn": "panic"
+      "max": "panic"
      },
      "then": {
-      "finn": "shrink"
+      "max": "shrink"
      }
     }
    ]
@@ -101,44 +107,44 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "finn",
+    "max",
     "sara"
    ],
    "extras": 4,
    "size": {
-    "finn": 0.4
+    "max": 0.4
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Finn hid behind a bucket. Then behind a sandcastle.",
-     "shot": "medium:finn",
+     "text": "I hid behind a bucket. Then behind a sandcastle.",
+     "shot": "medium:max",
      "act": {
-      "finn": "scared"
+      "max": "scared"
      }
     },
     {
      "say": "sara",
-     "text": "Finn? Where did you go?",
+     "text": "Max? Where did you go?",
      "shot": "close:sara",
      "act": {
       "sara": "think"
      }
     },
     {
-     "say": "finn",
+     "say": "max",
      "text": "Down here! A seagull is looking at me!",
-     "shot": "low:finn",
+     "shot": "low:max",
      "act": {
-      "finn": "panic"
+      "max": "panic"
      },
      "then": {
-      "finn": "shrink"
+      "max": "shrink"
      }
     },
     {
      "say": "narrator",
-     "text": "Every scary thing made him even smaller. And now everything was scary.",
+     "text": "Every scary thing made me even smaller. And now everything was scary.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -146,29 +152,29 @@
     },
     {
      "say": "sara",
-     "text": "Finn, you have to be brave. Just one little bit.",
+     "text": "Max, you have to be brave. Just one little bit.",
      "shot": "close:sara",
      "act": {
       "sara": "point"
      }
     },
     {
-     "say": "finn",
+     "say": "max",
      "text": "Brave? Me? I'm scared of my own shadow!",
-     "shot": "low:finn",
+     "shot": "low:max",
      "act": {
-      "finn": "scared"
+      "max": "scared"
      },
      "then": {
-      "finn": "shrink"
+      "max": "shrink"
      }
     },
     {
      "say": "narrator",
-     "text": "By now, Finn could hide inside a seashell. And he did. For a whole hour.",
+     "text": "By now, I could hide inside a seashell. And I did. For a whole hour.",
      "shot": "top",
      "act": {
-      "finn": "scared"
+      "max": "scared"
      }
     }
    ]
@@ -178,17 +184,17 @@
    "time": "tag",
    "mood": "spannung",
    "cast": [
-    "finn",
+    "max",
     "sara"
    ],
    "extras": 4,
    "size": {
-    "finn": 0.25
+    "max": 0.25
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "By lunch, Finn was smaller than a seashell.",
+     "text": "By lunch, I was smaller than a sandwich.",
      "shot": "top"
     },
     {
@@ -211,14 +217,14 @@
      }
     },
     {
-     "say": "finn",
+     "say": "max",
      "text": "I... I'll get it.",
-     "shot": "low:finn",
+     "shot": "low:max",
      "act": {
-      "finn": "nod"
+      "max": "nod"
      },
      "then": {
-      "finn": "grow"
+      "max": "grow"
      }
     }
    ]
@@ -228,47 +234,47 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "finn",
+    "max",
     "sara"
    ],
    "extras": 4,
    "size": {
-    "finn": 0.6
+    "max": 0.6
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "With every brave step into the water, Finn got bigger.",
-     "shot": "medium:finn",
+     "text": "With every brave step into the water, I got bigger.",
+     "shot": "medium:max",
      "act": {
-      "finn": "walk"
+      "max": "walk"
      }
     },
     {
      "say": "narrator",
-     "text": "He swam out, grabbed the ball and came back a giant.",
-     "shot": "low:finn",
+     "text": "I swam out, grabbed the ball and came back a giant.",
+     "shot": "low:max",
      "act": {
-      "finn": "cheer"
+      "max": "cheer"
      },
      "then": {
-      "finn": "grow"
+      "max": "grow"
      }
     },
     {
      "say": "sara",
-     "text": "Finn! You're the bravest kid on the whole beach!",
+     "text": "Max! You're the bravest kid on the whole beach!",
      "shot": "close:sara",
      "act": {
       "sara": "jump"
      }
     },
     {
-     "say": "finn",
+     "say": "max",
      "text": "Thanks. Can we go home now? I just saw a crab.",
-     "shot": "close:finn",
+     "shot": "close:max",
      "act": {
-      "finn": "laugh"
+      "max": "laugh"
      },
      "then": {
       "crowd": "laugh"
@@ -279,11 +285,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

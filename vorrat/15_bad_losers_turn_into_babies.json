@@ -9,7 +9,8 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
   "zack": {
@@ -30,21 +31,23 @@
     "hold": "ball"
    }
   },
-  "mia": {
-   "name": "Mia",
-   "voice": "af_bella",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "brown",
-    "shirt": "teal",
+    "skin": "yellow",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "black",
-    "style": "bun",
+    "hair": "brown",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "smile"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   }
  },
@@ -55,14 +58,17 @@
    "mood": "froh",
    "cast": [
     "zack",
-    "mia"
+    "max"
    ],
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, if you lose and throw a tantrum, you turn into a baby.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
@@ -82,10 +88,10 @@
     },
     {
      "say": "narrator",
-     "text": "Then the new girl, Mia, scored ten points in a row.",
-     "shot": "two:mia,zack",
+     "text": "Then I showed up. The new kid. And I scored ten points in a row.",
+     "shot": "two:max,zack",
      "act": {
-      "mia": "jump"
+      "max": "jump"
      },
      "then": {
       "crowd": "shock"
@@ -99,16 +105,16 @@
    "mood": "spannung",
    "cast": [
     "zack",
-    "mia"
+    "max"
    ],
    "extras": 4,
    "beats": [
     {
-     "say": "mia",
+     "say": "max",
      "text": "Good game, Zack!",
-     "shot": "close:mia",
+     "shot": "close:max",
      "act": {
-      "mia": "wave"
+      "max": "wave"
      }
     },
     {
@@ -155,7 +161,7 @@
    "mood": "chaos",
    "cast": [
     "zack",
-    "mia"
+    "max"
    ],
    "extras": 5,
    "size": {
@@ -195,11 +201,11 @@
      }
     },
     {
-     "say": "mia",
+     "say": "max",
      "text": "Zack? Is that you in the tiny diaper?",
-     "shot": "close:mia",
+     "shot": "close:max",
      "act": {
-      "mia": "shock"
+      "max": "shock"
      }
     },
     {
@@ -212,18 +218,18 @@
     },
     {
      "say": "narrator",
-     "text": "Mia didn't laugh. Not even a little. She picked him up and carried him to the park.",
-     "shot": "two:mia,zack",
+     "text": "I didn't laugh. Okay, maybe a little. Then I picked him up and carried him to the park.",
+     "shot": "two:max,zack",
      "act": {
-      "mia": "nod"
+      "max": "nod"
      }
     },
     {
-     "say": "mia",
+     "say": "max",
      "text": "Don't worry, Zack. I've got you. Even babies need friends.",
-     "shot": "close:mia",
+     "shot": "close:max",
      "act": {
-      "mia": "laugh"
+      "max": "laugh"
      }
     }
    ]
@@ -233,7 +239,7 @@
    "time": "abend",
    "mood": "ruhig",
    "cast": [
-    "mia",
+    "max",
     "zack"
    ],
    "extras": 3,
@@ -243,18 +249,18 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "Everyone laughed at baby Zack. Everyone except Mia.",
+     "text": "Everyone kept laughing at baby Zack. Everyone except me.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
      }
     },
     {
-     "say": "mia",
+     "say": "max",
      "text": "Hey. Losing is okay. I lose all the time.",
-     "shot": "two:mia,zack",
+     "shot": "two:max,zack",
      "act": {
-      "mia": "nod"
+      "max": "nod"
      }
     },
     {
@@ -266,11 +272,11 @@
      }
     },
     {
-     "say": "mia",
+     "say": "max",
      "text": "Yep. Rematch tomorrow?",
-     "shot": "close:mia",
+     "shot": "close:max",
      "act": {
-      "mia": "laugh"
+      "max": "laugh"
      }
     },
     {
@@ -287,11 +293,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

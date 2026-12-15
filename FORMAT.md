@@ -1,7 +1,7 @@
 # Geschichten-Format (story.json)
 
 Jedes Video ist ein Ordner `videos/<id>/` mit einer `story.json`. Daraus macht `machen.ps1` das fertige Video.
-Sprache der Texte: Englisch (Kanal ist englisch). Länge: 50–70 Sekunden. Der Erzähler spricht schnell: 150 Wörter ≈ 38 s, also 200–270 Wörter schreiben.
+Sprache der Texte: Englisch (Kanal ist englisch). Länge: über 1 Minute, siehe unten.
 Szene-Felder: `size` überschreibt Größen in dieser Szene (`{"chad": 0.35, "crowd": 0.35}`), z. B. wenn jemand in einer früheren Szene geschrumpft ist (Zustände gelten nur innerhalb einer Szene).
 
 ```json
@@ -61,6 +61,11 @@ Erzähler fest: `am_puck`, speed 1.15 (Pausen zwischen Sätzen macht stimmen.py)
 Männer: `am_michael am_fenrir am_eric am_liam am_onyx am_echo bm_george bm_lewis`
 Frauen: `af_heart af_bella af_nicole af_sarah af_sky bf_emma bf_isabella`
 Kinder: Frauenstimme mit `"pitch": 1.15`–`1.25` (höher und schneller).
+
+## Feste Hauptperson (Pflicht)
+Hauptperson ist immer **Max** (Profilbild-Figur): Schlüssel `max`, Aussehen genau wie in den Dateien in `vorrat/` (gelb, grüner Hoodie, braune Stachelhaare; nur `hold` darf wechseln).
+`"narrator": {"voice": "am_puck", "speed": 1.15, "held": "max"}`: Max und der Erzähler haben dieselbe Stimme. Der Erzähler ist Max, also Ich-Form. Max ist in jeder Szene dabei.
+Erster und letzter Satz: `"say": "max"`, direkt in die Kamera. Keine andere Figur heißt Max, hat grünen Hoodie mit braunen Stachelhaaren oder die Stimme `am_puck`.
 
 ## Gute Geschichten (Stil wie @Gneef)
 - Erster Satz = Haken mit einer verrückten Regel/Welt („In this town, every lie makes you taller“).

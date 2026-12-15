@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "ivy": {
-   "name": "Ivy",
-   "voice": "bf_isabella",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "tan",
-    "shirt": "yellow",
+    "skin": "yellow",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
     "hair": "brown",
-    "style": "bun",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
+    "head": 1.25,
     "face": "smile",
+    "extras": [
+     "hood"
+    ],
     "hold": "cake"
    }
   },
@@ -55,16 +58,17 @@
    "mood": "frech",
    "cast": [
     "grim",
-    "ivy"
+    "max"
    ],
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, every time you get angry, you spin like a tornado.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
@@ -101,9 +105,9 @@
     {
      "say": "narrator",
      "text": "Everybody laughed. Except me.",
-     "shot": "close:ivy",
+     "shot": "close:max",
      "act": {
-      "ivy": "think"
+      "max": "think"
      }
     }
    ]
@@ -114,7 +118,7 @@
    "mood": "chaos",
    "cast": [
     "grim",
-    "ivy"
+    "max"
    ],
    "extras": 5,
    "beats": [
@@ -160,19 +164,19 @@
      ]
     },
     {
-     "say": "ivy",
+     "say": "max",
      "text": "He doesn't look happy. He looks really lonely.",
-     "shot": "close:ivy",
+     "shot": "close:max",
      "act": {
-      "ivy": "sad"
+      "max": "sad"
      }
     },
     {
      "say": "narrator",
      "text": "So I decided to find out why.",
-     "shot": "medium:ivy",
+     "shot": "medium:max",
      "act": {
-      "ivy": "nod"
+      "max": "nod"
      }
     },
     {
@@ -190,7 +194,7 @@
    "time": "abend",
    "mood": "ruhig",
    "cast": [
-    "ivy",
+    "max",
     "grim"
    ],
    "extras": 0,
@@ -215,11 +219,11 @@
      }
     },
     {
-     "say": "ivy",
+     "say": "max",
      "text": "Mr. Grim, why are you always so angry?",
-     "shot": "close:ivy",
+     "shot": "close:max",
      "act": {
-      "ivy": "talk"
+      "max": "talk"
      }
     },
     {
@@ -231,11 +235,11 @@
      }
     },
     {
-     "say": "ivy",
+     "say": "max",
      "text": "Well, then happy birthday!",
-     "shot": "two:ivy,grim",
+     "shot": "two:max,grim",
      "act": {
-      "ivy": "cheer"
+      "max": "cheer"
      },
      "sfx": [
       "ding"
@@ -249,7 +253,7 @@
    "mood": "froh",
    "cast": [
     "grim",
-    "ivy"
+    "max"
    ],
    "extras": 5,
    "beats": [
@@ -295,18 +299,19 @@
     {
      "say": "narrator",
      "text": "Well. Baby steps.",
-     "shot": "two:ivy,grim",
+     "shot": "two:max,grim",
      "act": {
-      "ivy": "laugh"
+      "max": "laugh"
      },
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

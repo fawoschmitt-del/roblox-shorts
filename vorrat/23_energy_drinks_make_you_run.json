@@ -1,6 +1,6 @@
 {
  "title": "Energy Drinks Make You Run Forever",
- "description": "In this town, if you drink an energy drink, you can't stop running. Kyle didn't listen to his mom.",
+ "description": "In this town, if you drink an energy drink, you can't stop running. Max didn't listen to his mom.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "kyle": {
-   "name": "Kyle",
-   "voice": "am_liam",
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
    "speed": 1.15,
-   "pitch": 1.15,
    "look": {
-    "skin": "light",
-    "shirt": "teal",
-    "pants": "black",
-    "shoes": "orange",
+    "skin": "yellow",
+    "shirt": "green",
+    "pants": "navy",
+    "shoes": "white",
     "hair": "brown",
-    "style": "cap",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "flat"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "coach": {
@@ -53,43 +56,46 @@
    "time": "tag",
    "mood": "frech",
    "cast": [
-    "kyle"
+    "max"
    ],
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, if you drink an energy drink, you can't stop running.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
-     "say": "kyle",
+     "say": "max",
      "text": "Mom said no energy drinks. But Mom's not here.",
-     "shot": "close:kyle",
+     "shot": "close:max",
      "act": {
-      "kyle": "laugh"
+      "max": "laugh"
      }
     },
     {
      "say": "narrator",
-     "text": "He drank the whole can in one giant sip.",
-     "shot": "medium:kyle",
+     "text": "So I drank the whole can in one giant sip.",
+     "shot": "medium:max",
      "act": {
-      "kyle": "eat"
+      "max": "eat"
      },
      "sfx": [
       "pop"
      ]
     },
     {
-     "say": "kyle",
+     "say": "max",
      "text": "Whoa. I feel... fast.",
-     "shot": "close:kyle",
+     "shot": "close:max",
      "act": {
-      "kyle": "shock"
+      "max": "shock"
      },
      "then": {
-      "kyle": "run"
+      "max": "run"
      },
      "sfx": [
       "whoosh"
@@ -102,30 +108,30 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "kyle"
+    "max"
    ],
    "extras": 6,
    "beats": [
     {
      "say": "narrator",
-     "text": "Kyle ran out the door. And he didn't stop.",
+     "text": "I ran out the door. And I didn't stop.",
      "shot": "wide",
      "act": {
-      "kyle": "run",
+      "max": "run",
       "crowd": "shock"
      }
     },
     {
-     "say": "kyle",
+     "say": "max",
      "text": "Help! My legs won't listen to me!",
-     "shot": "close:kyle",
+     "shot": "close:max",
      "act": {
-      "kyle": "panic"
+      "max": "panic"
      }
     },
     {
      "say": "narrator",
-     "text": "He ran through the market, the park, and a stranger's birthday party.",
+     "text": "I ran through the market, the school, and a stranger's birthday party.",
      "shot": "wide",
      "act": {
       "crowd": "panic"
@@ -136,10 +142,10 @@
     },
     {
      "say": "narrator",
-     "text": "He even ran past his mom. Twice.",
+     "text": "I even ran past my mom. Twice.",
      "shot": "top",
      "act": {
-      "kyle": "run"
+      "max": "run"
      },
      "sfx": [
       "whoosh"
@@ -152,32 +158,32 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "kyle"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
      "say": "narrator",
-     "text": "He ran through the park. Seventeen times.",
+     "text": "I ran through the park. Seventeen times.",
      "shot": "wide",
      "act": {
-      "kyle": "run"
+      "max": "run"
      },
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "say": "kyle",
+     "say": "max",
      "text": "Somebody stop me! I'm getting dizzy!",
-     "shot": "close:kyle",
+     "shot": "close:max",
      "act": {
-      "kyle": "panic"
+      "max": "panic"
      }
     },
     {
      "say": "narrator",
-     "text": "A dog chased him. Then the dog gave up.",
+     "text": "A dog chased me. Then the dog gave up.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -185,45 +191,45 @@
     },
     {
      "say": "narrator",
-     "text": "A pigeon tried to race him. The pigeon lost.",
+     "text": "A pigeon tried to race me. The pigeon lost.",
      "shot": "top",
      "act": {
-      "kyle": "run"
+      "max": "run"
      }
     },
     {
      "say": "narrator",
-     "text": "His mom drove next to him with the car window open, yelling his name.",
-     "shot": "medium:kyle",
+     "text": "My mom drove next to me with the car window open, yelling my name.",
+     "shot": "medium:max",
      "act": {
-      "kyle": "run"
+      "max": "run"
      }
     },
     {
-     "say": "kyle",
+     "say": "max",
      "text": "I'm never drinking that stuff again! Never!",
-     "shot": "close:kyle",
+     "shot": "close:max",
      "act": {
-      "kyle": "cry"
+      "max": "cry"
      }
     },
     {
      "say": "narrator",
-     "text": "But his legs had other plans.",
+     "text": "But my legs had other plans.",
      "shot": "wide",
      "act": {
-      "kyle": "run"
+      "max": "run"
      },
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "say": "kyle",
+     "say": "max",
      "text": "Mom! Make it stop! I want my legs back!",
-     "shot": "close:kyle",
+     "shot": "close:max",
      "act": {
-      "kyle": "panic"
+      "max": "panic"
      }
     }
    ]
@@ -233,17 +239,17 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "kyle",
+    "max",
     "coach"
    ],
    "extras": 5,
    "beats": [
     {
      "say": "narrator",
-     "text": "Finally he ran onto the school track. Twenty laps in a row.",
+     "text": "Finally I ran onto the school track. Twenty laps in a row.",
      "shot": "wide",
      "act": {
-      "kyle": "run"
+      "max": "run"
      }
     },
     {
@@ -255,11 +261,11 @@
      }
     },
     {
-     "say": "kyle",
+     "say": "max",
      "text": "Cool! Can somebody please stop me?",
-     "shot": "close:kyle",
+     "shot": "close:max",
      "act": {
-      "kyle": "panic"
+      "max": "panic"
      }
     },
     {
@@ -272,7 +278,7 @@
     },
     {
      "say": "narrator",
-     "text": "Kyle made the track team. But now he only drinks water.",
+     "text": "So I made the track team. But now I only drink water.",
      "shot": "wide",
      "act": {
       "crowd": "cheer"
@@ -283,11 +289,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

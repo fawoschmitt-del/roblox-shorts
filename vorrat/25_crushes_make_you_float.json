@@ -1,6 +1,6 @@
 {
  "title": "Having A Crush Makes You Float",
- "description": "In this school, when you have a crush, you float off the ground. Oscar could not stop floating.",
+ "description": "In this school, when you have a crush, you float off the ground. Max could not stop floating.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,26 +9,26 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "oscar": {
-   "name": "Oscar",
-   "voice": "am_liam",
-   "speed": 1.1,
-   "pitch": 1.15,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "tan",
-    "shirt": "white",
+    "skin": "yellow",
+    "shirt": "green",
     "pants": "navy",
-    "shoes": "black",
-    "hair": "black",
-    "style": "slab",
+    "shoes": "white",
+    "hair": "brown",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
+    "head": 1.25,
     "face": "smile",
     "extras": [
-     "glasses"
+     "hood"
     ]
    }
   },
@@ -56,41 +56,44 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "oscar",
+    "max",
     "zoe"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this school, when you have a crush on someone, you float off the ground.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
-     "text": "Oscar had a secret crush on Zoe. Very secret.",
-     "shot": "two:oscar,zoe",
+     "text": "I had a secret crush on Zoe. Very secret.",
+     "shot": "two:max,zoe",
      "act": {
-      "oscar": "think"
+      "max": "think"
      }
     },
     {
      "say": "zoe",
-     "text": "Hey Oscar. Can I borrow a pencil?",
+     "text": "Hey Max. Can I borrow a pencil?",
      "shot": "close:zoe",
      "act": {
       "zoe": "wave"
      }
     },
     {
-     "say": "oscar",
+     "say": "max",
      "text": "S-sure! Here! Take ten!",
-     "shot": "close:oscar",
+     "shot": "close:max",
      "act": {
-      "oscar": "talk"
+      "max": "talk"
      },
      "then": {
-      "oscar": "jump",
+      "max": "jump",
       "crowd": "shock"
      },
      "sfx": [
@@ -99,10 +102,10 @@
     },
     {
      "say": "narrator",
-     "text": "And Oscar floated right up to the ceiling.",
-     "shot": "low:oscar",
+     "text": "And I floated right up to the ceiling.",
+     "shot": "low:max",
      "act": {
-      "oscar": "panic",
+      "max": "panic",
       "crowd": "laugh"
      }
     }
@@ -113,36 +116,36 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "oscar",
+    "max",
     "zoe"
    ],
    "extras": 5,
    "beats": [
     {
      "say": "narrator",
-     "text": "Oscar tried to stay on the ground. He really did.",
-     "shot": "medium:oscar",
+     "text": "I tried to stay on the ground. I really did.",
+     "shot": "medium:max",
      "act": {
-      "oscar": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
-     "text": "He filled his pockets with rocks. He wore really heavy boots.",
-     "shot": "low:oscar",
+     "text": "I filled my pockets with rocks. I wore really heavy boots.",
+     "shot": "low:max",
      "act": {
-      "oscar": "walk"
+      "max": "walk"
      }
     },
     {
      "say": "zoe",
-     "text": "Hi, Oscar!",
+     "text": "Hi, Max!",
      "shot": "close:zoe",
      "act": {
       "zoe": "wave"
      },
      "then": {
-      "oscar": "jump"
+      "max": "jump"
      },
      "sfx": [
       "boing"
@@ -150,7 +153,7 @@
     },
     {
      "say": "narrator",
-     "text": "It didn't help. He floated over two cars and a bus.",
+     "text": "It didn't help. I floated over two cars and a bus.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -160,35 +163,35 @@
      ]
     },
     {
-     "say": "oscar",
+     "say": "max",
      "text": "Why does this happen every time she says hi?",
-     "shot": "close:oscar",
+     "shot": "close:max",
      "act": {
-      "oscar": "panic"
+      "max": "panic"
      }
     },
     {
      "say": "narrator",
-     "text": "Everybody knew why. Everybody except Oscar.",
+     "text": "Everybody knew why. Everybody except me.",
      "shot": "top",
      "act": {
       "crowd": "laugh"
      }
     },
     {
-     "say": "oscar",
+     "say": "max",
      "text": "Maybe if I stop looking at her, I'll come back down.",
-     "shot": "close:oscar",
+     "shot": "close:max",
      "act": {
-      "oscar": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
-     "text": "He closed his eyes. And floated straight into a tree.",
+     "text": "I closed my eyes. And floated straight into a tree.",
      "shot": "wide",
      "act": {
-      "oscar": "jump"
+      "max": "jump"
      },
      "sfx": [
       "crash"
@@ -201,17 +204,17 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "oscar",
+    "max",
     "zoe"
    ],
    "extras": 5,
    "beats": [
     {
      "say": "narrator",
-     "text": "Every time Zoe smiled, he floated even higher.",
-     "shot": "medium:oscar",
+     "text": "Every time Zoe smiled, I floated even higher.",
+     "shot": "medium:max",
      "act": {
-      "oscar": "jump"
+      "max": "jump"
      },
      "sfx": [
       "boing"
@@ -219,7 +222,7 @@
     },
     {
      "say": "narrator",
-     "text": "He floated out of class, down the hall, and over the lunch line.",
+     "text": "I floated out of class, down the hall, and over the lunch line.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -227,18 +230,18 @@
     },
     {
      "say": "zoe",
-     "text": "Oscar? Why do you keep floating away from me?",
+     "text": "Max? Why do you keep floating away from me?",
      "shot": "close:zoe",
      "act": {
       "zoe": "think"
      }
     },
     {
-     "say": "oscar",
+     "say": "max",
      "text": "Because... I really, really like you!",
-     "shot": "close:oscar",
+     "shot": "close:max",
      "act": {
-      "oscar": "talk"
+      "max": "talk"
      },
      "then": {
       "zoe": "shock"
@@ -251,7 +254,7 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "oscar",
+    "max",
     "zoe"
    ],
    "extras": 3,
@@ -259,7 +262,7 @@
     {
      "say": "narrator",
      "text": "There was a long, awkward silence.",
-     "shot": "two:oscar,zoe",
+     "shot": "two:max,zoe",
      "act": {
       "zoe": "think"
      },
@@ -281,10 +284,10 @@
     },
     {
      "say": "narrator",
-     "text": "Now they both float to school. Together.",
+     "text": "Now we both float to school. Together.",
      "shot": "wide",
      "act": {
-      "oscar": "jump",
+      "max": "jump",
       "zoe": "jump"
      }
     },
@@ -301,11 +304,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

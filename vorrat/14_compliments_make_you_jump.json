@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "pip": {
-   "name": "Pip",
-   "voice": "af_bella",
-   "speed": 1.1,
-   "pitch": 1.22,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
-    "shirt": "pink",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "purple",
-    "style": "bun",
-    "scale": 0.55,
-    "head": 1.2,
-    "face": "smile"
+    "hair": "brown",
+    "style": "messy",
+    "scale": 0.6,
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "gus": {
@@ -71,17 +74,18 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "pip",
+    "max",
     "gus"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this park, every compliment makes you jump high into the air.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "jump"
+      "crowd": "jump",
+      "max": "point"
      }
     },
     {
@@ -101,11 +105,11 @@
      }
     },
     {
-     "say": "pip",
+     "say": "max",
      "text": "Gus, your hoodie is super cool!",
-     "shot": "two:pip,gus",
+     "shot": "two:max,gus",
      "act": {
-      "pip": "point"
+      "max": "point"
      },
      "then": {
       "gus": "jump"
@@ -129,7 +133,7 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "pip",
+    "max",
     "gus"
    ],
    "extras": 5,
@@ -147,18 +151,18 @@
     },
     {
      "say": "gus",
-     "text": "Pip! Say something nice! Again! Again!",
+     "text": "Max! Say something nice! Again! Again!",
      "shot": "close:gus",
      "act": {
       "gus": "cheer"
      }
     },
     {
-     "say": "pip",
+     "say": "max",
      "text": "Um... your shoes are clean?",
-     "shot": "close:pip",
+     "shot": "close:max",
      "act": {
-      "pip": "think"
+      "max": "think"
      },
      "then": {
       "gus": "jump"
@@ -176,11 +180,11 @@
      ]
     },
     {
-     "say": "pip",
+     "say": "max",
      "text": "Gus, compliments only work if you mean them.",
-     "shot": "close:pip",
+     "shot": "close:max",
      "act": {
-      "pip": "point"
+      "max": "point"
      }
     },
     {
@@ -207,7 +211,7 @@
    "mood": "spannung",
    "cast": [
     "gus",
-    "pip",
+    "max",
     "girl"
    ],
    "extras": 4,
@@ -222,18 +226,18 @@
     },
     {
      "say": "gus",
-     "text": "Pip, I'm too nervous. What do I say?",
+     "text": "Max, I'm too nervous. What do I say?",
      "shot": "close:gus",
      "act": {
       "gus": "scared"
      }
     },
     {
-     "say": "pip",
+     "say": "max",
      "text": "Just say something nice. And mean it.",
-     "shot": "close:pip",
+     "shot": "close:max",
      "act": {
-      "pip": "nod"
+      "max": "nod"
      }
     },
     {
@@ -267,7 +271,7 @@
    "cast": [
     "girl",
     "gus",
-    "pip"
+    "max"
    ],
    "extras": 3,
    "beats": [
@@ -296,13 +300,13 @@
     },
     {
      "say": "gus",
-     "text": "Pip, you're the best friend ever!",
+     "text": "Max, you're the best friend ever!",
      "shot": "close:gus",
      "act": {
       "gus": "wave"
      },
      "then": {
-      "pip": "jump"
+      "max": "jump"
      }
     },
     {
@@ -310,7 +314,7 @@
      "text": "Now we all jump. Every single day.",
      "shot": "wide",
      "act": {
-      "pip": "jump",
+      "max": "jump",
       "gus": "jump",
       "girl": "jump",
       "crowd": "jump"
@@ -318,11 +322,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

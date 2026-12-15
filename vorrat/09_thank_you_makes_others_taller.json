@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "ava": {
-   "name": "Ava",
-   "voice": "af_bella",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "dark",
-    "shirt": "yellow",
+    "skin": "yellow",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "black",
-    "style": "bun",
+    "hair": "brown",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
+    "head": 1.25,
     "face": "smile",
+    "extras": [
+     "hood"
+    ],
     "hold": "book"
    }
   },
@@ -74,16 +77,18 @@
    "mood": "ruhig",
    "cast": [
     "joe",
-    "chloe"
+    "chloe",
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this school, every thank you makes the other person taller.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
@@ -125,7 +130,7 @@
    "time": "tag",
    "mood": "spannung",
    "cast": [
-    "ava",
+    "max",
     "joe"
    ],
    "extras": 5,
@@ -160,11 +165,11 @@
      "shot": "top"
     },
     {
-     "say": "ava",
+     "say": "max",
      "text": "Hey, are you okay down there?",
-     "shot": "close:ava",
+     "shot": "close:max",
      "act": {
-      "ava": "think"
+      "max": "think"
      }
     },
     {
@@ -178,9 +183,9 @@
     {
      "say": "narrator",
      "text": "But I noticed him. And I wasn't going to forget.",
-     "shot": "medium:ava",
+     "shot": "medium:max",
      "act": {
-      "ava": "nod"
+      "max": "nod"
      }
     }
    ]
@@ -190,7 +195,7 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "ava",
+    "max",
     "joe"
    ],
    "extras": 5,
@@ -198,17 +203,17 @@
     {
      "say": "narrator",
      "text": "That made me really sad. So I had an idea.",
-     "shot": "close:ava",
+     "shot": "close:max",
      "act": {
-      "ava": "think"
+      "max": "think"
      }
     },
     {
-     "say": "ava",
+     "say": "max",
      "text": "Joe, thank you for keeping our school so clean!",
-     "shot": "two:ava,joe",
+     "shot": "two:max,joe",
      "act": {
-      "ava": "wave"
+      "max": "wave"
      },
      "then": {
       "joe": "grow"
@@ -254,7 +259,7 @@
    "cast": [
     "chloe",
     "joe",
-    "ava"
+    "max"
    ],
    "extras": 4,
    "size": {
@@ -305,7 +310,7 @@
      "shot": "wide",
      "act": {
       "crowd": "laugh",
-      "ava": "laugh"
+      "max": "laugh"
      },
      "sfx": [
       "hit"
@@ -313,11 +318,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

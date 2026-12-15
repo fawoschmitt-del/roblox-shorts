@@ -1,6 +1,6 @@
 {
  "title": "Bad Jokes Knock People Over",
- "description": "In this school, every bad joke knocks the listeners to the ground. Sam has the worst jokes ever.",
+ "description": "In this school, every bad joke knocks the listeners to the ground. Max has the worst jokes ever.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "sam": {
-   "name": "Sam",
-   "voice": "af_sky",
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
    "speed": 1.15,
-   "pitch": 1.2,
    "look": {
     "skin": "yellow",
-    "shirt": "orange",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
     "hair": "brown",
-    "style": "cap",
+    "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "smile"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "teacher": {
@@ -72,32 +75,33 @@
    "mood": "frech",
    "cast": [
     "teacher",
-    "sam"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this school, every bad joke knocks the listeners to the ground.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
      "say": "narrator",
      "text": "And I have the worst jokes in history.",
-     "shot": "close:sam",
+     "shot": "close:max",
      "act": {
-      "sam": "laugh"
+      "max": "laugh"
      }
     },
     {
-     "say": "sam",
+     "say": "max",
      "text": "Why did the math book look sad? It had too many problems!",
-     "shot": "medium:sam",
+     "shot": "medium:max",
      "act": {
-      "sam": "point"
+      "max": "point"
      },
      "then": {
       "crowd": "fall",
@@ -107,7 +111,7 @@
     },
     {
      "say": "teacher",
-     "text": "Sam! Detention! Again!",
+     "text": "Max! Detention! Again!",
      "shot": "low:teacher",
      "act": {
       "teacher": "angry"
@@ -116,9 +120,9 @@
     {
      "say": "narrator",
      "text": "Fifth detention this week. My jokes were a weapon.",
-     "shot": "close:sam",
+     "shot": "close:max",
      "act": {
-      "sam": "sad"
+      "max": "sad"
      }
     }
    ]
@@ -128,7 +132,7 @@
    "time": "tag",
    "mood": "spannung",
    "cast": [
-    "sam",
+    "max",
     "teacher"
    ],
    "extras": 5,
@@ -143,42 +147,42 @@
     },
     {
      "say": "teacher",
-     "text": "Sam, promise me. No more jokes. Not a single one.",
+     "text": "Max, promise me. No more jokes. Not a single one.",
      "shot": "close:teacher",
      "act": {
       "teacher": "point"
      }
     },
     {
-     "say": "sam",
+     "say": "max",
      "text": "I promise. No more jokes.",
-     "shot": "close:sam",
+     "shot": "close:max",
      "act": {
-      "sam": "sad"
+      "max": "sad"
      }
     },
     {
      "say": "narrator",
      "text": "It was the hardest week of my life.",
-     "shot": "medium:sam",
+     "shot": "medium:max",
      "act": {
-      "sam": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
      "text": "I saw a cow. I thought of a joke. I kept it inside.",
-     "shot": "close:sam",
+     "shot": "close:max",
      "act": {
-      "sam": "shock"
+      "max": "shock"
      }
     },
     {
-     "say": "sam",
+     "say": "max",
      "text": "That's udderly impossible. Oops.",
-     "shot": "close:sam",
+     "shot": "close:max",
      "act": {
-      "sam": "laugh"
+      "max": "laugh"
      },
      "then": {
       "teacher": "fall",
@@ -209,7 +213,7 @@
    "mood": "chaos",
    "cast": [
     "principal",
-    "sam"
+    "max"
    ],
    "extras": 6,
    "beats": [
@@ -235,17 +239,17 @@
     {
      "say": "narrator",
      "text": "Nothing, except one really terrible joke.",
-     "shot": "close:sam",
+     "shot": "close:max",
      "act": {
-      "sam": "think"
+      "max": "think"
      }
     },
     {
-     "say": "sam",
+     "say": "max",
      "text": "Hey robot! What do you call a fake noodle? An impasta!",
-     "shot": "low:sam",
+     "shot": "low:max",
      "act": {
-      "sam": "point"
+      "max": "point"
      },
      "then": {
       "crowd": "fall",
@@ -260,7 +264,7 @@
      "text": "The robot fell over. So did everyone else.",
      "shot": "top",
      "act": {
-      "sam": "jump"
+      "max": "jump"
      }
     }
    ]
@@ -271,15 +275,15 @@
    "mood": "froh",
    "cast": [
     "principal",
-    "sam",
+    "max",
     "teacher"
    ],
    "extras": 5,
    "beats": [
     {
      "say": "principal",
-     "text": "Sam, you saved the whole school.",
-     "shot": "two:principal,sam",
+     "text": "Max, you saved the whole school.",
+     "shot": "two:principal,max",
      "act": {
       "principal": "nod"
      }
@@ -297,11 +301,11 @@
      ]
     },
     {
-     "say": "sam",
+     "say": "max",
      "text": "Thank you! I'm on a roll. Like a sandwich.",
-     "shot": "close:sam",
+     "shot": "close:max",
      "act": {
-      "sam": "laugh"
+      "max": "laugh"
      },
      "then": {
       "principal": "fall",
@@ -319,11 +323,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

@@ -3,7 +3,6 @@ name: Taegliches Video
 on:
   schedule:
     - cron: '0 5 * * *'         # 05:00 UTC = 06:00 Uhr; Videos jetzt >1 min, fertig ca. 11 Uhr, Post 14:30
-    - cron: '0 10 * * *'        # 10:00 UTC = 11:00 Uhr; fertig ca. 16 Uhr, Post 19:00
   workflow_dispatch:
     inputs:
       test:
@@ -98,12 +97,14 @@ jobs:
             arbeit/kontrolle.png
           retention-days: 30
       - name: Video oeffentlich ablegen und in Buffer einplanen
+        id: buffer
+        continue-on-error: true
         if: ${{ !inputs.test && env.BUFFER_KEY != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          YT_KANAL: 6b0812448541f09ecbadfd9e
+          YT_KANAL: 6b0812448541f09ecbadfd9e   # Buffer gratis: nur 1 YouTube-Post pro 24 h, also nur ein Video am Tag
           TT_KANAL: 6b07ebca8541f09ecbac83e4
-          UHRZEIT: ${{ github.event.schedule == '0 10 * * *' && '19:00' || '14:30' }}
+          UHRZEIT: '14:30'
         run: |
           TAG="video-${{ needs.stimme.outputs.id }}"
           gh release create "$TAG" arbeit/video.mp4 --title "$TAG" --notes-file arbeit/beschreibung.txt
@@ -116,3 +117,6 @@ jobs:
           git add vorrat fertig verlauf.json
           git commit -m "Video ${{ needs.stimme.outputs.id }}"
           git push
+      - name: Buffer-Fehler melden
+        if: ${{ steps.buffer.outcome == 'failure' }}
+        run: exit 1

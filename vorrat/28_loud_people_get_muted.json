@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
   "max": {
    "name": "Max",
-   "voice": "am_liam",
+   "voice": "am_puck",
    "speed": 1.15,
-   "pitch": 1.15,
    "look": {
     "skin": "yellow",
-    "shirt": "red",
-    "pants": "blue",
+    "shirt": "green",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "orange",
+    "hair": "brown",
     "style": "messy",
     "scale": 0.6,
     "head": 1.25,
-    "face": "smile"
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "teacher": {
@@ -77,9 +80,12 @@
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this school, if you're too loud, you get muted. Just like in a video game.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "max",
@@ -113,7 +119,7 @@
     },
     {
      "say": "narrator",
-     "text": "And just like that, Max was muted.",
+     "text": "And just like that, I was muted.",
      "shot": "medium:max",
      "act": {
       "max": "panic",
@@ -133,7 +139,7 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "Max tried everything to get his voice back.",
+     "text": "I tried everything to get my voice back.",
      "shot": "medium:max",
      "act": {
       "max": "think"
@@ -141,7 +147,7 @@
     },
     {
      "say": "narrator",
-     "text": "He jumped. He clapped. He drew a giant sign that said, I'm sorry.",
+     "text": "I jumped. I clapped. I drew a giant sign that said, I'm sorry.",
      "shot": "wide",
      "act": {
       "max": "jump"
@@ -152,7 +158,7 @@
     },
     {
      "say": "narrator",
-     "text": "His friends just gave him a thumbs up.",
+     "text": "My friends just gave me a thumbs up.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -160,7 +166,7 @@
     },
     {
      "say": "narrator",
-     "text": "At lunch, he tried to order pizza. He got a salad.",
+     "text": "At lunch, I tried to order pizza. I got a salad.",
      "shot": "close:max",
      "act": {
       "max": "shock"
@@ -179,7 +185,7 @@
     },
     {
      "say": "narrator",
-     "text": "But for the first time ever, Max started listening to other people.",
+     "text": "But for the first time ever, I started listening to other people.",
      "shot": "medium:max",
      "act": {
       "max": "nod"
@@ -207,7 +213,7 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "He yelled. He screamed. Not a single sound came out.",
+     "text": "I yelled. I screamed. Not a single sound came out.",
      "shot": "close:max",
      "act": {
       "max": "angry"
@@ -215,7 +221,7 @@
     },
     {
      "say": "narrator",
-     "text": "Then at the big game, his best friend Eva got the ball.",
+     "text": "Then at the big game, my best friend Eva got the ball.",
      "shot": "wide",
      "act": {
       "eva": "run",
@@ -224,7 +230,7 @@
     },
     {
      "say": "narrator",
-     "text": "She didn't see the other team coming. Max had to warn her. But he couldn't shout.",
+     "text": "She didn't see the other team coming. I had to warn her. But I couldn't shout.",
      "shot": "medium:max",
      "act": {
       "max": "panic"
@@ -286,7 +292,7 @@
     },
     {
      "say": "narrator",
-     "text": "Max got unmuted that night. But he kept his inside voice. Mostly.",
+     "text": "I got unmuted that night. But I kept my inside voice. Mostly.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -294,11 +300,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

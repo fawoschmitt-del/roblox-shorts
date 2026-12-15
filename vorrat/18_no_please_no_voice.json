@@ -1,6 +1,6 @@
 {
  "title": "Forget Please, Lose Your Voice",
- "description": "In this town, if you forget to say please, you lose your voice. Rex never says please.",
+ "description": "In this town, if you forget to say please, you lose your voice. Max never says please.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "rex": {
-   "name": "Rex",
-   "voice": "am_liam",
-   "speed": 1.1,
-   "pitch": 1.15,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
-    "shirt": "black",
-    "pants": "grey",
-    "shoes": "red",
-    "hair": "red",
+    "shirt": "green",
+    "pants": "navy",
+    "shoes": "white",
+    "hair": "brown",
     "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "flat"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "cashier": {
@@ -70,22 +73,25 @@
    "time": "tag",
    "mood": "frech",
    "cast": [
-    "rex",
+    "max",
     "cashier"
    ],
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, if you forget to say please, you lose your voice.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
-     "say": "rex",
+     "say": "max",
      "text": "Give me candy. Now.",
-     "shot": "close:rex",
+     "shot": "close:max",
      "act": {
-      "rex": "point"
+      "max": "point"
      }
     },
     {
@@ -97,14 +103,14 @@
      }
     },
     {
-     "say": "rex",
+     "say": "max",
      "text": "Now! I said now!",
-     "shot": "close:rex",
+     "shot": "close:max",
      "act": {
-      "rex": "angry"
+      "max": "angry"
      },
      "then": {
-      "rex": "shock"
+      "max": "shock"
      },
      "sfx": [
       "pop"
@@ -112,10 +118,10 @@
     },
     {
      "say": "narrator",
-     "text": "He opened his mouth. Nothing came out. Not even a squeak.",
-     "shot": "medium:rex",
+     "text": "I opened my mouth. Nothing came out. Not even a squeak.",
+     "shot": "medium:max",
      "act": {
-      "rex": "panic",
+      "max": "panic",
       "crowd": "laugh"
      }
     }
@@ -126,32 +132,32 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "rex"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
      "say": "narrator",
-     "text": "Rex ran home to tell his mom. But he couldn't say a word.",
+     "text": "I ran home to tell my mom. But I couldn't say a word.",
      "shot": "wide",
      "act": {
-      "rex": "run"
+      "max": "run"
      }
     },
     {
      "say": "narrator",
-     "text": "He tried writing it down. But his handwriting was terrible.",
-     "shot": "medium:rex",
+     "text": "I tried writing it down. But my handwriting is terrible.",
+     "shot": "medium:max",
      "act": {
-      "rex": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
-     "text": "He tried sign language. He accidentally ordered a pizza.",
-     "shot": "close:rex",
+     "text": "I tried sign language. I accidentally ordered a pizza.",
+     "shot": "close:max",
      "act": {
-      "rex": "wave"
+      "max": "wave"
      },
      "sfx": [
       "ding"
@@ -159,7 +165,15 @@
     },
     {
      "say": "narrator",
-     "text": "He tried shouting at a dog. Even the dog ignored him.",
+     "text": "With pineapple. I don't even like pineapple.",
+     "shot": "close:max",
+     "act": {
+      "max": "cry"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "I tried shouting at a dog. Even the dog ignored me.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -167,26 +181,26 @@
     },
     {
      "say": "narrator",
-     "text": "For the first time in his life, Rex felt really, really small.",
+     "text": "For the first time in my life, I felt really, really small.",
      "shot": "top",
      "act": {
-      "rex": "sad"
+      "max": "sad"
      }
     },
     {
      "say": "narrator",
      "text": "And really, really hungry. The pizza never came.",
-     "shot": "medium:rex",
+     "shot": "medium:max",
      "act": {
-      "rex": "cry"
+      "max": "cry"
      }
     },
     {
      "say": "narrator",
-     "text": "That night, Rex lay in bed and thought about one tiny little word.",
-     "shot": "close:rex",
+     "text": "That night, I lay in bed and thought about one tiny little word.",
+     "shot": "close:max",
      "act": {
-      "rex": "think"
+      "max": "think"
      }
     }
    ]
@@ -196,17 +210,17 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "rex",
+    "max",
     "lucy"
    ],
    "extras": 4,
    "beats": [
     {
      "say": "narrator",
-     "text": "Then his ice cream fell right into the pond.",
-     "shot": "medium:rex",
+     "text": "The next day, my ice cream fell right into the pond.",
+     "shot": "medium:max",
      "act": {
-      "rex": "cry"
+      "max": "cry"
      },
      "sfx": [
       "drop"
@@ -222,10 +236,10 @@
     },
     {
      "say": "narrator",
-     "text": "Rex couldn't say a word. So he pointed and waved and danced.",
-     "shot": "medium:rex",
+     "text": "I couldn't say a word. So I pointed and waved and danced.",
+     "shot": "medium:max",
      "act": {
-      "rex": "dance"
+      "max": "dance"
      }
     },
     {
@@ -243,25 +257,25 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "rex",
+    "max",
     "lucy"
    ],
    "extras": 3,
    "beats": [
     {
      "say": "narrator",
-     "text": "Rex tried with all his heart.",
-     "shot": "close:rex",
+     "text": "I tried with all my heart.",
+     "shot": "close:max",
      "act": {
-      "rex": "think"
+      "max": "think"
      }
     },
     {
-     "say": "rex",
+     "say": "max",
      "text": "P... Please?",
-     "shot": "close:rex",
+     "shot": "close:max",
      "act": {
-      "rex": "talk"
+      "max": "talk"
      },
      "then": {
       "crowd": "cheer"
@@ -273,17 +287,17 @@
     {
      "say": "lucy",
      "text": "See? That wasn't so hard.",
-     "shot": "two:lucy,rex",
+     "shot": "two:lucy,max",
      "act": {
       "lucy": "nod"
      }
     },
     {
      "say": "narrator",
-     "text": "His voice came back. And now he says please twice. Just to be safe.",
+     "text": "My voice came back. And now I say please twice. Just to be safe.",
      "shot": "wide",
      "act": {
-      "rex": "jump",
+      "max": "jump",
       "lucy": "cheer"
      },
      "sfx": [
@@ -292,11 +306,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

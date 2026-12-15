@@ -9,7 +9,8 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
   "chad": {
@@ -29,23 +30,22 @@
     "face": "flat"
    }
   },
-  "timmy": {
-   "name": "Timmy",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.22,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
     "shirt": "green",
-    "pants": "blue",
+    "pants": "navy",
     "shoes": "white",
     "hair": "brown",
     "style": "messy",
-    "scale": 0.5,
+    "scale": 0.6,
     "head": 1.25,
     "face": "smile",
     "extras": [
-     "glasses"
+     "hood"
     ],
     "hold": "book"
    }
@@ -58,14 +58,17 @@
    "mood": "frech",
    "cast": [
     "chad",
-    "timmy"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this school, if you trip someone, you slip on everything for a whole day.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
@@ -77,13 +80,13 @@
     },
     {
      "say": "chad",
-     "text": "Oops! Watch your step, Timmy!",
-     "shot": "two:chad,timmy",
+     "text": "Oops! Watch your step, Max!",
+     "shot": "two:chad,max",
      "act": {
       "chad": "point"
      },
      "then": {
-      "timmy": "fall",
+      "max": "fall",
       "crowd": "laugh"
      },
      "sfx": [
@@ -106,7 +109,7 @@
    "mood": "chaos",
    "cast": [
     "chad",
-    "timmy"
+    "max"
    ],
    "extras": 5,
    "beats": [
@@ -131,11 +134,11 @@
      }
     },
     {
-     "say": "timmy",
+     "say": "max",
      "text": "It's not the floor, Chad. It's you.",
-     "shot": "close:timmy",
+     "shot": "close:max",
      "act": {
-      "timmy": "laugh"
+      "max": "laugh"
      }
     },
     {
@@ -153,13 +156,14 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "chad"
+    "chad",
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
      "say": "narrator",
-     "text": "After school, Chad went to buy a snack.",
+     "text": "After school, Chad went to buy a snack. I followed him. Just to watch.",
      "shot": "medium:chad",
      "act": {
       "chad": "walk"
@@ -197,7 +201,7 @@
     },
     {
      "say": "narrator",
-     "text": "Everybody was laughing at him. Just like he laughed at Timmy.",
+     "text": "Everybody was laughing at him. Just like he laughed at me.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -227,21 +231,21 @@
    "mood": "froh",
    "cast": [
     "chad",
-    "timmy"
+    "max"
    ],
    "extras": 4,
    "beats": [
     {
      "say": "narrator",
-     "text": "So Chad helped Timmy pick up all his books.",
-     "shot": "two:chad,timmy",
+     "text": "The next morning, Chad helped me pick up all my books.",
+     "shot": "two:chad,max",
      "act": {
       "chad": "nod"
      }
     },
     {
      "say": "chad",
-     "text": "Sorry about this morning, Timmy. That wasn't cool.",
+     "text": "Sorry about yesterday, Max. That wasn't cool.",
      "shot": "close:chad",
      "act": {
       "chad": "sad"
@@ -259,11 +263,11 @@
      ]
     },
     {
-     "say": "timmy",
+     "say": "max",
      "text": "Wanna walk to class together? Carefully?",
-     "shot": "close:timmy",
+     "shot": "close:max",
      "act": {
-      "timmy": "laugh"
+      "max": "laugh"
      },
      "then": {
       "chad": "laugh"
@@ -271,7 +275,7 @@
     },
     {
      "say": "narrator",
-     "text": "They did. And neither of them fell. Well, almost.",
+     "text": "We did. And neither of us fell. Well, almost.",
      "shot": "wide",
      "act": {
       "crowd": "laugh"
@@ -282,11 +286,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

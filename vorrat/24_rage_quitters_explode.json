@@ -10,7 +10,8 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
   "dylan": {
@@ -34,21 +35,23 @@
     "hold": "phone"
    }
   },
-  "lea": {
-   "name": "Lea",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.25,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
-    "shirt": "pink",
-    "pants": "white",
-    "shoes": "pink",
-    "hair": "gold",
-    "style": "bun",
-    "scale": 0.45,
+    "shirt": "green",
+    "pants": "navy",
+    "shoes": "white",
+    "hair": "brown",
+    "style": "messy",
+    "scale": 0.6,
     "head": 1.25,
-    "face": "smile"
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "mom": {
@@ -73,18 +76,21 @@
    "mood": "frech",
    "cast": [
     "dylan",
-    "lea"
+    "max"
    ],
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this house, if you rage quit a game, you explode into confetti.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
-     "text": "Dylan was just one single point away from winning the game.",
+     "text": "My big brother Dylan was just one single point away from winning.",
      "shot": "medium:dylan",
      "act": {
       "dylan": "think"
@@ -92,10 +98,10 @@
     },
     {
      "say": "narrator",
-     "text": "Then his little sister Lea beat him. With one hand.",
-     "shot": "two:dylan,lea",
+     "text": "Then I beat him. With one hand.",
+     "shot": "two:dylan,max",
      "act": {
-      "lea": "cheer"
+      "max": "cheer"
      }
     },
     {
@@ -113,11 +119,11 @@
      ]
     },
     {
-     "say": "lea",
+     "say": "max",
      "text": "Uh oh. Not again.",
-     "shot": "close:lea",
+     "shot": "close:max",
      "act": {
-      "lea": "laugh"
+      "max": "laugh"
      }
     }
    ]
@@ -127,7 +133,7 @@
    "time": "abend",
    "mood": "chaos",
    "cast": [
-    "lea"
+    "max"
    ],
    "extras": 0,
    "beats": [
@@ -136,34 +142,34 @@
      "text": "Dylan rage quit a lot. Like, a lot a lot.",
      "shot": "wide",
      "act": {
-      "lea": "laugh"
+      "max": "laugh"
      }
     },
     {
      "say": "narrator",
      "text": "He rage quit racing games. He rage quit puzzles.",
-     "shot": "medium:lea",
+     "shot": "medium:max",
      "act": {
-      "lea": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
      "text": "He once rage quit a game of rock, paper, scissors.",
-     "shot": "close:lea",
+     "shot": "close:max",
      "act": {
-      "lea": "laugh"
+      "max": "laugh"
      },
      "sfx": [
       "pop"
      ]
     },
     {
-     "say": "lea",
+     "say": "max",
      "text": "There's confetti in my hair. Again.",
-     "shot": "close:lea",
+     "shot": "close:max",
      "act": {
-      "lea": "sad"
+      "max": "sad"
      }
     },
     {
@@ -180,19 +186,19 @@
      ]
     },
     {
-     "say": "lea",
+     "say": "max",
      "text": "One day, he has to learn how to lose.",
-     "shot": "close:lea",
+     "shot": "close:max",
      "act": {
-      "lea": "point"
+      "max": "point"
      }
     },
     {
      "say": "narrator",
-     "text": "But Lea had a secret plan. A really smart one.",
-     "shot": "close:lea",
+     "text": "But I had a secret plan. A really smart one.",
+     "shot": "close:max",
      "act": {
-      "lea": "laugh"
+      "max": "laugh"
      }
     }
    ]
@@ -202,30 +208,30 @@
    "time": "abend",
    "mood": "chaos",
    "cast": [
-    "lea",
+    "max",
     "mom"
    ],
    "extras": 0,
    "beats": [
     {
      "say": "mom",
-     "text": "Lea! Why is there confetti everywhere?",
+     "text": "Max! Why is there confetti everywhere?",
      "shot": "medium:mom",
      "act": {
       "mom": "shock"
      }
     },
     {
-     "say": "lea",
+     "say": "max",
      "text": "That's Dylan. He rage quit again.",
-     "shot": "close:lea",
+     "shot": "close:max",
      "act": {
-      "lea": "point"
+      "max": "point"
      }
     },
     {
      "say": "narrator",
-     "text": "It took them two whole hours to sweep him back together.",
+     "text": "It took us two whole hours to sweep him back together.",
      "shot": "wide",
      "act": {
       "mom": "sad"
@@ -242,7 +248,7 @@
    "mood": "froh",
    "cast": [
     "dylan",
-    "lea"
+    "max"
    ],
    "extras": 0,
    "beats": [
@@ -264,29 +270,29 @@
     },
     {
      "say": "dylan",
-     "text": "Good... game... Lea.",
+     "text": "Good... game... Max.",
      "shot": "close:dylan",
      "act": {
       "dylan": "talk"
      },
      "then": {
-      "lea": "cheer"
+      "max": "cheer"
      }
     },
     {
-     "say": "lea",
+     "say": "max",
      "text": "You did it! No confetti!",
-     "shot": "close:lea",
+     "shot": "close:max",
      "act": {
-      "lea": "jump"
+      "max": "jump"
      }
     },
     {
      "say": "narrator",
-     "text": "No explosion. Just a really proud little sister.",
+     "text": "No explosion. Just a really proud little brother.",
      "shot": "wide",
      "act": {
-      "lea": "dance"
+      "max": "dance"
      },
      "sfx": [
       "ding"
@@ -294,11 +300,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

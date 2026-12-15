@@ -1,6 +1,6 @@
 {
  "title": "Cheaters Become Game Pieces",
- "description": "In this house, if you cheat at a board game, you become a game piece. Ben found out the hard way.",
+ "description": "In this house, if you cheat at a board game, you become a game piece. Max found out the hard way.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "ben": {
-   "name": "Ben",
-   "voice": "am_liam",
-   "speed": 1.1,
-   "pitch": 1.18,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
-    "shirt": "blue",
-    "pants": "black",
+    "shirt": "green",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "black",
+    "hair": "brown",
     "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "smile"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "sis": {
@@ -70,19 +73,22 @@
    "time": "abend",
    "mood": "frech",
    "cast": [
-    "ben",
+    "max",
     "sis"
    ],
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this house, if you cheat at a board game, you become a game piece.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "sis",
-     "text": "Your turn, Ben! Roll the dice!",
+     "text": "Your turn, Max! Roll the dice!",
      "shot": "close:sis",
      "act": {
       "sis": "point"
@@ -90,21 +96,21 @@
     },
     {
      "say": "narrator",
-     "text": "Ben rolled a two. But he secretly moved six steps.",
-     "shot": "medium:ben",
+     "text": "I rolled a two. But I secretly moved six steps.",
+     "shot": "medium:max",
      "act": {
-      "ben": "laugh"
+      "max": "laugh"
      }
     },
     {
-     "say": "ben",
+     "say": "max",
      "text": "Six! I win! Easy!",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "cheer"
+      "max": "cheer"
      },
      "then": {
-      "ben": "shrink",
+      "max": "shrink",
       "sis": "shock"
      },
      "sfx": [
@@ -113,7 +119,7 @@
     },
     {
      "say": "narrator",
-     "text": "And he shrank down to the size of a tiny plastic game piece.",
+     "text": "And I shrank down to the size of a tiny plastic game piece.",
      "shot": "top"
     }
    ]
@@ -123,21 +129,21 @@
    "time": "abend",
    "mood": "chaos",
    "cast": [
-    "ben",
+    "max",
     "sis",
     "dad"
    ],
    "extras": 0,
    "size": {
-    "ben": 0.2
+    "max": 0.2
    },
    "beats": [
     {
-     "say": "ben",
+     "say": "max",
      "text": "Help! Get me off this board!",
-     "shot": "low:ben",
+     "shot": "low:max",
      "act": {
-      "ben": "panic"
+      "max": "panic"
      }
     },
     {
@@ -150,7 +156,7 @@
     },
     {
      "say": "narrator",
-     "text": "Dad almost used him as the red piece for his own game.",
+     "text": "Dad almost used me as the green piece for his own game.",
      "shot": "close:dad",
      "act": {
       "dad": "laugh"
@@ -158,7 +164,7 @@
     },
     {
      "say": "sis",
-     "text": "Dad, stop! That's Ben! He cheated!",
+     "text": "Dad, stop! That's Max! He cheated!",
      "shot": "close:sis",
      "act": {
       "sis": "point"
@@ -171,17 +177,17 @@
    "time": "nacht",
    "mood": "spannung",
    "cast": [
-    "ben",
+    "max",
     "sis"
    ],
    "extras": 0,
    "size": {
-    "ben": 0.2
+    "max": 0.2
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "That night, the family cat jumped onto the game board.",
+     "text": "That night, our cat jumped onto the game board.",
      "shot": "wide",
      "act": {
       "sis": "shock"
@@ -191,27 +197,27 @@
      ]
     },
     {
-     "say": "ben",
+     "say": "max",
      "text": "Nice kitty. Good kitty. Please don't eat me.",
-     "shot": "low:ben",
+     "shot": "low:max",
      "act": {
-      "ben": "scared"
+      "max": "scared"
      }
     },
     {
      "say": "sis",
-     "text": "Ben, just tell the truth! Then you'll grow back!",
+     "text": "Max, just tell the truth! Then you'll grow back!",
      "shot": "close:sis",
      "act": {
       "sis": "point"
      }
     },
     {
-     "say": "ben",
+     "say": "max",
      "text": "Never! I won fair and square!",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "angry"
+      "max": "angry"
      }
     },
     {
@@ -225,15 +231,15 @@
     },
     {
      "say": "narrator",
-     "text": "Ben thought about it again. Really, really fast.",
-     "shot": "low:ben",
+     "text": "So I thought about it again. Really, really fast.",
+     "shot": "low:max",
      "act": {
-      "ben": "panic"
+      "max": "panic"
      }
     },
     {
      "say": "sis",
-     "text": "Ben, I'm counting to three. One. Two.",
+     "text": "Max, I'm counting to three. One. Two.",
      "shot": "close:sis",
      "act": {
       "sis": "point"
@@ -246,28 +252,28 @@
    "time": "nacht",
    "mood": "froh",
    "cast": [
-    "ben",
+    "max",
     "sis"
    ],
    "extras": 0,
    "size": {
-    "ben": 0.2
+    "max": 0.2
    },
    "beats": [
     {
-     "say": "ben",
+     "say": "max",
      "text": "Okay! I'm sorry! I moved six instead of two!",
-     "shot": "low:ben",
+     "shot": "low:max",
      "act": {
-      "ben": "cry"
+      "max": "cry"
      }
     },
     {
      "say": "narrator",
-     "text": "The moment he told the truth, poof. He grew back.",
+     "text": "The moment I told the truth, poof. I grew back.",
      "shot": "wide",
      "then": {
-      "ben": "grow"
+      "max": "grow"
      },
      "sfx": [
       "magic"
@@ -283,10 +289,10 @@
     },
     {
      "say": "narrator",
-     "text": "Ben lost three games in a row. But he never cheated again.",
+     "text": "I lost three games in a row. But I never cheated again.",
      "shot": "wide",
      "act": {
-      "ben": "nod",
+      "max": "nod",
       "sis": "cheer"
      },
      "sfx": [
@@ -295,11 +301,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

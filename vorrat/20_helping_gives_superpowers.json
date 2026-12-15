@@ -1,6 +1,6 @@
 {
  "title": "Helping Gives You Superpowers",
- "description": "In this city, every time you help someone, you get a superpower. Tom was the smallest kid in town.",
+ "description": "In this city, every time you help someone, you get a superpower. Max was the smallest kid in town.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,26 +9,26 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "tom": {
-   "name": "Tom",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "light",
-    "shirt": "blue",
-    "pants": "grey",
+    "skin": "yellow",
+    "shirt": "green",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "orange",
+    "hair": "brown",
     "style": "messy",
-    "scale": 0.5,
+    "scale": 0.6,
     "head": 1.25,
     "face": "smile",
     "extras": [
-     "cape"
+     "hood"
     ]
    }
   },
@@ -50,8 +50,8 @@
     ]
    }
   },
-  "max": {
-   "name": "Max",
+  "brad": {
+   "name": "Brad",
    "voice": "am_fenrir",
    "speed": 1.1,
    "pitch": 1.05,
@@ -74,22 +74,25 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "tom",
+    "max",
     "grandpa"
    ],
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this city, every time you help someone, you get a superpower for one day.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
-     "text": "Tom was the smallest kid in town. Nobody ever noticed him.",
-     "shot": "medium:tom",
+     "text": "I was the smallest kid in town. Nobody ever noticed me.",
+     "shot": "medium:max",
      "act": {
-      "tom": "sad"
+      "max": "sad"
      }
     },
     {
@@ -105,10 +108,10 @@
     },
     {
      "say": "narrator",
-     "text": "Everyone just walked past. But Tom stopped to help.",
-     "shot": "two:tom,grandpa",
+     "text": "Everyone just walked past. But I stopped to help.",
+     "shot": "two:max,grandpa",
      "act": {
-      "tom": "nod"
+      "max": "nod"
      }
     },
     {
@@ -119,7 +122,7 @@
       "grandpa": "wave"
      },
      "then": {
-      "tom": "grow"
+      "max": "grow"
      },
      "sfx": [
       "magic"
@@ -132,19 +135,19 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "tom"
+    "max"
    ],
    "extras": 5,
    "size": {
-    "tom": 0.8
+    "max": 0.8
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Tom tested his new powers all morning.",
+     "text": "I tested my new powers all morning.",
      "shot": "wide",
      "act": {
-      "tom": "jump"
+      "max": "jump"
      },
      "sfx": [
       "boing"
@@ -152,26 +155,26 @@
     },
     {
      "say": "narrator",
-     "text": "He lifted a car. He jumped over a house. He even opened a pickle jar.",
-     "shot": "low:tom",
+     "text": "I lifted a car. I jumped over a house. I even opened a pickle jar.",
+     "shot": "low:max",
      "act": {
-      "tom": "cheer"
+      "max": "cheer"
      }
     },
     {
-     "say": "tom",
+     "say": "max",
      "text": "This is amazing! I should help people way more often!",
-     "shot": "close:tom",
+     "shot": "close:max",
      "act": {
-      "tom": "laugh"
+      "max": "laugh"
      }
     },
     {
      "say": "narrator",
-     "text": "So he did. He helped a cat down from a tree.",
-     "shot": "medium:tom",
+     "text": "So I did. I helped a cat down from a tree.",
+     "shot": "medium:max",
      "act": {
-      "tom": "nod"
+      "max": "nod"
      },
      "sfx": [
       "magic"
@@ -179,23 +182,23 @@
     },
     {
      "say": "narrator",
-     "text": "He carried an old lady's bags. And with every good deed, he got stronger.",
+     "text": "I carried an old lady's bags. And with every good deed, I got stronger.",
      "shot": "wide",
      "act": {
       "crowd": "cheer"
      }
     },
     {
-     "say": "tom",
+     "say": "max",
      "text": "Who else needs help today?",
-     "shot": "close:tom",
+     "shot": "close:max",
      "act": {
-      "tom": "wave"
+      "max": "wave"
      }
     },
     {
      "say": "narrator",
-     "text": "By lunchtime, Tom was the most famous kid in the whole city.",
+     "text": "By lunchtime, I was the most famous kid in the whole city.",
      "shot": "wide",
      "act": {
       "crowd": "cheer"
@@ -208,33 +211,33 @@
    "time": "tag",
    "mood": "spannung",
    "cast": [
-    "tom",
-    "max"
+    "max",
+    "brad"
    ],
    "extras": 5,
    "size": {
-    "tom": 0.8
+    "max": 0.8
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Suddenly Tom was super strong. Like, really strong.",
-     "shot": "low:tom",
+     "text": "But not everybody was happy about that. Especially not Brad.",
+     "shot": "low:max",
      "act": {
-      "tom": "cheer"
+      "max": "cheer"
      }
     },
     {
-     "say": "max",
-     "text": "Ha! Little Tom thinks he's a hero now?",
-     "shot": "close:max",
+     "say": "brad",
+     "text": "Ha! Little Max thinks he's a hero now?",
+     "shot": "close:brad",
      "act": {
-      "max": "laugh"
+      "brad": "laugh"
      }
     },
     {
      "say": "narrator",
-     "text": "Then a giant truck rolled down the hill. Straight at Max.",
+     "text": "Then a giant truck rolled down the hill. Straight at Brad.",
      "shot": "wide",
      "act": {
       "crowd": "panic"
@@ -244,11 +247,11 @@
      ]
     },
     {
-     "say": "max",
+     "say": "brad",
      "text": "Help! Somebody help me!",
-     "shot": "close:max",
+     "shot": "close:brad",
      "act": {
-      "max": "scared"
+      "brad": "scared"
      }
     }
    ]
@@ -258,39 +261,39 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "tom",
-    "max"
+    "max",
+    "brad"
    ],
    "extras": 5,
    "size": {
-    "tom": 0.8
+    "max": 0.8
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Tom jumped in front and stopped the truck with one hand.",
-     "shot": "low:tom",
+     "text": "I jumped in front and stopped the truck with one hand.",
+     "shot": "low:max",
      "act": {
-      "tom": "jump"
+      "max": "jump"
      },
      "sfx": [
       "hit"
      ]
     },
     {
-     "say": "max",
+     "say": "brad",
      "text": "You saved me? Even after I laughed at you?",
-     "shot": "close:max",
+     "shot": "close:brad",
      "act": {
-      "max": "shock"
+      "brad": "shock"
      }
     },
     {
-     "say": "tom",
+     "say": "max",
      "text": "That's what helping is for.",
-     "shot": "close:tom",
+     "shot": "close:max",
      "act": {
-      "tom": "nod"
+      "max": "nod"
      },
      "then": {
       "crowd": "cheer"
@@ -298,10 +301,10 @@
     },
     {
      "say": "narrator",
-     "text": "And for saving Max, Tom got another superpower. Flying.",
+     "text": "And for saving Brad, I got another superpower. Flying.",
      "shot": "wide",
      "act": {
-      "tom": "jump",
+      "max": "jump",
       "crowd": "cheer"
      },
      "sfx": [
@@ -310,11 +313,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

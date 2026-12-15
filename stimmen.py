@@ -11,7 +11,7 @@ SR, FPS = 44100, 30
 k = Kokoro(os.path.join(KD, 'kokoro-v1.0.onnx'), os.path.join(KD, 'voices-v1.0.bin'))
 
 def voice_of(who):
-    if who == 'narrator': n = ST.get('narrator', {}); return n.get('voice', 'am_puck'), n.get('speed', 1.15), n.get('pitch', 1.0)
+    if who in ('narrator', ST.get('narrator', {}).get('held')): n = ST.get('narrator', {}); return n.get('voice', 'am_puck'), n.get('speed', 1.15), n.get('pitch', 1.0)
     c = ST['cast'][who]; return c.get('voice', 'af_bella'), c.get('speed', 1.1), c.get('pitch', 1.0)
 
 def synth(text, who):

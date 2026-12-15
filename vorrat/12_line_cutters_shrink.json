@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "finn": {
-   "name": "Finn",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.22,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
-    "shirt": "teal",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "orange",
-    "style": "cap",
-    "scale": 0.55,
-    "head": 1.2,
+    "hair": "brown",
+    "style": "messy",
+    "scale": 0.6,
+    "head": 1.25,
     "face": "smile",
+    "extras": [
+     "hood"
+    ],
     "hold": "icecream"
    }
   },
@@ -71,25 +74,26 @@
    "time": "tag",
    "mood": "frech",
    "cast": [
-    "finn",
+    "max",
     "karen"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this supermarket, every time you cut in line, you shrink.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
      "say": "narrator",
      "text": "I waited forty minutes to buy one ice cream.",
-     "shot": "close:finn",
+     "shot": "close:max",
      "act": {
-      "finn": "sad"
+      "max": "sad"
      }
     },
     {
@@ -106,9 +110,9 @@
     {
      "say": "narrator",
      "text": "She shrank a little. But she didn't notice.",
-     "shot": "two:karen,finn",
+     "shot": "two:karen,max",
      "act": {
-      "finn": "shock"
+      "max": "shock"
      }
     }
    ]
@@ -120,7 +124,7 @@
    "cast": [
     "karen",
     "cashier",
-    "finn"
+    "max"
    ],
    "extras": 5,
    "beats": [
@@ -168,7 +172,7 @@
      "text": "She was now smaller than my ice cream.",
      "shot": "top",
      "act": {
-      "finn": "laugh"
+      "max": "laugh"
      }
     }
    ]
@@ -179,7 +183,7 @@
    "mood": "chaos",
    "cast": [
     "karen",
-    "finn",
+    "max",
     "cashier"
    ],
    "extras": 4,
@@ -228,17 +232,17 @@
     {
      "say": "narrator",
      "text": "Every time she yelled, she cut in front of someone. And shrank again.",
-     "shot": "medium:finn",
+     "shot": "medium:max",
      "act": {
-      "finn": "laugh"
+      "max": "laugh"
      }
     },
     {
-     "say": "finn",
+     "say": "max",
      "text": "Lady, you have to stop cutting in line!",
-     "shot": "close:finn",
+     "shot": "close:max",
      "act": {
-      "finn": "point"
+      "max": "point"
      }
     },
     {
@@ -259,7 +263,7 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "finn",
+    "max",
     "karen",
     "cashier"
    ],
@@ -279,17 +283,17 @@
     {
      "say": "narrator",
      "text": "So I picked her up and put her at the back of the line.",
-     "shot": "two:finn,karen",
+     "shot": "two:max,karen",
      "act": {
-      "finn": "nod"
+      "max": "nod"
      }
     },
     {
-     "say": "finn",
+     "say": "max",
      "text": "There you go. Wait your turn, like everyone else.",
-     "shot": "close:finn",
+     "shot": "close:max",
      "act": {
-      "finn": "point"
+      "max": "point"
      }
     },
     {
@@ -314,11 +318,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

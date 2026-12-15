@@ -39,6 +39,7 @@ for p in sorted(glob.glob(os.path.join(R, 'vorrat', '*.json'))):
             if set(b.get('sfx', [])) - SFX: f.append(f'sfx {b["sfx"]}')
     if not (3 <= len(ST['scenes']) <= 5): f.append(f'{len(ST["scenes"])} Szenen')
     if not (16 <= nb <= 30): f.append(f'{nb} Beats')
+    if ST['narrator'].get('held') != 'max' or any('max' not in sc['cast'] for sc in ST['scenes']): f.append('Max fehlt')
     if not (175 <= w <= 300): f.append(f'{w} Woerter')
     print(('OK   ' if not f else 'FEHL ') + os.path.basename(p), nb, 'Beats', w, 'Woerter', '; '.join(f))
     fehler += len(f)

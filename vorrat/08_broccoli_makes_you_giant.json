@@ -1,6 +1,6 @@
 {
  "title": "Broccoli Makes You A Giant",
- "description": "In this town, one bite of broccoli makes you a giant. Too bad Ben hates broccoli.",
+ "description": "In this town, one bite of broccoli makes you a giant. Too bad Max hates broccoli.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "ben": {
-   "name": "Ben",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.22,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
     "skin": "yellow",
-    "shirt": "red",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
-    "hair": "black",
+    "hair": "brown",
     "style": "messy",
-    "scale": 0.55,
+    "scale": 0.6,
     "head": 1.25,
-    "face": "smile"
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "dad": {
@@ -70,29 +73,32 @@
    "mood": "frech",
    "cast": [
     "dad",
-    "ben"
+    "max"
    ],
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, one bite of broccoli makes you a giant.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "dad",
-     "text": "Ben, eat your broccoli. Just one bite!",
+     "text": "Max, eat your broccoli. Just one bite!",
      "shot": "medium:dad",
      "act": {
       "dad": "point"
      }
     },
     {
-     "say": "ben",
+     "say": "max",
      "text": "Never! It tastes like a tiny tree!",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "shake"
+      "max": "shake"
      }
     },
     {
@@ -100,7 +106,7 @@
      "text": "So I stayed the smallest kid in town.",
      "shot": "top",
      "act": {
-      "ben": "sad"
+      "max": "sad"
      }
     }
    ]
@@ -110,7 +116,7 @@
    "time": "tag",
    "mood": "frech",
    "cast": [
-    "ben",
+    "max",
     "rex"
    ],
    "extras": 5,
@@ -118,9 +124,9 @@
     {
      "say": "narrator",
      "text": "Being the smallest kid in town was not easy.",
-     "shot": "medium:ben",
+     "shot": "medium:max",
      "act": {
-      "ben": "sad"
+      "max": "sad"
      }
     },
     {
@@ -132,11 +138,11 @@
      }
     },
     {
-     "say": "ben",
+     "say": "max",
      "text": "I can see just fine, thank you.",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "angry"
+      "max": "angry"
      }
     },
     {
@@ -169,9 +175,9 @@
     {
      "say": "narrator",
      "text": "And honestly? I believed him. That was the scary part.",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "scared"
+      "max": "scared"
      }
     }
    ]
@@ -182,7 +188,7 @@
    "mood": "spannung",
    "cast": [
     "rex",
-    "ben"
+    "max"
    ],
    "extras": 4,
    "beats": [
@@ -211,9 +217,9 @@
     {
      "say": "narrator",
      "text": "He took everybody's candy. Even mine.",
-     "shot": "two:rex,ben",
+     "shot": "two:rex,max",
      "act": {
-      "ben": "cry",
+      "max": "cry",
       "crowd": "sad"
      }
     },
@@ -228,9 +234,9 @@
     {
      "say": "narrator",
      "text": "Except one piece. The one Dad hid in my lunchbox.",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "think"
+      "max": "think"
      }
     }
    ]
@@ -240,7 +246,7 @@
    "time": "tag",
    "mood": "chaos",
    "cast": [
-    "ben",
+    "max",
     "rex"
    ],
    "extras": 4,
@@ -249,30 +255,30 @@
    },
    "beats": [
     {
-     "say": "ben",
+     "say": "max",
      "text": "Okay, tiny tree. Let's do this.",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "eat"
+      "max": "eat"
      }
     },
     {
      "say": "narrator",
      "text": "It was disgusting. But it worked.",
-     "shot": "low:ben",
+     "shot": "low:max",
      "act": {
       "crowd": "shock"
      },
      "then": {
-      "ben": "grow"
+      "max": "grow"
      }
     },
     {
-     "say": "ben",
+     "say": "max",
      "text": "Give back the candy, Rex!",
-     "shot": "low:ben",
+     "shot": "low:max",
      "act": {
-      "ben": "point"
+      "max": "point"
      }
     },
     {
@@ -296,20 +302,21 @@
      }
     },
     {
-     "say": "ben",
+     "say": "max",
      "text": "Still tastes like a tree.",
-     "shot": "close:ben",
+     "shot": "close:max",
      "act": {
-      "ben": "shake"
+      "max": "shake"
      },
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

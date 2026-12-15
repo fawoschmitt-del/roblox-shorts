@@ -10,7 +10,8 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
   "jake": {
@@ -31,21 +32,23 @@
     "hold": "ball"
    }
   },
-  "amy": {
-   "name": "Amy",
-   "voice": "af_bella",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "dark",
-    "shirt": "blue",
-    "pants": "white",
+    "skin": "yellow",
+    "shirt": "green",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "black",
-    "style": "bun",
-    "scale": 0.65,
-    "head": 1.2,
-    "face": "smile"
+    "hair": "brown",
+    "style": "messy",
+    "scale": 0.6,
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   }
  },
@@ -56,14 +59,17 @@
    "mood": "frech",
    "cast": [
     "jake",
-    "amy"
+    "max"
    ],
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "On this court, if you never pass the ball, you turn into one.",
-     "shot": "wide"
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
     },
     {
      "say": "narrator",
@@ -74,11 +80,11 @@
      }
     },
     {
-     "say": "amy",
+     "say": "max",
      "text": "Jake! I'm wide open! Pass it!",
-     "shot": "close:amy",
+     "shot": "close:max",
      "act": {
-      "amy": "wave"
+      "max": "wave"
      }
     },
     {
@@ -109,7 +115,7 @@
    "mood": "chaos",
    "cast": [
     "jake",
-    "amy"
+    "max"
    ],
    "extras": 4,
    "size": {
@@ -136,11 +142,11 @@
      }
     },
     {
-     "say": "amy",
+     "say": "max",
      "text": "Sorry, Jake. You're the only ball we have.",
-     "shot": "close:amy",
+     "shot": "close:max",
      "act": {
-      "amy": "laugh"
+      "max": "laugh"
      }
     },
     {
@@ -148,7 +154,7 @@
      "text": "And for the first time ever, Jake got passed. Again and again.",
      "shot": "wide",
      "act": {
-      "amy": "jump",
+      "max": "jump",
       "crowd": "cheer"
      },
      "sfx": [
@@ -163,7 +169,7 @@
    "mood": "chaos",
    "cast": [
     "jake",
-    "amy"
+    "max"
    ],
    "extras": 4,
    "size": {
@@ -190,19 +196,19 @@
      }
     },
     {
-     "say": "amy",
+     "say": "max",
      "text": "Last play. We need one more point.",
-     "shot": "close:amy",
+     "shot": "close:max",
      "act": {
-      "amy": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
-     "text": "Amy passed Jake to the shortest kid on the team.",
-     "shot": "medium:amy",
+     "text": "So I passed Jake to the shortest kid on the team.",
+     "shot": "medium:max",
      "act": {
-      "amy": "point"
+      "max": "point"
      },
      "sfx": [
       "whoosh"
@@ -236,11 +242,11 @@
      }
     },
     {
-     "say": "amy",
+     "say": "max",
      "text": "See, Jake? The team wins when everybody plays.",
-     "shot": "close:amy",
+     "shot": "close:max",
      "act": {
-      "amy": "laugh"
+      "max": "laugh"
      }
     }
    ]
@@ -251,7 +257,7 @@
    "mood": "froh",
    "cast": [
     "jake",
-    "amy"
+    "max"
    ],
    "extras": 4,
    "beats": [
@@ -275,19 +281,19 @@
      }
     },
     {
-     "say": "amy",
+     "say": "max",
      "text": "So you'll pass to me next time?",
-     "shot": "close:amy",
+     "shot": "close:max",
      "act": {
-      "amy": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
-     "text": "He did. And Amy scored the winning shot.",
+     "text": "He did. And I scored the winning shot.",
      "shot": "wide",
      "act": {
-      "amy": "jump",
+      "max": "jump",
       "crowd": "cheer"
      },
      "sfx": [
@@ -296,11 +302,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

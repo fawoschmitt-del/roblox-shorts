@@ -9,24 +9,27 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "kai": {
-   "name": "Kai",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "brown",
-    "shirt": "blue",
-    "pants": "white",
+    "skin": "yellow",
+    "shirt": "green",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "black",
+    "hair": "brown",
     "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "smile"
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
    }
   },
   "duke": {
@@ -67,16 +70,17 @@
    "mood": "frech",
    "cast": [
     "duke",
-    "kai"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "On this court, every time you cheat, you shrink.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
@@ -98,17 +102,17 @@
     {
      "say": "duke",
      "text": "Nobody can beat me, kid. Go home.",
-     "shot": "two:duke,kai",
+     "shot": "two:duke,max",
      "act": {
       "duke": "laugh"
      }
     },
     {
-     "say": "kai",
+     "say": "max",
      "text": "I challenge you. One game. Today.",
-     "shot": "close:kai",
+     "shot": "close:max",
      "act": {
-      "kai": "point",
+      "max": "point",
       "crowd": "shock"
      }
     }
@@ -120,7 +124,7 @@
    "mood": "spannung",
    "cast": [
     "duke",
-    "kai"
+    "max"
    ],
    "extras": 5,
    "beats": [
@@ -141,11 +145,11 @@
      }
     },
     {
-     "say": "kai",
+     "say": "max",
      "text": "Maybe. But I don't need stilts to win.",
-     "shot": "close:kai",
+     "shot": "close:max",
      "act": {
-      "kai": "point"
+      "max": "point"
      }
     },
     {
@@ -168,17 +172,17 @@
     {
      "say": "narrator",
      "text": "Nobody believed him. But I had been practicing every single day.",
-     "shot": "medium:kai",
+     "shot": "medium:max",
      "act": {
-      "kai": "nod"
+      "max": "nod"
      }
     },
     {
      "say": "narrator",
      "text": "Every morning before school, I shot a hundred hoops. Every night, a hundred more.",
-     "shot": "medium:kai",
+     "shot": "medium:max",
      "act": {
-      "kai": "jump"
+      "max": "jump"
      },
      "sfx": [
       "boing"
@@ -201,7 +205,7 @@
    "cast": [
     "ref",
     "duke",
-    "kai"
+    "max"
    ],
    "extras": 5,
    "beats": [
@@ -219,9 +223,9 @@
     {
      "say": "narrator",
      "text": "Duke tripped me with his foot.",
-     "shot": "two:duke,kai",
+     "shot": "two:duke,max",
      "act": {
-      "kai": "fall"
+      "max": "fall"
      },
      "then": {
       "duke": "shrink"
@@ -261,7 +265,7 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "kai",
+    "max",
     "duke",
     "ref"
    ],
@@ -273,17 +277,17 @@
     {
      "say": "narrator",
      "text": "I got up. Took the ball. And played fair.",
-     "shot": "close:kai",
+     "shot": "close:max",
      "act": {
-      "kai": "nod"
+      "max": "nod"
      }
     },
     {
      "say": "narrator",
      "text": "Swish!",
-     "shot": "low:kai",
+     "shot": "low:max",
      "act": {
-      "kai": "jump",
+      "max": "jump",
       "crowd": "cheer"
      },
      "sfx": [
@@ -292,7 +296,7 @@
     },
     {
      "say": "ref",
-     "text": "Kai wins! New champion!",
+     "text": "Max wins! New champion!",
      "shot": "wide",
      "act": {
       "ref": "cheer",
@@ -313,19 +317,20 @@
     {
      "say": "narrator",
      "text": "Turns out honesty makes you grow back. Who knew?",
-     "shot": "two:kai,duke",
+     "shot": "two:max,duke",
      "act": {
-      "kai": "laugh",
+      "max": "laugh",
       "duke": "laugh"
      },
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

@@ -9,26 +9,26 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "nico": {
-   "name": "Nico",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.22,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "brown",
-    "shirt": "blue",
-    "pants": "grey",
+    "skin": "yellow",
+    "shirt": "green",
+    "pants": "navy",
     "shoes": "white",
-    "hair": "black",
+    "hair": "brown",
     "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
+    "head": 1.25,
     "face": "smile",
     "extras": [
-     "glasses"
+     "hood"
     ]
    }
   },
@@ -72,16 +72,17 @@
    "mood": "froh",
    "cast": [
     "kevin",
-    "nico"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this town, every time you brag, you get bigger.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
@@ -109,15 +110,15 @@
     {
      "say": "narrator",
      "text": "I never bragged. Mostly because I was bad at everything.",
-     "shot": "close:nico",
+     "shot": "close:max",
      "act": {
-      "nico": "sad"
+      "max": "sad"
      }
     },
     {
      "say": "kevin",
-     "text": "Look at you, tiny Nico! Can you even swim?",
-     "shot": "two:kevin,nico",
+     "text": "Look at you, tiny Max! Can you even swim?",
+     "shot": "two:kevin,max",
      "act": {
       "kevin": "laugh"
      }
@@ -131,7 +132,7 @@
    "cast": [
     "lifeguard",
     "kevin",
-    "nico"
+    "max"
    ],
    "extras": 5,
    "size": {
@@ -182,7 +183,7 @@
    "mood": "chaos",
    "cast": [
     "kevin",
-    "nico",
+    "max",
     "lifeguard"
    ],
    "extras": 4,
@@ -229,16 +230,16 @@
      }
     },
     {
-     "say": "nico",
+     "say": "max",
      "text": "Maybe I can help. My hands are really tiny.",
-     "shot": "close:nico",
+     "shot": "close:max",
      "act": {
-      "nico": "think"
+      "max": "think"
      }
     },
     {
      "say": "kevin",
-     "text": "You? Tiny Nico? Ha! You can't do anything!",
+     "text": "You? Tiny Max? Ha! You can't do anything!",
      "shot": "close:kevin",
      "act": {
       "kevin": "laugh"
@@ -247,9 +248,9 @@
     {
      "say": "narrator",
      "text": "But nobody else had a better idea.",
-     "shot": "two:nico,lifeguard",
+     "shot": "two:max,lifeguard",
      "act": {
-      "nico": "nod"
+      "max": "nod"
      }
     }
    ]
@@ -259,7 +260,7 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "nico",
+    "max",
     "kevin",
     "lifeguard"
    ],
@@ -271,17 +272,17 @@
     {
      "say": "narrator",
      "text": "So I reached in with my tiny little hand.",
-     "shot": "close:nico",
+     "shot": "close:max",
      "act": {
-      "nico": "nod"
+      "max": "nod"
      }
     },
     {
-     "say": "nico",
+     "say": "max",
      "text": "Got it! The phone is safe!",
-     "shot": "medium:nico",
+     "shot": "medium:max",
      "act": {
-      "nico": "jump",
+      "max": "jump",
       "crowd": "cheer"
      },
      "sfx": [
@@ -291,17 +292,17 @@
     {
      "say": "lifeguard",
      "text": "Kid, you're a real hero!",
-     "shot": "two:lifeguard,nico",
+     "shot": "two:lifeguard,max",
      "act": {
       "lifeguard": "cheer"
      }
     },
     {
-     "say": "nico",
+     "say": "max",
      "text": "Nah. Anyone could do it.",
-     "shot": "close:nico",
+     "shot": "close:max",
      "act": {
-      "nico": "shake"
+      "max": "shake"
      }
     },
     {
@@ -325,11 +326,12 @@
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]

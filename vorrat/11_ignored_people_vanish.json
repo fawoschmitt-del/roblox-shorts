@@ -1,6 +1,6 @@
 {
  "title": "If Nobody Notices You, You Disappear",
- "description": "In this school, if nobody notices you, you turn invisible. Toby has been invisible for a month.",
+ "description": "In this school, if nobody notices you, you turn invisible. Max has been invisible for a month.",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -9,27 +9,26 @@
  ],
  "narrator": {
   "voice": "am_puck",
-  "speed": 1.15
+  "speed": 1.15,
+  "held": "max"
  },
  "cast": {
-  "toby": {
-   "name": "Toby",
-   "voice": "af_sky",
-   "speed": 1.1,
-   "pitch": 1.2,
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
    "look": {
-    "skin": "light",
-    "shirt": "grey",
+    "skin": "yellow",
+    "shirt": "green",
     "pants": "navy",
     "shoes": "white",
     "hair": "brown",
     "style": "messy",
     "scale": 0.6,
-    "head": 1.2,
-    "face": "flat",
+    "head": 1.25,
+    "face": "smile",
     "extras": [
-     "hood",
-     "glasses"
+     "hood"
     ]
    }
   },
@@ -75,41 +74,42 @@
    "mood": "ruhig",
    "cast": [
     "teacher",
-    "toby"
+    "max"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "narrator",
+     "say": "max",
      "text": "In this school, if nobody notices you, you turn invisible.",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "idle"
+      "crowd": "idle",
+      "max": "point"
      }
     },
     {
      "say": "teacher",
-     "text": "Okay class, attendance. Toby? Toby? Nobody? Okay.",
+     "text": "Okay class, attendance. Max? Max? Nobody? Okay.",
      "shot": "medium:teacher",
      "act": {
       "teacher": "look_up"
      }
     },
     {
-     "say": "toby",
+     "say": "max",
      "text": "I'm right here.",
-     "shot": "close:toby",
+     "shot": "close:max",
      "act": {
-      "toby": "wave"
+      "max": "wave"
      },
      "then": {
-      "toby": "hide"
+      "max": "hide"
      }
     },
     {
      "say": "narrator",
      "text": "Nobody heard me. And just like that, I was gone.",
-     "shot": "two:teacher,toby",
+     "shot": "two:teacher,max",
      "act": {
       "teacher": "idle"
      },
@@ -124,7 +124,7 @@
    "time": "abend",
    "mood": "ruhig",
    "cast": [
-    "toby"
+    "max"
    ],
    "extras": 0,
    "beats": [
@@ -136,17 +136,17 @@
     {
      "say": "narrator",
      "text": "Mom set the table for three people. My plate wasn't there.",
-     "shot": "medium:toby",
+     "shot": "medium:max",
      "act": {
-      "toby": "sad"
+      "max": "sad"
      }
     },
     {
-     "say": "toby",
-     "text": "Mom? Dad? It's me. Toby. Your son.",
-     "shot": "close:toby",
+     "say": "max",
+     "text": "Mom? Dad? It's me. Max. Your son.",
+     "shot": "close:max",
      "act": {
-      "toby": "wave"
+      "max": "wave"
      }
     },
     {
@@ -154,15 +154,15 @@
      "text": "They just kept eating. Like I wasn't even there.",
      "shot": "wide",
      "act": {
-      "toby": "cry"
+      "max": "cry"
      }
     },
     {
-     "say": "toby",
+     "say": "max",
      "text": "Okay. Tomorrow, I'm going to make somebody notice me.",
-     "shot": "close:toby",
+     "shot": "close:max",
      "act": {
-      "toby": "angry"
+      "max": "angry"
      }
     },
     {
@@ -170,15 +170,15 @@
      "text": "I had a plan. A really, really bad plan.",
      "shot": "top",
      "act": {
-      "toby": "think"
+      "max": "think"
      }
     },
     {
      "say": "narrator",
      "text": "Step one: wear the loudest shirt in the whole world. Step two: hope for the best.",
-     "shot": "medium:toby",
+     "shot": "medium:max",
      "act": {
-      "toby": "nod"
+      "max": "nod"
      }
     }
    ]
@@ -188,7 +188,7 @@
    "time": "tag",
    "mood": "frech",
    "cast": [
-    "toby",
+    "max",
     "rosa"
    ],
    "extras": 5,
@@ -198,7 +198,7 @@
      "text": "Being invisible was actually kind of fun at first.",
      "shot": "wide",
      "act": {
-      "toby": "hide"
+      "max": "hide"
      }
     },
     {
@@ -206,7 +206,7 @@
      "text": "I could skip lines. I could eat lunch twice.",
      "shot": "medium:rosa",
      "act": {
-      "toby": "hide",
+      "max": "hide",
       "crowd": "shock"
      }
     },
@@ -215,7 +215,7 @@
      "text": "But nobody laughed at my jokes. Nobody said hi. It got lonely.",
      "shot": "top",
      "act": {
-      "toby": "hide"
+      "max": "hide"
      }
     },
     {
@@ -234,7 +234,7 @@
       "rosa": "wave"
      },
      "then": {
-      "toby": "show"
+      "max": "show"
      },
      "sfx": [
       "pop"
@@ -247,24 +247,24 @@
    "time": "tag",
    "mood": "froh",
    "cast": [
-    "toby",
+    "max",
     "rosa",
     "teacher"
    ],
    "extras": 5,
    "beats": [
     {
-     "say": "toby",
+     "say": "max",
      "text": "You can see me? Nobody has seen me in a month!",
-     "shot": "close:toby",
+     "shot": "close:max",
      "act": {
-      "toby": "shock"
+      "max": "shock"
      }
     },
     {
      "say": "rosa",
      "text": "Now I can. Want to sit with me?",
-     "shot": "two:rosa,toby",
+     "shot": "two:rosa,max",
      "act": {
       "rosa": "laugh"
      }
@@ -274,35 +274,36 @@
      "text": "One friend was all it took.",
      "shot": "wide",
      "act": {
-      "toby": "cheer"
+      "max": "cheer"
      }
     },
     {
      "say": "teacher",
-     "text": "Toby! You're back! Great. You have thirty missing homeworks.",
+     "text": "Max! You're back! Great. You have thirty missing homeworks.",
      "shot": "medium:teacher",
      "act": {
       "teacher": "point"
      }
     },
     {
-     "say": "toby",
+     "say": "max",
      "text": "On second thought, please stop noticing me.",
-     "shot": "close:toby",
+     "shot": "close:max",
      "act": {
-      "toby": "panic"
+      "max": "panic"
      },
      "then": {
-      "toby": "hide"
+      "max": "hide"
      },
      "hold": 0.5
     },
     {
-     "say": "narrator",
+     "say": "max",
      "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "wide",
+     "shot": "medium:max",
      "act": {
-      "crowd": "wave"
+      "crowd": "wave",
+      "max": "wave"
      }
     }
    ]
