@@ -1,7 +1,7 @@
 """Plant das fertige Video in Buffer ein (YouTube + TikTok).
 python3 cloud/buffer.py <video-url> <beschreibung.txt>
 Braucht env BUFFER_KEY, YT_KANAL, TT_KANAL, optional UHRZEIT (HH:MM, deutsche Zeit, Standard 14:30)."""
-import datetime as dt, json, os, sys, time, urllib.request
+import datetime as dt, json, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 URL, BESCHR = sys.argv[1], sys.argv[2]
@@ -9,6 +9,7 @@ KEY = os.environ['BUFFER_KEY']
 zeilen = open(BESCHR, encoding='utf8').read().strip().split('\n')
 TITEL = zeilen[0].strip()[:100]
 TEXT = '\n'.join(zeilen).strip()
+TT_TEXT = re.sub(r'(?m)^#.*$', '#roblox #robloxstory #funny #trend #fyp', TEXT)   # TikTok: hoechstens 5 Hashtags
 
 # Zeitpunkt: heute UHRZEIT deutscher Zeit, aber mindestens 10 Minuten in der Zukunft
 h, m = map(int, os.environ.get('UHRZEIT', '14:30').split(':'))
@@ -26,7 +27,7 @@ MUT = """mutation P($input: CreatePostInput!) {
 
 def posten(kanal, meta, spaeter=0):
     due = (ZIEL + dt.timedelta(minutes=spaeter)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-    eingabe = dict(text=TEXT, channelId=kanal, schedulingType='automatic', mode='customScheduled',
+    eingabe = dict(text=TEXT if meta else TT_TEXT, channelId=kanal, schedulingType='automatic', mode='customScheduled',
                    dueAt=due, needsApproval=False, assets=[{'video': {'url': URL}}])
     if meta:
         eingabe['metadata'] = meta

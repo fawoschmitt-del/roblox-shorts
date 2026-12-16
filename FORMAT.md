@@ -9,7 +9,7 @@ Szene-Felder: `size` überschreibt Größen in dieser Szene (`{"chad": 0.35, "cr
   "id": "2026-12-14_kurzname",
   "title": "Every Lie Makes You Taller",
   "description": "Kurze Beschreibung fürs Hochladen.",
-  "hashtags": ["#roblox", "#robloxstory", "#shorts"],
+  "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
   "narrator": {"voice": "am_puck", "speed": 1.15},
   "cast": {
     "inch": {"name": "Inch", "voice": "af_bella", "speed": 1.15, "pitch": 1.15,
