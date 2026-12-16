@@ -64,7 +64,7 @@ Kinder: Frauenstimme mit `"pitch": 1.15`–`1.25` (höher und schneller).
 
 ## Feste Hauptperson (Pflicht)
 Hauptperson ist immer **Max** (Profilbild-Figur): Schlüssel `max`, Aussehen genau wie in den Dateien in `vorrat/` (gelb, grüner Hoodie, braune Stachelhaare; nur `hold` darf wechseln).
-`"narrator": {"voice": "am_puck", "speed": 1.15, "held": "max"}`: Max und der Erzähler haben dieselbe Stimme. Der Erzähler ist Max, also Ich-Form. Max ist in jeder Szene dabei.
+`"narrator": {"voice": "am_puck", "speed": 1.15, "held": "max"}`: Max und der Erzähler haben dieselbe Stimme. Auf GitHub spricht ihn Chatterbox (`cloud/max_stimme.py`, höher und ruhiger gemacht, jeder Satz mit Whisper geprüft); `am_puck` ist nur der Ersatz, falls das nicht klappt. Andere Figuren: Kokoro. Der Erzähler ist Max, also Ich-Form. Max ist in jeder Szene dabei.
 Erster und letzter Satz: `"say": "max"`, direkt in die Kamera. Keine andere Figur heißt Max, hat grünen Hoodie mit braunen Stachelhaaren oder die Stimme `am_puck`.
 
 ## Gute Geschichten (Stil wie @Gneef)

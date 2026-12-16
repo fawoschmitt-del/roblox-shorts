@@ -29,12 +29,23 @@ def syl(w):
 def phrases(text):                                       # an Satzzeichen teilen
     parts = re.findall(r'[^,.!?;:]+[,.!?;:]*', text); return [p.strip() for p in parts if p.strip(' .,!?')] or [text]
 
+MX = os.path.join(V, 'max'); MAX = json.load(open(os.path.join(MX, 'ok.json'))) if os.path.exists(os.path.join(MX, 'ok.json')) else {}   # Chatterbox-Stimme (cloud/max_stimme.py)
+print('HELDENSTIMME', 'Chatterbox' if MAX else 'Kokoro')
+
+def fertig(key):
+    with wave.open(os.path.join(MX, key + '.wav')) as w: sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
+    return np.interp(np.arange(0, len(a) - 1, sr / SR), np.arange(len(a)), a)
+
 voice = np.zeros(SR * 400); beats = []; scenes = []; t = .25
 for si, sc in enumerate(ST['scenes']):
     s0 = t
     for bi, b in enumerate(sc['beats']):
         who = b.get('say', 'narrator'); words = []; clip = []; pos = 0
-        for ph in phrases(b['text']):
+        key = f'{si}_{bi}'
+        if key in MAX:
+            a = fertig(key); gap = 0; clip = [a]
+            words = [[w, round(t + x, 3), round(t + y, 3)] for w, (x, y) in zip(b['text'].split(), MAX[key])]
+        for ph in ([] if key in MAX else phrases(b['text'])):
             a = synth(ph, who); ws = ph.split(); wt = np.array([syl(w) + .35 for w in ws]); edges = np.concatenate([[0], np.cumsum(wt) / wt.sum()])
             dur = len(a) / SR; act = dur - .06
             for i, w in enumerate(ws): words.append([w, round(t + pos + edges[i] * act, 3), round(t + pos + edges[i + 1] * act, 3)])
