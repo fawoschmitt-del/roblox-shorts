@@ -25,19 +25,38 @@ MUT = """mutation P($input: CreatePostInput!) {
 }"""
 
 
-def posten(kanal, meta, spaeter=0):
-    due = (ZIEL + dt.timedelta(minutes=spaeter)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-    eingabe = dict(text=TEXT if meta else TT_TEXT, channelId=kanal, schedulingType='automatic', mode='customScheduled',
-                   dueAt=due, needsApproval=False, assets=[{'video': {'url': URL}}])
-    if meta:
-        eingabe['metadata'] = meta
+LETZTE = '''query L($i: PostsInput!) { posts(first: 5, input: $i) { edges { node { sentAt dueAt } } } }'''
+
+
+def frage(query, variablen):
     req = urllib.request.Request('https://api.buffer.com', method='POST',
-                                 data=json.dumps({'query': MUT, 'variables': {'input': eingabe}}).encode(),
+                                 data=json.dumps({'query': query, 'variables': variablen}).encode(),
                                  headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + KEY})
     antwort = json.load(urllib.request.urlopen(req, timeout=60))
     if antwort.get('errors'):
         raise SystemExit('BUFFER-FEHLER ' + json.dumps(antwort['errors']))
-    r = antwort['data']['createPost']
+    return antwort['data']
+
+
+def yt_ziel(kanal):
+    """Buffer gratis: 1 YouTube-Post pro 24 h, geprueft erst beim Absenden. Also fruehestens 24 h + 2 min nach dem letzten."""
+    try:
+        d = frage(LETZTE, {'i': {'organizationId': '6b07ead9dd55bfceaae3d5bf', 'sort': [{'field': 'dueAt', 'direction': 'desc'}],
+                                 'filter': {'status': ['sent', 'scheduled'], 'channelIds': [kanal]}}})
+        zeiten = [dt.datetime.fromisoformat((e['node']['sentAt'] or e['node']['dueAt']).replace('Z', '+00:00')) for e in d['posts']['edges']]
+        ziel = max([ZIEL] + [z + dt.timedelta(hours=24, minutes=2) for z in zeiten])
+    except (Exception, SystemExit) as e:              # lieber mit Abstand posten als gar nicht
+        print('LETZTER POST UNBEKANNT', e, flush=True); ziel = ZIEL + dt.timedelta(minutes=15)
+    print('YOUTUBE-ZIEL', ziel.isoformat(), flush=True); return ziel
+
+
+def posten(kanal, meta, spaeter=0):
+    due = ((yt_ziel(kanal) if meta else ZIEL) + dt.timedelta(minutes=spaeter)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    eingabe = dict(text=TEXT if meta else TT_TEXT, channelId=kanal, schedulingType='automatic', mode='customScheduled',
+                   dueAt=due, needsApproval=False, assets=[{'video': {'url': URL}}])
+    if meta:
+        eingabe['metadata'] = meta
+    r = frage(MUT, {'input': eingabe})['createPost']
     if 'post' not in r:
         raise SystemExit('BUFFER-FEHLER ' + r.get('message', str(r)))
     print('GEPLANT', kanal, r['post']['dueAt'])
