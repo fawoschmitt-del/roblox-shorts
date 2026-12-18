@@ -51,7 +51,7 @@ def yt_ziel(kanal):
 
 
 def posten(kanal, meta, spaeter=0):
-    due = ((yt_ziel(kanal) if meta else ZIEL) + dt.timedelta(minutes=spaeter)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+    due = (ZEIT + dt.timedelta(minutes=spaeter)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     eingabe = dict(text=TEXT if meta else TT_TEXT, channelId=kanal, schedulingType='automatic', mode='customScheduled',
                    dueAt=due, needsApproval=False, assets=[{'video': {'url': URL}}])
     if meta:
@@ -77,6 +77,7 @@ def versuchen(kanal, meta):
 
 
 time.sleep(45)
+ZEIT = yt_ziel(os.environ['YT_KANAL']) if os.environ.get('YT_KANAL') else ZIEL   # TikTok zur gleichen Zeit wie YouTube
 fehler = [k for k, meta in [(os.environ['YT_KANAL'], {'youtube': {'title': TITEL, 'categoryId': '24', 'type': 'short'}}),
                             (os.environ['TT_KANAL'], {})] if k and not versuchen(k, meta)]
 sys.exit(1 if fehler else 0)
