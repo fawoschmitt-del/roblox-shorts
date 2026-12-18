@@ -101,6 +101,7 @@ def build(place, time, R, so, bg2):
         sign(9.5, 8, 'CITY PARK', '2f9a4a'); lamp(-3.6, 7.5); sign(3.6, 7.5, 'CITY PARK', '2f9a4a'); bush(-4, 2, 1.2); bin_(3.9, 2)
         for i in range(40): ball('blume', .14, (R.uniform(-9, 9), R.uniform(3, 14), .1), mat(f'bl{i%4}', ['ff6b8a', 'ffd23e', 'ffffff', 'b07cff'][i % 4], .6), low=True)
         mountains(); sky_extras(time, R)
+        import raeume; raeume.park(R)
     elif place == 'court':
         grass(); box('court', (18, 30, .1), (0, 4, -.05), mat('court', 'e07b3c', .7), bevel=0)
         for x in (-3.2, 3.2): box('line', (.12, 8, .02), (x, 5, .01), WHITE, bevel=0)
@@ -113,6 +114,7 @@ def build(place, time, R, so, bg2):
         for sd in (-1, 1): bench(sd * 7, 10.5, 0); bin_(sd * 8.8, 11, '2f6bd0'); lamp(sd * 10, 12.5)
         for x in (-12, 12): car(x, 18, pi / 2, int(x > 0) + 1)
         lamp(-4, 9); bin_(4, 2, '2f6bd0'); bench(-4.5, 2.5, pi / 2)
+        import raeume; raeume.court(R)
         sky_extras(time, R)
     elif place == 'strand':
         box('sand', (300, 60, .1), (0, -10, -.1), mat('sand', 'f3d9a4', .95), bevel=0); box('meer', (300, 200, .1), (0, 120, -.25), mat('meer', '2fa6e8', .08, .1), bevel=0)
@@ -132,6 +134,7 @@ def build(place, time, R, so, bg2):
         bin_(-11.5, 6, 'ff8a2a'); sign(3.6, 8, 'BEACH', '2fa6e8'); ball('wball', .45, (3.6, 1.5, .4), mat('bball0', 'ff4d6d', .4))
         if time != 'nacht': ball('sonne', 9, (40, 170, 40), mat('sonne', 'fff1a8', .5, 3))
         sky_extras(time, R); info['crowd'] = ((-6, 6), (3, 8))
+        import raeume; raeume.strand(R)
     elif place == 'klasse':
         H = 5.2; room(mat('wallK', 'ffe3a8', .9), mat('wood', 'c98f5a', .6), 14, 5, H)
         box('board', (6.6, .1, 2.3), (0, 4.86, 2.4), mat('boardg', '2f6b52', .8), bevel=.02); box('fr', (6.9, .16, .14), (0, 4.84, 3.6), mat('wood3', '8a5a33'))
@@ -169,6 +172,7 @@ def build(place, time, R, so, bg2):
         box('bi', (1.3, .08, 1), (-1.2, 3.85, 3.4), mat('wood3', '8a5a33')); box('bi2', (1.1, .1, .8), (-1.2, 3.83, 3.4), mat('himmel', '9fe3ff', .8), None, 0)
         indoor_lights(so, bg2, (1, .86, .7), .4); light((-4.4, 2.3, 3.2), 130, .5, (1, .72, .42), kind='POINT')
         info.update(indoor=True, back=2, crowd=((-4, 4), (1.5, 2.5)), width=8)
+        import raeume; raeume.zimmer(time)
     elif place == 'kueche':
         room(mat('wandK2', 'fff3d6', .9), mat('fliese', 'e8e2d6', .4), 12, 4, 5)
         for x in range(-5, 6): box('ft', (.04, 40, .01), (x, -14, .002), mat('fuge', 'b9b2a4'), bevel=0)
@@ -177,6 +181,7 @@ def build(place, time, R, so, bg2):
         box('herd', (1.2, .05, .9), (-1, 2.67, 1.2), BLACK, None, .02); cone('topf', .35, .35, .45, (-2.5, 3.2, 2.25), mat('topf', 'd0283a', .3), None, 20)
         box('tisch', (2.6, 1.6, .12), (0, -1.6, 1.0), mat('wood', 'c98f5a', .6), None, .03); [box('tb', (.1, .1, 1), (q, -1.6 + r, .5), mat('wood', '')) for q in (-1.1, 1.1) for r in (-.6, .6)]
         indoor_lights(so, bg2, (1, .95, .85), .55); info.update(indoor=True, back=2, crowd=((-4, 4), (1, 2)), width=8)
+        import raeume; raeume.kueche()
     elif place == 'laden':
         room(mat('wandL', 'f4f4f4', .9), mat('boden', 'dfe6ee', .4), 14, 8, 5.5)
         cols = ['ff6b5a', 'ffc928', '37b36a', '2f7df0', 'f15fa6', 'ff8a1f']
@@ -189,5 +194,6 @@ def build(place, time, R, so, bg2):
                 for j in range(int(L / .5)): box('pk', (1.05, .4, .5), (x, y0 + .25 + j * .5, z), mat('pk' + cols[(j + int(z * 3)) % 6], cols[(j + int(z * 3)) % 6], .6), None, .03)
         text('sch', 'SUPER MARKET', .6, (0, 7.85, 4.3), mat('rot', 'e8323c'))
         indoor_lights(so, bg2, (1, .98, .95), .6); info.update(indoor=True, back=3, crowd=((-4, 4), (2, 5)), width=8)
+        import raeume; raeume.laden()
     else: raise ValueError('Unbekannter Ort ' + place)
     return info

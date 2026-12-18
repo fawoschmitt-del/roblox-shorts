@@ -5,10 +5,11 @@ BUNT = ['ff5a5a', 'ffb21e', 'ffe14a', '4fd36b', '3fa7ff', '9b6bff', 'ff7ac8']
 def b(i): return mat('sch' + BUNT[i % 7], BUNT[i % 7], .6)
 HOLZ, METALL, PAPIER = mat('holzS', 'b77b45', .6), mat('metS', '8c96a8', .35), mat('papier', 'fbfaf3', .8)
 
-def stuhl(x, y, i):
+def stuhl(x, y, i, ranzen=True):
     box('sitz', (.55, .5, .06), (x, y, .55), b(i + 3), None, .02)
     box('lehne', (.55, .06, .5), (x, y - .25, .88), b(i + 3), None, .02)
     [box('sb', (.04, .04, .55), (x + a * .24, y + c * .2, .27), METALL, None, 0) for a in (-1, 1) for c in (-1, 1)]
+    if not ranzen: return
     box('ranzen', (.38, .2, .45), (x + .05, y - .36, .62), b(i), None, .08)              # Rucksack an der Lehne
     box('tasche', (.28, .06, .18), (x + .05, y - .47, .52), b(i + 1), None, .03)
 
