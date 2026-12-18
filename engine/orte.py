@@ -16,6 +16,7 @@ def tree(x, y, s=1, kind=0):
     cone('t', .22, .16, 1.8, (0, 0, .9), mat('trunk', '8b5a35', .9), r, 8)
     for (a, b, c, q) in [(0, 0, 2.5, 1.05), (.55, .2, 2.1, .7), (-.5, -.1, 2.2, .75), (.05, .1, 3.3, .7)]:
         ball('l', q, (a, b, c), mat('leaf' + str(q > .8), '3fae49' if q > .8 else '56c95a', .9), r, low=True)
+    return r
 def palm(x, y, s=1):
     r = empty('palm', (x, y, 0)); r.scale = (s,) * 3
     for i in range(7): cone('st', .28 - i * .02, .26 - i * .02, .75, (i * .08, 0, .37 + i * .7), mat('palmst', 'a87a4a', .9), r, 8, (0, .06, 0))
@@ -29,6 +30,7 @@ def car(x, y, rot, i):
     for a in (-1, 1):
         for b in (-1.2, 1.2): cone('rad', .38, .38, .3, (a * .86, b, .38), mat('reifen', '222630', .8), r, 12, (0, pi / 2, 0))
     for a in (-.6, .6): box('li', (.35, .08, .2), (a, -1.9, .8), mat('scheinw', 'fff7d0', .3, 1.5), r, .02)
+    return r
 def bench(x, y, rot=0):
     r = empty('bench', (x, y, 0)); r.rotation_euler.z = rot; bk = mat('bank', 'a0623a', .7); pl = mat('pole', '3a4054', .4)
     box('bs', (2.2, .65, .12), (0, 0, .62), bk, r); box('bl', (2.2, .12, .6), (0, .3, 1.0), bk, r)
@@ -81,29 +83,8 @@ def build(place, time, R, so, bg2):
     """Gibt Infos zurueck: indoor, back (y fuer Riesen), crowd-Zone"""
     info = dict(indoor=False, back=6, crowd=((-4.5, 4.5), (2.6, 5.5)), width=9)
     if place == 'strasse':
-        grass(); box('road', (7, 160, .1), (0, 30, -.05), mat('road', '565b6b', .85), bevel=0)
-        for sx in (-1, 1): box('walk', (2.4, 160, .22), (sx * 4.7, 30, 0), mat('walk', 'c9c5bd', .85), bevel=.04)
-        for i in range(-16, 34): box('dash', (.2, 1.4, .02), (0, i * 2.8, .012), mat('dash', 'ffd84a', .7), bevel=0)
-        k = 0
-        for y in range(-34, 70, 7):
-            for s in (-1, 1):
-                house(s * 9.3, y + R.uniform(-.4, .4), s, k, R); k += 1
-                if k % 2: tree(s * 5.4, y + 3.5, R.uniform(.8, 1.05))
-                else: lamp(s * 4.1, y + 3.5)
-        for j, y in enumerate(range(9, 64, 9)):                # geparkte Autos am Strassenrand
-            for sd in (-1, 1):
-                if R.random() < .7: car(sd * 2.4, y + R.uniform(-1, 1), pi if sd > 0 else 0, j * 2 + (sd > 0) + R.randint(0, 5))
-        for y in range(8, 64, 5):
-            for sd in (-1, 1):
-                c = R.randint(0, 4)
-                if c == 0: hydrant(sd * 3.9, y + 1)
-                elif c == 1: bin_(sd * 5.5, y + 1, R.choice(['3d8a4a', '2f6bd0', '9a9a9a']))
-                elif c == 2: bush(sd * 6.3, y + 1.5, R.uniform(.8, 1.1))
-                elif c == 3: flowerpot(sd * 5.6, y + 1, y)
-                else: mailbox(sd * 6.0, y + 1)
-        sign(5.3, 12, 'MAIN ST', '2f9a4a'); sign(-5.3, 30, 'SCHOOL', 'f0a020')
-        lamp(-3.4, 7.5); sign(3.3, 7.5, 'STOP', 'e8323c'); flowerpot(-3.9, 1.5, 1); hydrant(3.8, 1.5)
-        mountains(); sky_extras(time, R); info['width'] = 6.5
+        import stadt; stadt.build(time, R); info['width'] = 6.5
+        so.rotation_euler = Vector((.25, .6, -1.4)).to_track_quat('-Z', 'Y').to_euler()   # steile Sonne von hinten: Gesichter nicht im Haeuserschatten
     elif place == 'park':
         grass('62c752'); box('weg', (3.2, 160, .05), (0, 30, -.1), mat('weg', 'd9c49a', .9), bevel=0)
         box('see', (12, 9, .1), (-11, 9, -.08), mat('teich', '39a9f5', .1, .15), bevel=.5)
@@ -162,6 +143,7 @@ def build(place, time, R, so, bg2):
             for y in (-3, 1): box('fen', (.1, 2.2, 1.8), (sx * 6.88, y, 2.8), mat('glas', '9fe3ff', .1, .6), None, .02)
         box('uhr', (.7, .08, .7), (4.6, 4.88, 4.1), WHITE, None, .3)
         indoor_lights(so, bg2, (1, .95, .85), .6); info.update(indoor=True, back=3.5, crowd=((-5.2, 5.2), (.5, 3.5)), width=8)
+        import schule; schule.klasse(R)
     elif place == 'flur':
         room(mat('wandF', 'fff0cf', .9), mat('fl1', 'cfd8e3', .35), 9, 22, 6)
         f2 = mat('fl2', 'a9c9e8', .35)
@@ -176,6 +158,7 @@ def build(place, time, R, so, bg2):
         for j in range(-3, 5): box('lam', (1.4, .6, .08), (0, j * 5, 5.85), mat('lampe', 'fffbe8', .5, 3), bevel=.02)
         indoor_lights(so, bg2, (1, .96, .88), .5, 6); light((0, 8, 5.6), 300, 3, (1, .96, .88), (0, 8, 0))
         info.update(indoor=True, back=8, crowd=((-3, 3), (3, 9)), width=6)
+        import schule; schule.flur(R)
     elif place == 'zimmer':
         room(mat('wandZ', '6fa8a0', .9), mat('woodZ', 'b87d4b', .5), 12, 4, 5)
         box('tep', (5.4, 4, .06), (0, .6, .03), mat('tep', 'd8506a', .95), None, .02)

@@ -53,7 +53,8 @@ for si, sc in enumerate(ST['scenes']):
             gap = .12 if ph.endswith(',') else .28 if ph[-1:] in '.!?;:' else .05
             clip.append(np.zeros(int(gap * SR))); pos += gap
         a = np.concatenate(clip)[:-int(gap * SR) or None]; d = len(a) / SR
-        a = a / (np.abs(a).max() + 1e-9) * .8; i0 = int(t * SR); voice[i0:i0 + len(a)] += a
+        laut = np.abs(a) > .02 * np.abs(a).max()                # gleiche Lautheit fuer alle Stimmen, weicher Begrenzer statt Spitzen-Norm
+        a = a * (.14 / (np.sqrt((a[laut] ** 2).mean()) + 1e-9)); a = np.tanh(a / .85) * .85; i0 = int(t * SR); voice[i0:i0 + len(a)] += a
         env = [float(np.sqrt((a[int(j * SR / FPS):int((j + 1) * SR / FPS)] ** 2).mean() + 1e-12)) for j in range(int(d * FPS) + 1)]
         mx = np.percentile(env, 90) + 1e-9; env = [round(min(1, x / mx), 3) for x in env]
         hold = b.get('hold', 0) + (.85 if b.get('then') else 0)

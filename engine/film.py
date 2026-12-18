@@ -30,16 +30,21 @@ def row(keys, y, gap=.45):
         cx = x + wi / 2; x += wi; p = POS.get(k, ''); cx += -1.2 if p == 'left' else 1.2 if p == 'right' else 0
         CAST[k] = make(k, ST['cast'][k]['look'], (cx, y, 0), -.28 * (1 if cx > .1 else -1 if cx < -.1 else 0), s)
 row(front, 0); row(back, INFO['back'], 1.5)
+import dinge                                                    # Dinge aus dem Text (Kuh, Pizza ...) stehen in der Szene
+PROPS = dinge.setzen(SC, ST['cast'], INFO, list(CAST.values()))
+def _spec(bi): b = SC['beats'][bi]; return b.get('shot') or ('close' if b.get('say', 'narrator') in CAST else 'wide')
+SEE = {d.beat: n for n, d in PROPS.items() if d.beat >= 0}   # erste Erwaehnung: Kamera zeigt das Ding
 SK = ['f5c199', '8d5a3a', 'ffddb8', 'e0a878', '6f4630']; SH = ['f15fa6', '37b36a', 'ffc928', 'f2f2f2', 'ff8a3d', '43b7e8', '9a6be0']
 HR = ['2a1b18', 'ff8a1f', 'f0c860', '6b3f22', '8c2f2f']; STY = ['bun', 'cap', 'long', 'slab', 'messy']
 CROWD = []; (x0, x1), (y0, y1) = INFO['crowd']
 for i in range(SC.get('extras', 0)):
     for _ in range(40):
         p = (R.uniform(x0, x1), R.uniform(y0, y1))
-        if all((p[0] - c.base.x) ** 2 + (p[1] - c.base.y) ** 2 > 1.7 for c in CROWD + list(CAST.values())): break
+        if all((p[0] - c.base.x) ** 2 + (p[1] - c.base.y) ** 2 > 1.7 for c in CROWD + list(CAST.values()) + list(PROPS.values())): break
     j = R.randrange(100); s = SIZE.get('crowd', R.uniform(.82, 1.02))
     f = figure(f'p{i}', (*p, 0), R.uniform(-.4, .4), s, mat('sk' + SK[j % 5], SK[j % 5]), mat('sh' + SH[j % 7], SH[j % 7]),
                [mat('jeans', '35508f'), mat('dk', '3b3f4d'), mat('beige', 'd2a468')][j % 3], [WHITE, BLACK][j % 2], mat('hr' + HR[j % 5], HR[j % 5]), STY[j % 5])
+    extras(f, [['glasses'], ['hood'], [], ['mustache'] if s > .9 else [], ['glasses', 'hood'], []][j % 6], mat('sh' + SH[j % 7], SH[j % 7]))
     f.base, f.rot0, f.size = Vector((*p, 0)), f.root.rotation_euler.z, s; CROWD.append(f)
 ALL = list(CAST.values()) + CROWD
 for i, f in enumerate(ALL): f.seed = i * 1.37
@@ -147,6 +152,7 @@ def pose(T):
             hz = (spk.size * st[spk]['m']) * (LEG * st[spk]['h'] + TOR + .5) - (f.size * q['m']) * (LEG * q['h'] + TOR + .5)
             f.head.rotation_euler.x = -max(-.4, min(.6, math.atan2(hz, max(.5, d.length)) * .8))
     for f, a, u in now: act(f, a, T, u)
+    dinge.wippen(PROPS, T)
     if spk and b['t'] <= T <= b['t'] + b['d'] + .1:
         o = min(1, env(b, T) * 1.15)
         if not any(f is spk and a == 'laugh' for f, a, u in now): mouth(spk, o)
@@ -170,12 +176,22 @@ def group(keys, st):
     return fs or [f for f in ALL if not st[f]['hid']] or ALL
 def shot(b, st, u):
     sb = SC['beats'][b['beat']]; spec = sb.get('shot') or (f"close:{b['say']}" if b['say'] in CAST else 'wide')
+    if b['beat'] in SEE and (u < .55 or spec == 'wide'): spec = 'see:' + SEE[b['beat']]   # erst das Ding, dann die Reaktion
     kind, _, who = spec.partition(':'); who = [w.strip() for w in who.split(',') if w.strip()]
     dr = (zlib.crc32(f"{SI}{b['beat']}".encode()) % 3 - 1) * .5
+    if kind == 'see' and who and who[0] in PROPS:
+        d = PROPS[who[0]]; c = d.root.location; h = d.h; tg = Vector((c.x, c.y, h * .45))
+        off = Vector((.5 * (1 if c.x >= 0 else -1) + .2 * dr, -1, 0)).normalized() * (1.2 * h + 2.2) * (1 - .06 * u)
+        cam = tg + off + Vector((0, 0, .3 * h + .4)); aim(cam, tg, 22)
+        for f in ALL:                                           # wer zwischen Kamera und Ding steht, wird kurz ausgeblendet
+            q = f.root.location - c; t = q.dot(off) / off.length_squared
+            if 0 < t < 1.1 and (q - off * t).xy.length < .9 + .5 * f.size: hide(f.root, True)
+        return
     if kind in ('close', 'medium', 'low') and who and who[0] in CAST and not st[CAST[who[0]]]['hid']:
         f = CAST[who[0]]; d = facing(f); side = Vector((-d.y, d.x, 0)); hp = head(f); s = f.head.matrix_world.to_scale().x; base = f.root.location
         H = max(.4, top(f) - base.z)
-        if kind == 'close': aim(hp + d * (3.7 * s * (1 - .07 * u)) + side * (.5 * s * dr) + Vector((0, 0, .15 * s)), hp + Vector((0, 0, -.12 * s)), 32)
+        if st[f]['fall'] > .5: aim(hp + Vector((.4 * dr, -1.3, 2.6)) * s, hp, 30)   # liegt am Boden: von oben, sonst stehen Beine im Bild
+        elif kind == 'close': aim(hp + d * (3.7 * s * (1 - .07 * u)) + side * (.5 * s * dr) + Vector((0, 0, .15 * s)), hp + Vector((0, 0, -.12 * s)), 32)
         elif kind == 'medium': tg = Vector((base.x, base.y, base.z + .55 * H)); aim(tg + d * ((1.2 * H + .5) * (1 - .06 * u)) + side * (.25 * H * dr) + Vector((0, 0, .1 * H)), tg, 30)
         else: aim(base + d * max(1.1, .8 * H) * (1 - .05 * u) + side * (.3 * dr) + Vector((0, 0, .22 * min(1.5, H))), Vector((base.x, base.y, base.z + .8 * H)), 20)
         return
@@ -193,11 +209,14 @@ for k_, v_ in (('use_raytracing', False), ('use_shadows', True), ('use_fast_gi',
     if hasattr(S.eevee, k_): setattr(S.eevee, k_, v_)
 S.render.resolution_x, S.render.resolution_y = 1080, 1920; S.render.fps = 30; S.view_settings.view_transform = 'Standard'
 S.render.image_settings.file_format = 'PNG'; S.render.use_persistent_data = True
+if os.environ.get('CLAY') == '1':                                  # graues Grundgeruest zum Pruefen der Formen
+    bpy.context.view_layer.material_override = mat('clay', 'bdbdbd', .7)
 def render(T, path):
     b, st = pose(T); bpy.context.view_layer.update(); shot(b, st, (T - b['cut']) / max(.01, b['cut_end'] - b['cut']))
+    if os.environ.get('CAM'): aim(*json.loads(os.environ['CAM']))             # feste Kamera zum Pruefen
     S.render.filepath = path; bpy.ops.render.render(write_still=True)
 if MODE == 'still':
-    S.render.resolution_percentage = 35; os.makedirs(os.path.join(V, 'stills'), exist_ok=True)
+    S.render.resolution_percentage = int(os.environ.get('PCT', 35)); os.makedirs(os.path.join(V, 'stills'), exist_ok=True)
     for b in BEATS:
         for q in (.25, .85):
             render(lerp(b['cut'], b['cut_end'], q), os.path.join(V, 'stills', f'{SI:02d}_{b["beat"]:02d}_{int(q*100):02d}.png'))

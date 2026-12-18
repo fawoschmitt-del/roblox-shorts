@@ -9,6 +9,7 @@ STIL = set('messy slab bun cap long tophat bald crown'.split()); EXTRA = set('ho
 HOLD = {None, *'broccoli ball phone book cake icecream trophy gift wand'.split()}
 FARB = set('yellow white black red blue green pink purple orange grey brown teal gold tan darkpurple beige navy light dark'.split())
 STIM = set('am_puck am_michael am_fenrir am_eric am_liam am_onyx am_echo bm_george bm_lewis af_heart af_bella af_nicole af_sarah af_sky bf_emma bf_isabella'.split())
+sys.path.insert(0, os.path.join(R, 'engine')); import dinge
 fehler = 0
 for p in sorted(glob.glob(os.path.join(R, 'vorrat', '*.json'))):
     f = []; ST = json.load(open(p, encoding='utf8')); C = ST['cast']
@@ -25,12 +26,15 @@ for p in sorted(glob.glob(os.path.join(R, 'vorrat', '*.json'))):
         if s['place'] not in ORTE or s['time'] not in ZEIT or s['mood'] not in MOOD: f.append(f'Ort/Zeit/mood {s["place"]}')
         for k in s['cast'] + list(s.get('pos', {})) + [k for k in s.get('size', {}) if k != 'crowd']:
             if k not in C: f.append(f'unbekannt {k}')
+        f += [f'props unbekannt: {n}' for n in s.get('props', []) if n not in dinge.DINGE]
+        zu = ' '.join(n for n, _ in dinge.finden(s, C)); zu and print('     ', s['place'], '->', zu)
         for b in s['beats']:
             nb += 1; w += len(b['text'].split())
             if b.get('say', 'narrator') != 'narrator' and b['say'] not in s['cast']: f.append(f'Sprecher nicht in Szene: {b["say"]}')
             sh = b.get('shot', 'wide'); typ, _, wer = sh.partition(':')
-            if typ not in ('wide', 'two', 'medium', 'close', 'low', 'top'): f.append(f'shot {sh}')
-            for k in filter(None, wer.split(',')):
+            if typ not in ('wide', 'two', 'medium', 'close', 'low', 'top', 'see'): f.append(f'shot {sh}')
+            if typ == 'see' and wer not in dinge.DINGE: f.append(f'see-Ding unbekannt: {wer}')
+            for k in (filter(None, wer.split(',')) if typ != 'see' else ()):
                 if k not in s['cast']: f.append(f'shot-Figur nicht in Szene: {sh}')
             for key in ('act', 'then'):
                 for k, a in b.get(key, {}).items():

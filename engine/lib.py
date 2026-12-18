@@ -27,6 +27,24 @@ def mat(name, hexcol='', rough=.45, emit=0):
     MATS[name] = m; return m
 def col(c, skin=False, rough=.45, emit=0):
     h = hexof(c, skin); return mat(f'c{h}{rough}{emit}', h, rough, emit)
+def _ramp(m, src, lo, hi):
+    nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); r = nt.nodes.new('ShaderNodeValToRGB')
+    r.color_ramp.elements[0].color = (*lo, 1); r.color_ramp.elements[1].color = (*hi, 1)
+    nt.links.new(src, r.inputs[0]); nt.links.new(r.outputs[0], b.inputs['Base Color']); return m
+def rauh(m, scale=3, amt=.1):
+    """Leichtes Rauschen auf der Grundfarbe (Asphalt, Putz, Gehweg). Koordinaten in Metern."""
+    nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    if b.inputs['Base Color'].is_linked: return m
+    c = b.inputs['Base Color'].default_value[:3]; tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise')
+    n.inputs['Scale'].default_value = scale; nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+    return _ramp(m, n.outputs['Fac'], [x * (1 - amt) for x in c], [min(1, x * (1 + amt)) for x in c])
+def verlauf(name, unten, oben, rough=.08, emit=0):
+    """Fensterglas: unten dunkel, oben hell wie eine Spiegelung (Generated-Z der Box)."""
+    m = mat(name, oben, rough, emit); nt = m.node_tree
+    if len(nt.nodes) > 2: return m
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sp.inputs[0])
+    lin = lambda h: [(int(h[i:i+2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
+    return _ramp(m, sp.outputs['Z'], lin(unten), lin(oben))
 BLACK = mat('black', '15151c', .3); WHITE = mat('white', 'ffffff', .4); GLOW = mat('glow', 'ffffff', .5, .6)
 
 def obj(name, bm, loc, m, parent=None, bevel=0, smooth=False, rot=(0, 0, 0)):
@@ -83,18 +101,21 @@ def figure(name, loc, rotz, scale, skin, shirt, pants, shoe, hair, style, mouth=
     for sx in (-1, 1):
         f.legs.append(box(name + 'leg', (.56, .58, LEG - .22), (sx * .3, 0, 0), pants, f.hip, .05, off=(0, 0, -(LEG - .22) / 2)))
         ft = empty(name + 'foot', (sx * .3, 0, 0), f.root); f.feet.append(ft)
-        box(name + 'shoe', (.6, .76, .24), (0, -.07, .12), shoe, ft, .07); box(name + 'sock', (.46, .46, .85), (0, 0, .55), sock, ft, .04)
+        box(name + 'shoe', (.6, .76, .24), (0, -.07, .14), shoe, ft, .07); box(name + 'sole', (.64, .82, .07), (0, -.07, .035), mat('sohle', 'ecebe6', .7), ft, .02); box(name + 'sock', (.46, .46, .85), (0, 0, .55), sock, ft, .04)
     box(name + 'torso', (1.2, .62, TOR), (0, 0, TOR / 2), shirt, f.hip, .07)
+    box(name + 'belt', (1.24, .66, .14), (0, 0, .07), mat('guertel', '2b2b33', .5), f.hip, .03); box(name + 'buckle', (.24, .05, .13), (0, -.335, .07), mat('silber', 'c9ced8', .3), f.hip, .02)
     f.arms = []
     for sx in (-1, 1):
         a = empty(name + 'arm', (sx * .87, 0, TOR - .14), f.hip); f.arms.append(a)
         box(name + 'sleeve', (.5, .56, .72), (0, 0, -.22), shirt, a, .06); box(name + 'hand', (.46, .5, .6), (0, 0, -.84), skin, a, .07)
+        box(name + 'cuff', (.54, .6, .09), (0, 0, -.55), shirt, a, .03); box(name + 'thumb', (.13, .17, .26), (-sx * .25, -.12, -.78), skin, a, .05)
     f.head = empty(name + 'head', (0, 0, TOR + .02), f.hip); f.head.scale = (head,) * 3
     box(name + 'face', (1.0, .94, .94), (0, 0, .49), skin, f.head, .17)
     y = -.475; f.eyes = []
     for sx in (-1, 1):
         e = empty(name + 'eye', (sx * .2, y, .58), f.head); f.eyes.append(e)
         ball(name + 'ball', .1, (0, 0, 0), BLACK, e, (.85, .25, 1.35)); ball(name + 'shine', .035, (.025, -.022, .05), GLOW, e, (1, .4, 1))
+    for sx in (-1, 1): ball(name + 'cheek', .075, (sx * .34, -.47, .38), mat('wange', 'ff9aa8', .8), f.head, (1.3, .15, .75))
     f.brows = [box(name + 'brow', (.21, .05, .05), (sx * .2, y, .78), hair, f.head, .015) for sx in (-1, 1)]
     f.mouth = arc(name + 'smile', .16, .09, .022, (0, y - .005, .33), f.head)
     f.open = ball(name + 'open', .12, (0, y, .28), mat('mouth', '5c1420', .6), f.head, (1, .2, .01))

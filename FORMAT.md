@@ -35,6 +35,7 @@ Szene-Felder: `size` überschreibt Größen in dieser Szene (`{"chad": 0.35, "cr
 ## Felder
 - **say**: `narrator` oder ein Schlüssel aus `cast`. Spricht eine Figur, bewegt sich ihr Mund automatisch, alle anderen schauen sie an.
 - **shot** (Kamera): `wide` (alle), `two:a,b`, `medium:a` (ganze Figur), `close:a` (Gesicht), `low:a` (von unten, wirkt groß), `top` (von oben). Ohne Angabe: spricht eine Figur → `close`, sonst `wide`. Abwechseln! Jeder Beat ist ein eigener Schnitt.
+- **Dinge sichtbar machen:** Was im Text vorkommt (Kuh, Pizza, Leiter, Hai, Drachen ...), wird automatisch neben die Bühne gestellt. Beim ersten Nennen zeigt die Kamera zuerst das Ding und danach die Reaktion. Bis zu 4 Dinge pro Szene. Von Figuren gehaltene Dinge (`hold`) und Vergleiche ("like a statue") zählen nicht. Selbst festlegen geht mit `"props": ["cow", "kite"]` an der Szene oder mit `"shot": "see:cow"` am Beat. Die erlaubten Namen stehen in `engine/dinge.py` unter `DINGE`. `cloud/pruefen.py` zeigt pro Szene, was erkannt wurde.
 - **act**: Aktionen während des Satzes. `crowd` = alle Statisten.
 - **then**: Aktionen direkt nach dem Satz (mit kurzer Pause, gut für Pointen: Lügner wächst, alle erschrecken).
 - **hold**: zusätzliche Pause in Sekunden nach dem Beat.
