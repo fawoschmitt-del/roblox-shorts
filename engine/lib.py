@@ -9,7 +9,7 @@ NAMED = dict(yellow='ffd23e', white='f4f4f4', black='15151c', red='e8323c', blue
              purple='7a3fc4', orange='ff8a1f', grey='7c8494', brown='6b3f22', teal='17b8b0', gold='ffc928', tan='f2b98c',
              darkpurple='5b2c99', beige='d2a468', navy='35508f', light='ffddb8', dark='6f4630', skinbrown='8d5a3a', lime='a8e04a',
              darkgreen='2d6e3e', sky='9fe3ff', cream='fff0cf', maroon='8c2f2f', blond='f0c860', silver='c9ced8')
-SKIN = dict(yellow='ffd23e', light='ffddb8', tan='e0a878', brown='8d5a3a', dark='6f4630', peach='f5c199')
+SKIN = dict(yellow='ffd23e', light='f7cda4', tan='e0a878', brown='8d5a3a', dark='6f4630', peach='f5c199')
 def hexof(c, skin=False):
     c = str(c).lower().lstrip('#')
     if skin and c in SKIN: return SKIN[c]
@@ -45,6 +45,22 @@ def verlauf(name, unten, oben, rough=.08, emit=0):
     tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Generated'], sp.inputs[0])
     lin = lambda h: [(int(h[i:i+2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
     return _ramp(m, sp.outputs['Z'], lin(unten), lin(oben))
+def stoff(m, scale=42, tief=.16, amt=.07):
+    """Gewebe: feine Webstruktur (Bump) und leichte Farbflecken. Haare: scale klein, gestreckt."""
+    if m.get('stoff'): return m
+    m['stoff'] = 1; nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); tc = nt.nodes.new('ShaderNodeTexCoord'); w = nt.nodes.new('ShaderNodeTexNoise'); bu = nt.nodes.new('ShaderNodeBump')
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale, scale, scale * .35); nt.links.new(tc.outputs['Object'], mp.inputs[0]); w.inputs['Scale'].default_value = 1; nt.links.new(mp.outputs[0], w.inputs['Vector'])
+    bu.inputs['Strength'].default_value = tief; bu.inputs['Distance'].default_value = .02; nt.links.new(w.outputs['Fac'], bu.inputs['Height']); nt.links.new(bu.outputs[0], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = max(.72, b.inputs['Roughness'].default_value); return rauh(m, 2.2, amt)
+def eigen(m, art):                                              # eigenes Material fuer Shirt/Hose/Haare, sonst bekommt gleiche Farbe das falsche Muster
+    n = m.name + art
+    if n not in MATS: MATS[n] = m.copy(); MATS[n].name = n
+    return MATS[n]
+def straehnen(m):
+    if m.get('stoff'): return m
+    m['stoff'] = 1; nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); c = b.inputs['Base Color'].default_value[:3]
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (13, 13, 1.6); n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1
+    nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], n.inputs['Vector']); return _ramp(m, n.outputs['Fac'], [x * .62 for x in c], [min(1, x * 1.4 + .02) for x in c])
 BLACK = mat('black', '15151c', .3); WHITE = mat('white', 'ffffff', .4); GLOW = mat('glow', 'ffffff', .5, .6)
 
 def obj(name, bm, loc, m, parent=None, bevel=0, smooth=False, rot=(0, 0, 0)):
@@ -97,18 +113,24 @@ def figure(name, loc, rotz, scale, skin, shirt, pants, shoe, hair, style, mouth=
     f = Figure(); f.name = name
     f.root = empty(name, loc); f.root.rotation_euler.z = rotz; f.root.scale = (scale,) * 3
     f.hip = empty(name + 'hip', (0, 0, LEG), f.root); sock = mat('sock', 'f4f4f4')
-    f.legs, f.feet = [], []
+    f.legs, f.feet = [], []; shirt, pants, hair = eigen(shirt, 'S'), eigen(pants, 'H'), eigen(hair, 'F'); stoff(shirt); stoff(pants, 60, .2, .1); straehnen(hair); naht = mat('nahtfaden', 'e9e4d8', .8)
     for sx in (-1, 1):
         f.legs.append(box(name + 'leg', (.56, .58, LEG - .22), (sx * .3, 0, 0), pants, f.hip, .05, off=(0, 0, -(LEG - .22) / 2)))
+        box(name + 'tasche', (.22, .03, .2), (sx * .3, -.29, -.2), pants, f.legs[-1], .02).location = (0, -.295, -.24); box(name + 'saum', (.58, .6, .05), (0, 0, -(LEG - .22) + .05), pants, f.legs[-1], .015)
         ft = empty(name + 'foot', (sx * .3, 0, 0), f.root); f.feet.append(ft)
         box(name + 'shoe', (.6, .76, .24), (0, -.07, .14), shoe, ft, .07); box(name + 'sole', (.64, .82, .07), (0, -.07, .035), mat('sohle', 'ecebe6', .7), ft, .02); box(name + 'sock', (.46, .46, .85), (0, 0, .55), sock, ft, .04)
+        for k in range(3): box(name + 'senkel', (.3, .035, .035), (0, -.2 - k * .09, .262), WHITE if shoe != WHITE else mat('senkel', '9aa3b5'), ft, .01, (0, 0, .12 * (-1) ** k))
+        box(name + 'kappe', (.5, .16, .13), (0, -.4, .12), mat('kappe', 'f4f4f4', .5), ft, .04)
     box(name + 'torso', (1.2, .62, TOR), (0, 0, TOR / 2), shirt, f.hip, .07)
     box(name + 'belt', (1.24, .66, .14), (0, 0, .07), mat('guertel', '2b2b33', .5), f.hip, .03); box(name + 'buckle', (.24, .05, .13), (0, -.335, .07), mat('silber', 'c9ced8', .3), f.hip, .02)
-    f.arms = []
+    box(name + 'kragen', (.66, .5, .1), (0, -.03, TOR), shirt, f.hip, .04); box(name + 'saumt', (1.225, .645, .05), (0, 0, .19), shirt, f.hip, .02)
+    f.arms = []; skinf = eigen(skin, 'D')
+    if not skinf.get('d'): skinf['d'] = 1; q = next(n for n in skinf.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color']; q.default_value = [x * .55 for x in q.default_value[:3]] + [1]
     for sx in (-1, 1):
         a = empty(name + 'arm', (sx * .87, 0, TOR - .14), f.hip); f.arms.append(a)
         box(name + 'sleeve', (.5, .56, .72), (0, 0, -.22), shirt, a, .06); box(name + 'hand', (.46, .5, .6), (0, 0, -.84), skin, a, .07)
         box(name + 'cuff', (.54, .6, .09), (0, 0, -.55), shirt, a, .03); box(name + 'thumb', (.13, .17, .26), (-sx * .25, -.12, -.78), skin, a, .05)
+        for k in (-1, 0, 1): box(name + 'finger', (.02, .05, .2), (k * .115, -.243, -1.05), skinf, a, 0)
     f.head = empty(name + 'head', (0, 0, TOR + .02), f.hip); f.head.scale = (head,) * 3
     box(name + 'face', (1.0, .94, .94), (0, 0, .49), skin, f.head, .17)
     y = -.475; f.eyes = []
@@ -116,10 +138,12 @@ def figure(name, loc, rotz, scale, skin, shirt, pants, shoe, hair, style, mouth=
         e = empty(name + 'eye', (sx * .2, y, .58), f.head); f.eyes.append(e)
         ball(name + 'ball', .1, (0, 0, 0), BLACK, e, (.85, .25, 1.35)); ball(name + 'shine', .035, (.025, -.022, .05), GLOW, e, (1, .4, 1))
     for sx in (-1, 1): ball(name + 'cheek', .075, (sx * .34, -.47, .38), mat('wange', 'ff9aa8', .8), f.head, (1.3, .15, .75))
+    for sx in (-1, 1): box(name + 'ohr', (.1, .2, .26), (sx * .53, .02, .47), skin, f.head, .045)
+    box(name + 'nase', (.1, .07, .08), (0, -.485, .45), skin, f.head, .03)
     f.brows = [box(name + 'brow', (.21, .05, .05), (sx * .2, y, .78), hair, f.head, .015) for sx in (-1, 1)]
     f.mouth = arc(name + 'smile', .16, .09, .022, (0, y - .005, .33), f.head)
     f.open = ball(name + 'open', .12, (0, y, .28), mat('mouth', '5c1420', .6), f.head, (1, .2, .01))
-    f.flat = mouth == 'flat'
+    f.flat = mouth == 'flat'; f.hs = head; f.haarm = hair; f.fx = {}; f.stand = []
     top = 1.0
     if style == 'messy':
         box(name + 'h', (1.1, 1.06, .3), (0, .03, .95), hair, f.head, .12); box(name + 'h2', (1.1, .34, .75), (0, .37, .66), hair, f.head, .12)
@@ -197,11 +221,11 @@ def world(kind='tag'):
     sky = dict(tag=((.50, .80, 1), (.05, .25, .85)), abend=((1, .62, .38), (.28, .2, .6)), nacht=((.08, .12, .3), (.01, .02, .08)))[kind]
     ramp.color_ramp.elements[0].color = (*sky[0], 1); ramp.color_ramp.elements[1].color = (*sky[1], 1); ramp.color_ramp.elements[1].position = .75
     bg2 = nt.nodes.new('ShaderNodeBackground'); amb = dict(tag=(.80, .88, 1), abend=(1, .8, .7), nacht=(.35, .45, .8))[kind]
-    bg2.inputs[0].default_value = (*amb, 1); bg2.inputs[1].default_value = dict(tag=.75, abend=.55, nacht=.3)[kind]
+    bg2.inputs[0].default_value = (*amb, 1); bg2.inputs[1].default_value = dict(tag=.75, abend=.55, nacht=.42)[kind]
     lp = nt.nodes.new('ShaderNodeLightPath'); mx = nt.nodes.new('ShaderNodeMixShader')
     nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); nt.links.new(bg2.outputs[0], mx.inputs[1]); nt.links.new(bg.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
     su = bpy.data.lights.new('sun', 'SUN'); su.angle = .03
-    su.energy, su.color = dict(tag=(3.2, (1, .94, .82)), abend=(2.6, (1, .66, .4)), nacht=(.7, (.55, .65, 1)))[kind]
+    su.energy, su.color = dict(tag=(3.2, (1, .94, .82)), abend=(2.6, (1, .66, .4)), nacht=(1.25, (.62, .72, 1)))[kind]
     so = bpy.data.objects.new('sun', su); COL.objects.link(so)
     d = dict(tag=(.75, .6, -1), abend=(.9, .5, -.45), nacht=(.4, .7, -1))[kind]; so.rotation_euler = Vector(d).to_track_quat('-Z', 'Y').to_euler()
     return so, bg2

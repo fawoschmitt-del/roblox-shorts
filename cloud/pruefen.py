@@ -3,7 +3,7 @@ import json, os, glob, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORTE = 'strasse park klasse flur zimmer kueche court strand laden'.split()
 ZEIT = 'tag abend nacht'.split(); MOOD = 'froh frech spannung ruhig chaos'.split()
-AKT = set('idle talk jump cheer panic shock sad angry point wave look_up laugh dance think eat cry scared spin nod shake grow shrink walk run fall hide show turn big small'.split())
+AKT = set('idle talk jump cheer panic shock sad angry point wave look_up laugh dance think eat cry scared spin nod shake grow shrink walk run fall hide show turn big small'.split()) | set('fly land sleep wake snore freeze melt ball unball baby unbaby old young mute unmute ghost unghost confetti slip wobble flap facepalm'.split())
 SFX = set('pop grow shrink boing hit crash glass ding click whoosh magic error bell coin drop creak laser zap door jump fall'.split())
 STIL = set('messy slab bun cap long tophat bald crown'.split()); EXTRA = set('hood glasses sash cape apron mustache crown'.split())
 HOLD = {None, *'broccoli ball phone book cake icecream trophy gift wand'.split()}
@@ -36,6 +36,7 @@ for p in sorted(glob.glob(os.path.join(R, 'vorrat', '*.json'))):
             if typ == 'see' and wer not in dinge.DINGE: f.append(f'see-Ding unbekannt: {wer}')
             for k in (filter(None, wer.split(',')) if typ != 'see' else ()):
                 if k not in s['cast']: f.append(f'shot-Figur nicht in Szene: {sh}')
+            if len(b['text'].split()) > 22: f.append(f'Satz zu lang: {b["text"][:30]}')
             for key in ('act', 'then'):
                 for k, a in b.get(key, {}).items():
                     if k != 'crowd' and k not in s['cast']: f.append(f'{key}-Figur nicht in Szene: {k}')
@@ -43,8 +44,16 @@ for p in sorted(glob.glob(os.path.join(R, 'vorrat', '*.json'))):
             if set(b.get('sfx', [])) - SFX: f.append(f'sfx {b["sfx"]}')
     if not (3 <= len(ST['scenes']) <= 5): f.append(f'{len(ST["scenes"])} Szenen')
     if not (16 <= nb <= 30): f.append(f'{nb} Beats')
+    b0 = ST['scenes'][0]['beats'][0]
+    if len(b0['text'].split()) > 12: f.append('erster Satz laenger als 12 Woerter')
+    if not (b0.get('act') or b0.get('then') or ST['scenes'][0].get('start')): f.append('erstes Bild ohne sichtbaren Gag')
+    if not ST.get('hook') or len(ST['hook']) > 26: f.append('hook fehlt oder zu lang')
+    if re.search('would you survive in a world', json.dumps(ST), re.I): f.append('Schluss-Floskel statt Pointe')
+    for sc in ST['scenes']:
+        for k, a in sc.get('start', {}).items():
+            if k not in sc['cast'] + ['crowd'] or set(a.split()) - AKT: f.append(f'start {k}:{a}')
     if ST['narrator'].get('held') != 'max' or any('max' not in sc['cast'] for sc in ST['scenes']): f.append('Max fehlt')
-    if not (175 <= w <= 300): f.append(f'{w} Woerter')
+    if not (165 <= w <= 260): f.append(f'{w} Woerter')
     print(('OK   ' if not f else 'FEHL ') + os.path.basename(p), nb, 'Beats', w, 'Woerter', '; '.join(f))
     fehler += len(f)
 sys.exit(1 if fehler else 0)

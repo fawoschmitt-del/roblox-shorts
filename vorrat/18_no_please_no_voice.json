@@ -1,7 +1,14 @@
 {
  "title": "Forget Please, Lose Your Voice",
- "description": "In this town, if you forget to say please, you lose your voice. Max never says please.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Forget to say please and you get muted. Would you still have a voice?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -72,21 +79,25 @@
     "cashier"
    ],
    "extras": 4,
+   "start": {
+    "max": "mute"
+   },
    "beats": [
     {
-     "say": "max",
-     "text": "In this town, if you forget to say please, you lose your voice.",
+     "say": "narrator",
+     "text": "This is me. I have no voice. Because of candy.",
      "shot": "medium:max",
      "act": {
-      "max": "point"
+      "max": "panic"
      }
     },
     {
-     "say": "max",
-     "text": "Give me candy. Now.",
-     "shot": "close:max",
+     "say": "narrator",
+     "text": "In this town, if you forget to say please, you get muted.",
+     "shot": "wide",
      "act": {
-      "max": "point"
+      "max": "panic",
+      "crowd": "laugh"
      }
     },
     {
@@ -94,30 +105,38 @@
      "text": "What's the magic word, young man?",
      "shot": "close:cashier",
      "act": {
-      "cashier": "think"
+      "cashier": "think",
+      "max": "unmute"
      }
     },
     {
      "say": "max",
-     "text": "Now! I said now!",
+     "text": "Abracadabra! Now give me the candy!",
      "shot": "close:max",
      "act": {
       "max": "angry"
      },
      "then": {
-      "max": "shock"
+      "max": "mute"
      },
      "sfx": [
-      "pop"
+      "error"
      ]
     },
     {
-     "say": "narrator",
-     "text": "I opened my mouth. Nothing came out. Not even a squeak.",
-     "shot": "medium:max",
+     "say": "cashier",
+     "text": "Not that one.",
+     "shot": "close:cashier",
      "act": {
-      "max": "panic",
-      "crowd": "laugh"
+      "cashier": "laugh"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "I screamed. It sounded like nothing. Because it was.",
+     "shot": "close:max",
+     "act": {
+      "max": "panic"
      }
     }
    ]
@@ -130,27 +149,14 @@
     "max"
    ],
    "extras": 5,
+   "start": {
+    "max": "mute"
+   },
    "beats": [
     {
      "say": "narrator",
-     "text": "I ran home to tell my mom. But I couldn't say a word.",
-     "shot": "wide",
-     "act": {
-      "max": "run"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I tried writing it down. But my handwriting is terrible.",
+     "text": "I tried sign language. I ordered a pizza.",
      "shot": "medium:max",
-     "act": {
-      "max": "think"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I tried sign language. I accidentally ordered a pizza.",
-     "shot": "close:max",
      "act": {
       "max": "wave"
      },
@@ -160,7 +166,7 @@
     },
     {
      "say": "narrator",
-     "text": "With pineapple. I don't even like pineapple.",
+     "text": "With pineapple. For forty people.",
      "shot": "close:max",
      "act": {
       "max": "cry"
@@ -168,34 +174,38 @@
     },
     {
      "say": "narrator",
-     "text": "I tried shouting at a dog. Even the dog ignored me.",
+     "text": "I wrote a note. My handwriting is so bad, they called a translator.",
+     "shot": "medium:max",
+     "act": {
+      "max": "think"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "I tried to yell at a dog. The dog felt sorry for me.",
      "shot": "wide",
      "act": {
+      "max": "angry",
       "crowd": "laugh"
      }
     },
     {
      "say": "narrator",
-     "text": "For the first time in my life, I felt really, really small.",
-     "shot": "top",
+     "text": "Then a bus splashed me. And I couldn't even complain.",
+     "shot": "low:max",
      "act": {
       "max": "sad"
-     }
+     },
+     "sfx": [
+      "whoosh"
+     ]
     },
     {
      "say": "narrator",
-     "text": "And really, really hungry. The pizza never came.",
-     "shot": "medium:max",
-     "act": {
-      "max": "cry"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "That night, I lay in bed and thought about one tiny little word.",
+     "text": "That was the worst part. I love complaining.",
      "shot": "close:max",
      "act": {
-      "max": "think"
+      "max": "cry"
      }
     }
    ]
@@ -208,11 +218,14 @@
     "max",
     "lucy"
    ],
-   "extras": 4,
+   "extras": 3,
+   "start": {
+    "max": "mute"
+   },
    "beats": [
     {
      "say": "narrator",
-     "text": "The next day, my ice cream fell right into the pond.",
+     "text": "The next day, my ice cream fell into the pond.",
      "shot": "medium:max",
      "act": {
       "max": "cry"
@@ -223,15 +236,15 @@
     },
     {
      "say": "lucy",
-     "text": "Oh no! Do you need help?",
+     "text": "Oh no! Do you want some of mine?",
      "shot": "close:lucy",
      "act": {
-      "lucy": "wave"
+      "lucy": "shock"
      }
     },
     {
      "say": "narrator",
-     "text": "I couldn't say a word. So I pointed and waved and danced.",
+     "text": "I pointed. I waved. I danced for it.",
      "shot": "medium:max",
      "act": {
       "max": "dance"
@@ -239,8 +252,24 @@
     },
     {
      "say": "lucy",
-     "text": "I'll help you. But only if you say the magic word.",
+     "text": "Are you a chicken?",
      "shot": "close:lucy",
+     "act": {
+      "lucy": "think"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "I was not a chicken.",
+     "shot": "close:max",
+     "act": {
+      "max": "facepalm"
+     }
+    },
+    {
+     "say": "lucy",
+     "text": "Just say the magic word, silly.",
+     "shot": "two:max,lucy",
      "act": {
       "lucy": "laugh"
      }
@@ -255,11 +284,14 @@
     "max",
     "lucy"
    ],
-   "extras": 3,
+   "extras": 4,
+   "start": {
+    "max": "mute"
+   },
    "beats": [
     {
      "say": "narrator",
-     "text": "I tried with all my heart.",
+     "text": "I took a deep breath. I thought about the ice cream.",
      "shot": "close:max",
      "act": {
       "max": "think"
@@ -267,12 +299,13 @@
     },
     {
      "say": "max",
-     "text": "P... Please?",
+     "text": "Please.",
      "shot": "close:max",
      "act": {
-      "max": "talk"
+      "max": "nod"
      },
      "then": {
+      "max": "unmute",
       "crowd": "cheer"
      },
      "sfx": [
@@ -281,35 +314,52 @@
     },
     {
      "say": "lucy",
-     "text": "See? That wasn't so hard.",
-     "shot": "two:lucy,max",
+     "text": "There it is! Here you go!",
+     "shot": "medium:lucy",
      "act": {
-      "lucy": "nod"
+      "lucy": "cheer"
+     }
+    },
+    {
+     "say": "max",
+     "text": "I can talk! Please! Thank you! Pretty please!",
+     "shot": "medium:max",
+     "act": {
+      "max": "jump"
      }
     },
     {
      "say": "narrator",
-     "text": "My voice came back. And now I say please twice. Just to be safe.",
-     "shot": "wide",
+     "text": "So I took one bite. A very, very big bite.",
+     "shot": "two:max,lucy",
      "act": {
-      "max": "jump",
-      "lucy": "cheer"
+      "max": "eat"
+     }
+    },
+    {
+     "say": "lucy",
+     "text": "Hey! Give that back! Right now!",
+     "shot": "close:lucy",
+     "act": {
+      "lucy": "angry"
+     },
+     "then": {
+      "lucy": "mute"
      },
      "sfx": [
-      "ding"
-     ],
-     "hold": 0.5
+      "error"
+     ]
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
+     "text": "Sorry, Lucy. I can't hear you.",
+     "shot": "close:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "laugh"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "HE FORGOT ONE WORD"
 }

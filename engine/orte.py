@@ -70,7 +70,24 @@ def sky_extras(time, R):
         for i in range(60): ball('st', R.uniform(.2, .45), (R.uniform(-120, 120), 170, R.uniform(15, 110)), mat('stern', 'ffffff', .5, 4), low=True)
     else: clouds(R, 12, night=False)
 def grass(c='5fc24a'): box('gras', (300, 300, .1), (0, 40, -.17), mat('gras' + c, c, .9), bevel=0)
+def dielen(m, breit=.32, lang=2.4, amt=.13):
+    """Holzdielen: Ziegelmuster mit Fugen, jede Diele etwas anders gefaerbt, leichte Maserung."""
+    nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); c = b.inputs['Base Color'].default_value[:3]
+    if b.inputs['Base Color'].is_linked: return m
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, pi / 2); br = nt.nodes.new('ShaderNodeTexBrick')
+    nt.links.new(tc.outputs['Object'], mp.inputs[0]); nt.links.new(mp.outputs[0], br.inputs['Vector']); br.inputs['Scale'].default_value = 1; br.inputs['Brick Width'].default_value = lang; br.inputs['Row Height'].default_value = breit
+    br.inputs['Mortar Size'].default_value = .009; br.inputs['Color1'].default_value = (*[x * (1 - amt) for x in c], 1); br.inputs['Color2'].default_value = (*[min(1, x * (1 + amt)) for x in c], 1); br.inputs['Mortar'].default_value = (*[x * .42 for x in c], 1)
+    g = nt.nodes.new('ShaderNodeTexNoise'); mg = nt.nodes.new('ShaderNodeMapping'); mg.inputs['Scale'].default_value = (16, .9, 1); nt.links.new(tc.outputs['Object'], mg.inputs[0]); nt.links.new(mg.outputs[0], g.inputs['Vector'])
+    bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .12; nt.links.new(g.outputs['Fac'], bu.inputs['Height']); nt.links.new(bu.outputs[0], b.inputs['Normal'])
+    nt.links.new(br.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .42; return m
+def sockel(w, back, h, c, streifen):
+    """Halbhohe Wandverkleidung mit Leiste, damit die Waende nicht leer wirken."""
+    v, l = mat('verkl' + c, c, .75), mat('leiste' + streifen, streifen, .5)
+    box('vk', (w, .06, h), (0, back - .13, h / 2), v, bevel=0); box('vl', (w, .1, .09), (0, back - .15, h), l, bevel=.01)
+    for sx in (-1, 1): box('vk', (.06, 40, h), (sx * (w / 2 - .13), back - 20, h / 2), v, bevel=0); box('vl', (.1, 40, .09), (sx * (w / 2 - .15), back - 20, h), l, bevel=0)
+    for i in range(int(w / .5)): box('vn', (.02, .02, h), (-w / 2 + .25 + i * .5, back - .165, h / 2), l, bevel=0)
 def room(wall, floor_m, w=12, back=4.0, h=5.2, ceil=True):
+    rauh(wall, 1.6, .045)
     box('floor', (w + 2, 40, .1), (0, -14, -.05), floor_m, bevel=0); box('back', (w, .2, h), (0, back, h / 2), wall, bevel=0)
     for sx in (-1, 1): box('side', (.2, 40, h), (sx * w / 2, back - 20, h / 2), wall, bevel=0)
     if ceil: box('ceil', (w, 40, .15), (0, back - 20, h), mat('decke', 'f3efe6', .9), bevel=0)
@@ -110,7 +127,7 @@ def build(place, time, R, so, bg2):
         box('post', (.25, .25, 5), (1.3, 8, 2.5), mat('pole', '3a4054'), bevel=.03); box('board', (2.6, .12, 1.7), (1.3, 7.8, 5.2), WHITE, bevel=.04)
         box('sq', (1, .14, .7), (1.3, 7.78, 4.95), mat('red', 'e8323c'), bevel=.02); torus('rim', .5, .045, (1.3, 7.15, 4.5), mat('rim', 'ff5a1f'))
         for i in range(10): a = i * pi / 5; cone('net', .015, .015, .75, (1.3 + cos(a) * .42, 7.15 + sin(a) * .42, 4.13), WHITE, None, 5, (sin(a) * .2, -cos(a) * .2, 0))
-        fence(-10, 10, 13.5, '9aa3b5'); fence(-10, 10, -6, '9aa3b5')
+        fence(-10, 10, 13.5, '9aa3b5')
         for sd in (-1, 1): bench(sd * 7, 10.5, 0); bin_(sd * 8.8, 11, '2f6bd0'); lamp(sd * 10, 12.5)
         for x in (-12, 12): car(x, 18, pi / 2, int(x > 0) + 1)
         lamp(-4, 9); bin_(4, 2, '2f6bd0'); bench(-4.5, 2.5, pi / 2)
@@ -136,7 +153,7 @@ def build(place, time, R, so, bg2):
         sky_extras(time, R); info['crowd'] = ((-6, 6), (3, 8))
         import raeume; raeume.strand(R)
     elif place == 'klasse':
-        H = 5.2; room(mat('wallK', 'ffe3a8', .9), mat('wood', 'c98f5a', .6), 14, 5, H)
+        H = 5.2; room(mat('wallK', 'ffe3a8', .9), dielen(mat('dieleK', 'c98f5a', .6)), 14, 5, H); mat('wood', 'c98f5a', .6); sockel(14, 5, 1.1, '7fb7a6', 'f4efe2')
         box('board', (6.6, .1, 2.3), (0, 4.86, 2.4), mat('boardg', '2f6b52', .8), bevel=.02); box('fr', (6.9, .16, .14), (0, 4.84, 3.6), mat('wood3', '8a5a33'))
         text('tx', '2 + 2 = 4', .55, (-1.5, 4.79, 3.0), WHITE); text('tx', 'ABC', .5, (1.9, 4.79, 1.9), mat('kreide', 'ffd76a'))
         for x in (-4.6, 4.6):
@@ -163,7 +180,7 @@ def build(place, time, R, so, bg2):
         info.update(indoor=True, back=8, crowd=((-3, 3), (3, 9)), width=6)
         import schule; schule.flur(R)
     elif place == 'zimmer':
-        room(mat('wandZ', '6fa8a0', .9), mat('woodZ', 'b87d4b', .5), 12, 4, 5)
+        room(mat('wandZ', '6fa8a0', .9), dielen(mat('woodZ', 'b87d4b', .5)), 12, 4, 5); sockel(12, 4, 1.25, 'e9e2d0', 'ffffff')
         box('tep', (5.4, 4, .06), (0, .6, .03), mat('tep', 'd8506a', .95), None, .02)
         box('fe', (2.3, .1, 2.3), (3.2, 3.86, 3.0), WHITE); box('na', (2, .12, 2), (3.2, 3.84, 3.0), mat('nacht', '16255c', .4, .5) if time != 'tag' else mat('tagf', '9fe3ff', .3, .8), None, 0)
         sofa = mat('sofa', '4a67c9', .85); box('s1', (4.4, 1.5, .8), (-1.2, 2.8, .45), sofa, None, .15); box('s2', (4.4, .5, 1.7), (-1.2, 3.5, .95), sofa, None, .18)
@@ -174,16 +191,15 @@ def build(place, time, R, so, bg2):
         info.update(indoor=True, back=2, crowd=((-4, 4), (1.5, 2.5)), width=8)
         import raeume; raeume.zimmer(time)
     elif place == 'kueche':
-        room(mat('wandK2', 'fff3d6', .9), mat('fliese', 'e8e2d6', .4), 12, 4, 5)
-        for x in range(-5, 6): box('ft', (.04, 40, .01), (x, -14, .002), mat('fuge', 'b9b2a4'), bevel=0)
+        room(mat('wandK2', 'fff3d6', .9), dielen(mat('fliese', 'b9b09f', .4), 1.0, 1.0, .06), 12, 4, 5)
         box('theke', (8, 1.2, 1.9), (-1, 3.3, .95), mat('schrank', '5aa0d8', .6), None, .04); box('platte', (8.2, 1.3, .1), (-1, 3.3, 1.95), mat('platte', 'f2f2f2', .3), None, .02)
         box('oben', (8, .7, 1.3), (-1, 3.6, 3.9), mat('schrank', ''), None, .04); box('kueh', (1.6, 1.3, 3.6), (4.2, 3.2, 1.8), mat('kuehl', 'e9edf2', .3), None, .08)
         box('herd', (1.2, .05, .9), (-1, 2.67, 1.2), BLACK, None, .02); cone('topf', .35, .35, .45, (-2.5, 3.2, 2.25), mat('topf', 'd0283a', .3), None, 20)
-        box('tisch', (2.6, 1.6, .12), (0, -1.6, 1.0), mat('wood', 'c98f5a', .6), None, .03); [box('tb', (.1, .1, 1), (q, -1.6 + r, .5), mat('wood', '')) for q in (-1.1, 1.1) for r in (-.6, .6)]
+        mat('wood', 'c98f5a', .6)
         indoor_lights(so, bg2, (1, .95, .85), .55); info.update(indoor=True, back=2, crowd=((-4, 4), (1, 2)), width=8)
         import raeume; raeume.kueche()
     elif place == 'laden':
-        room(mat('wandL', 'f4f4f4', .9), mat('boden', 'dfe6ee', .4), 14, 8, 5.5)
+        room(mat('wandL', 'f4f4f4', .9), dielen(mat('boden', 'c3ccd8', .4), 1.2, 1.2, .05), 14, 8, 5.5)
         cols = ['ff6b5a', 'ffc928', '37b36a', '2f7df0', 'f15fa6', 'ff8a1f']
         for x in (-5.2, 5.2, -1.8, 1.8):
             for y0 in ((2, 7) if abs(x) < 3 else (-6, 7)):

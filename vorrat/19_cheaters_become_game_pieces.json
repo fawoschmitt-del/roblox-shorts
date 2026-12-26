@@ -1,7 +1,14 @@
 {
  "title": "Cheaters Become Game Pieces",
- "description": "In this house, if you cheat at a board game, you become a game piece. Max found out the hard way.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Cheat at a board game and you become a game piece. Who cheats the most in your family?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -66,56 +73,60 @@
   {
    "place": "zimmer",
    "time": "abend",
-   "mood": "frech",
+   "mood": "chaos",
    "cast": [
     "max",
     "sis"
    ],
    "extras": 0,
+   "size": {
+    "max": 0.22
+   },
+   "props": [
+    "boardgame",
+    "dice"
+   ],
    "beats": [
     {
      "say": "max",
-     "text": "In this house, if you cheat at a board game, you become a game piece.",
-     "shot": "medium:max",
+     "text": "My sister wants to roll the dice on my head!",
+     "shot": "low:max",
      "act": {
-      "max": "point"
+      "max": "panic"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "In this house, if you cheat at a board game, you become a game piece.",
+     "shot": "wide",
+     "act": {
+      "max": "panic",
+      "sis": "laugh"
      }
     },
     {
      "say": "sis",
-     "text": "Your turn, Max! Roll the dice!",
+     "text": "You rolled a two. You moved six. I can count, Max.",
      "shot": "close:sis",
      "act": {
       "sis": "point"
      }
     },
     {
-     "say": "narrator",
-     "text": "I rolled a two. But I secretly moved six steps.",
-     "shot": "medium:max",
+     "say": "max",
+     "text": "It was windy!",
+     "shot": "low:max",
      "act": {
-      "max": "laugh"
+      "max": "wobble"
      }
     },
     {
-     "say": "max",
-     "text": "Six! I win! Easy!",
-     "shot": "close:max",
+     "say": "sis",
+     "text": "We are inside.",
+     "shot": "close:sis",
      "act": {
-      "max": "cheer"
-     },
-     "then": {
-      "max": "shrink",
-      "sis": "shock"
-     },
-     "sfx": [
-      "magic"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "And I shrank down to the size of a tiny plastic game piece.",
-     "shot": "top"
+      "sis": "laugh"
+     }
     }
    ]
   },
@@ -130,12 +141,23 @@
    ],
    "extras": 0,
    "size": {
-    "max": 0.2
+    "max": 0.22
    },
+   "props": [
+    "boardgame"
+   ],
    "beats": [
     {
+     "say": "dad",
+     "text": "Oh nice! A tiny green guy. I'll be this one.",
+     "shot": "medium:dad",
+     "act": {
+      "dad": "cheer"
+     }
+    },
+    {
      "say": "max",
-     "text": "Help! Get me off this board!",
+     "text": "Dad! It's me! Your son!",
      "shot": "low:max",
      "act": {
       "max": "panic"
@@ -143,26 +165,40 @@
     },
     {
      "say": "dad",
-     "text": "Huh. Who left this little guy on the table?",
-     "shot": "medium:dad",
+     "text": "Wow. It even makes sounds.",
+     "shot": "close:dad",
      "act": {
-      "dad": "think"
+      "dad": "shock"
      }
     },
     {
      "say": "narrator",
-     "text": "Dad almost used me as the green piece for his own game.",
-     "shot": "close:dad",
+     "text": "He rolled a nine. I have never traveled so violently.",
+     "shot": "medium:max",
      "act": {
-      "dad": "laugh"
-     }
+      "max": "fly spin"
+     },
+     "then": {
+      "max": "land"
+     },
+     "sfx": [
+      "whoosh"
+     ]
     },
     {
      "say": "sis",
      "text": "Dad, stop! That's Max! He cheated!",
      "shot": "close:sis",
      "act": {
-      "sis": "point"
+      "sis": "panic"
+     }
+    },
+    {
+     "say": "dad",
+     "text": "Okay. But he still owes me rent.",
+     "shot": "close:dad",
+     "act": {
+      "dad": "nod"
      }
     }
    ]
@@ -177,31 +213,39 @@
    ],
    "extras": 0,
    "size": {
-    "max": 0.2
+    "max": 0.22
    },
+   "props": [
+    "cat"
+   ],
    "beats": [
     {
      "say": "narrator",
-     "text": "That night, our cat jumped onto the game board.",
-     "shot": "wide",
+     "text": "Then the cat came.",
+     "shot": "see:cat",
      "act": {
-      "sis": "shock"
+      "max": "scared"
      },
      "sfx": [
-      "boing"
+      "creak"
      ]
     },
     {
      "say": "max",
-     "text": "Nice kitty. Good kitty. Please don't eat me.",
+     "text": "Nice kitty. I am not a snack. I am family.",
      "shot": "low:max",
      "act": {
       "max": "scared"
      }
     },
     {
+     "say": "narrator",
+     "text": "The cat licked its lips. It did not care about family.",
+     "shot": "see:cat"
+    },
+    {
      "say": "sis",
-     "text": "Max, just tell the truth! Then you'll grow back!",
+     "text": "Just admit that you cheated! Then you grow back!",
      "shot": "close:sis",
      "act": {
       "sis": "point"
@@ -209,36 +253,23 @@
     },
     {
      "say": "max",
-     "text": "Never! I won fair and square!",
-     "shot": "close:max",
+     "text": "Never! A champion never gives up!",
+     "shot": "low:max",
      "act": {
       "max": "angry"
      }
     },
     {
      "say": "narrator",
-     "text": "The cat licked its lips.",
+     "text": "The cat sat down. On me.",
      "shot": "top",
+     "act": {
+      "max": "panic",
+      "sis": "shock"
+     },
      "sfx": [
-      "pop"
-     ],
-     "hold": 0.4
-    },
-    {
-     "say": "narrator",
-     "text": "So I thought about it again. Really, really fast.",
-     "shot": "low:max",
-     "act": {
-      "max": "panic"
-     }
-    },
-    {
-     "say": "sis",
-     "text": "Max, I'm counting to three. One. Two.",
-     "shot": "close:sis",
-     "act": {
-      "sis": "point"
-     }
+      "hit"
+     ]
     }
    ]
   },
@@ -252,12 +283,12 @@
    ],
    "extras": 0,
    "size": {
-    "max": 0.2
+    "max": 0.22
    },
    "beats": [
     {
      "say": "max",
-     "text": "Okay! I'm sorry! I moved six instead of two!",
+     "text": "Okay! I cheated! And last week! And at your birthday!",
      "shot": "low:max",
      "act": {
       "max": "cry"
@@ -265,10 +296,11 @@
     },
     {
      "say": "narrator",
-     "text": "The moment I told the truth, poof. I grew back.",
+     "text": "And poof. I was back.",
      "shot": "wide",
-     "then": {
-      "max": "grow"
+     "act": {
+      "max": "big big",
+      "sis": "cheer"
      },
      "sfx": [
       "magic"
@@ -276,35 +308,60 @@
     },
     {
      "say": "sis",
-     "text": "Rematch? And no cheating this time.",
+     "text": "Wait. My birthday?",
      "shot": "close:sis",
      "act": {
-      "sis": "laugh"
+      "sis": "shock"
      }
     },
     {
-     "say": "narrator",
-     "text": "I lost three games in a row. But I never cheated again.",
-     "shot": "wide",
+     "say": "max",
+     "text": "That part was private.",
+     "shot": "close:max",
      "act": {
-      "max": "nod",
+      "max": "wobble"
+     }
+    },
+    {
+     "say": "sis",
+     "text": "Rematch! Look, I rolled a six! I win!",
+     "shot": "medium:sis",
+     "act": {
       "sis": "cheer"
-     },
-     "sfx": [
-      "ding"
-     ],
-     "hold": 0.5
+     }
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
+     "text": "Sophie. That is a two.",
+     "shot": "close:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "think"
+     },
+     "then": {
+      "sis": "small"
+     },
+     "sfx": [
+      "magic"
+     ]
+    },
+    {
+     "say": "sis",
+     "text": "It was windy!",
+     "shot": "low:sis",
+     "act": {
+      "sis": "panic"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Dad! I found you a new one!",
+     "shot": "close:max",
+     "act": {
+      "max": "laugh"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "SHE ROLLED A SIX..."
 }

@@ -1,7 +1,14 @@
 {
  "title": "Saying I'm Bored Makes You Older",
- "description": "In this house, every time you say I'm bored, you get one year older. Max said it fifty times.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Say I'm bored and you age ten years. How old would you be today?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -50,181 +57,134 @@
   {
    "place": "zimmer",
    "time": "tag",
-   "mood": "froh",
+   "mood": "frech",
    "cast": [
     "max",
     "grandma"
    ],
    "extras": 0,
+   "start": {
+    "max": "old"
+   },
    "beats": [
     {
      "say": "max",
-     "text": "In this house, every time you say I'm bored, you get one year older.",
+     "text": "I'm nine years old. This is my beard.",
+     "shot": "close:max",
+     "act": {
+      "max": "wobble"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "In this house, every time you say I'm bored, you get ten years older.",
+     "shot": "wide",
+     "act": {
+      "max": "wobble"
+     }
+    },
+    {
+     "say": "grandma",
+     "text": "I warned you, sweetie.",
+     "shot": "close:grandma",
+     "act": {
+      "grandma": "laugh"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "This morning, I still had brown hair and quiet knees.",
+     "shot": "medium:max",
+     "act": {
+      "max": "young dance"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Grandma, I'm bored. Bored, bored, bored.",
+     "shot": "close:max",
+     "act": {
+      "max": "sad"
+     },
+     "then": {
+      "max": "old"
+     },
+     "sfx": [
+      "magic"
+     ]
+    },
+    {
+     "say": "max",
+     "text": "What is that sound? Oh. It's my back.",
+     "shot": "medium:max",
+     "act": {
+      "max": "shock"
+     },
+     "sfx": [
+      "creak"
+     ]
+    }
+   ]
+  },
+  {
+   "place": "zimmer",
+   "time": "tag",
+   "mood": "chaos",
+   "cast": [
+    "max",
+    "grandma"
+   ],
+   "extras": 0,
+   "start": {
+    "max": "old"
+   },
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "I tried to play video games. I fell asleep during the loading screen.",
+     "shot": "medium:max",
+     "act": {
+      "max": "sleep"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Back in my day, games were faster!",
+     "shot": "close:max",
+     "act": {
+      "max": "wake angry"
+     }
+    },
+    {
+     "say": "grandma",
+     "text": "Your day was this morning, Max.",
+     "shot": "close:grandma",
+     "act": {
+      "grandma": "think"
+     }
+    },
+    {
+     "say": "max",
+     "text": "I just yelled at a cloud, Grandma. And I enjoyed it.",
      "shot": "medium:max",
      "act": {
       "max": "point"
      }
     },
     {
-     "say": "max",
-     "text": "Grandma, I'm bored.",
-     "shot": "close:max",
-     "act": {
-      "max": "sad"
-     },
-     "then": {
-      "max": "grow"
-     }
-    },
-    {
      "say": "grandma",
-     "text": "Careful what you say, sweetie.",
+     "text": "Yes. That's how it starts.",
      "shot": "close:grandma",
      "act": {
-      "grandma": "laugh"
+      "grandma": "nod"
      }
     },
     {
-     "say": "max",
-     "text": "But I'm so bored! So, so, so bored!",
-     "shot": "close:max",
-     "act": {
-      "max": "angry"
-     },
-     "then": {
-      "max": "grow"
-     }
-    }
-   ]
-  },
-  {
-   "place": "zimmer",
-   "time": "tag",
-   "mood": "chaos",
-   "cast": [
-    "max",
-    "grandma"
-   ],
-   "extras": 0,
-   "size": {
-    "max": 0.8
-   },
-   "beats": [
-    {
      "say": "narrator",
-     "text": "I said it again. And again. And again.",
+     "text": "I also had candy in my pocket. I don't know where it came from.",
      "shot": "medium:max",
      "act": {
-      "max": "sad"
-     },
-     "then": {
-      "max": "grow"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "Ten years older. Then twenty.",
-     "shot": "low:max",
-     "act": {
       "max": "shock"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Grandma! I need glasses! And my knees are making noises!",
-     "shot": "close:max",
-     "act": {
-      "max": "panic"
-     },
-     "sfx": [
-      "creak"
-     ]
-    },
-    {
-     "say": "grandma",
-     "text": "Welcome to my world, sweetie.",
-     "shot": "close:grandma",
-     "act": {
-      "grandma": "laugh"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I tried to play video games. But I fell asleep at eight o'clock.",
-     "shot": "wide",
-     "act": {
-      "max": "fall"
-     }
-    },
-    {
-     "say": "max",
-     "text": "This is so... no! Not bored! I'm not bored!",
-     "shot": "close:max",
-     "act": {
-      "max": "angry"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "My back started hurting. I started saying things like, back in my day.",
-     "shot": "medium:max",
-     "act": {
-      "max": "think"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Back in my day, we had... wait. My day was this morning!",
-     "shot": "close:max",
-     "act": {
-      "max": "shock"
-     }
-    }
-   ]
-  },
-  {
-   "place": "zimmer",
-   "time": "tag",
-   "mood": "chaos",
-   "cast": [
-    "max",
-    "grandma"
-   ],
-   "extras": 0,
-   "size": {
-    "max": 1.1
-   },
-   "beats": [
-    {
-     "say": "narrator",
-     "text": "By lunch, I was taller than my dad. And I really wanted a nap.",
-     "shot": "low:max",
-     "act": {
-      "max": "shock"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Wait! I'm way too old for cartoons now!",
-     "shot": "close:max",
-     "act": {
-      "max": "panic"
-     }
-    },
-    {
-     "say": "grandma",
-     "text": "Then stop being bored. Come help me bake a cake.",
-     "shot": "medium:grandma",
-     "act": {
-      "grandma": "wave"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I rolled my eyes really hard. But I helped her anyway.",
-     "shot": "two:max,grandma",
-     "act": {
-      "max": "nod"
      }
     }
    ]
@@ -238,39 +198,78 @@
     "grandma"
    ],
    "extras": 0,
-   "size": {
-    "max": 1.1
+   "start": {
+    "max": "old"
    },
    "beats": [
     {
+     "say": "max",
+     "text": "How do I get young again?",
+     "shot": "close:max",
+     "act": {
+      "max": "cry"
+     }
+    },
+    {
+     "say": "grandma",
+     "text": "Easy. Stop being bored and help me bake!",
+     "shot": "medium:grandma",
+     "act": {
+      "grandma": "cheer"
+     }
+    },
+    {
      "say": "narrator",
-     "text": "We baked. We danced. We made a giant mess.",
+     "text": "We baked. We danced. We threw flour at each other.",
      "shot": "wide",
      "act": {
       "max": "dance",
       "grandma": "dance"
      },
      "sfx": [
-      "pop"
+      "whoosh"
      ]
     },
     {
      "say": "max",
-     "text": "Grandma, that was actually really fun.",
+     "text": "Grandma, this is actually fun!",
      "shot": "close:max",
      "act": {
       "max": "laugh"
-     },
-     "then": {
-      "max": "shrink"
      }
     },
     {
      "say": "narrator",
-     "text": "And with every laugh, I got a little younger again.",
+     "text": "And with one big laugh, the beard was gone.",
      "shot": "medium:max",
+     "act": {
+      "max": "laugh"
+     },
      "then": {
-      "max": "shrink"
+      "max": "young"
+     },
+     "sfx": [
+      "magic"
+     ]
+    }
+   ]
+  },
+  {
+   "place": "kueche",
+   "time": "abend",
+   "mood": "frech",
+   "cast": [
+    "max",
+    "grandma"
+   ],
+   "extras": 0,
+   "beats": [
+    {
+     "say": "max",
+     "text": "My knees! They're quiet again!",
+     "shot": "medium:max",
+     "act": {
+      "max": "dance"
      }
     },
     {
@@ -278,23 +277,51 @@
      "text": "See? Having fun keeps you young.",
      "shot": "close:grandma",
      "act": {
-      "grandma": "laugh"
-     },
-     "sfx": [
-      "ding"
-     ],
-     "hold": 0.5
+      "grandma": "nod"
+     }
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
+     "text": "Wait. How old are you, Grandma?",
+     "shot": "close:max",
+     "act": {
+      "max": "think"
+     }
+    },
+    {
+     "say": "grandma",
+     "text": "Twenty four.",
+     "shot": "close:grandma",
+     "act": {
+      "grandma": "wave"
+     }
+    },
+    {
+     "say": "max",
+     "text": "What?",
+     "shot": "close:max",
+     "act": {
+      "max": "shock"
+     }
+    },
+    {
+     "say": "grandma",
+     "text": "I had a very boring summer.",
+     "shot": "medium:grandma",
+     "act": {
+      "grandma": "laugh"
+     }
+    },
+    {
+     "say": "max",
+     "text": "I love homework! I love everything!",
      "shot": "medium:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "panic"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "I'M 9 YEARS OLD"
 }

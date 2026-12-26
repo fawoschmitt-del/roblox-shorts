@@ -1,7 +1,14 @@
 {
  "title": "If You Trip Someone, You Slip On Everything",
- "description": "In this school, if you trip someone, you slip on everything for a whole day. Chad thought it was funny.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Trip someone and you slip all day long. Who deserves this one?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -50,7 +57,7 @@
   {
    "place": "flur",
    "time": "tag",
-   "mood": "frech",
+   "mood": "chaos",
    "cast": [
     "chad",
     "max"
@@ -59,15 +66,28 @@
    "beats": [
     {
      "say": "max",
-     "text": "In this school, if you trip someone, you slip on everything for a whole day.",
-     "shot": "medium:max",
+     "text": "Chad tripped me. Once. Now look at him.",
+     "shot": "two:chad,max",
      "act": {
+      "chad": "slip",
       "max": "point"
-     }
+     },
+     "sfx": [
+      "fall"
+     ]
     },
     {
      "say": "narrator",
-     "text": "Chad thought tripping people was the funniest thing ever.",
+     "text": "In this school, if you trip someone, you slip on everything. All day long.",
+     "shot": "wide",
+     "act": {
+      "chad": "slip",
+      "crowd": "laugh"
+     }
+    },
+    {
+     "say": "chad",
+     "text": "This morning I was the king of this hallway!",
      "shot": "medium:chad",
      "act": {
       "chad": "laugh"
@@ -78,23 +98,32 @@
      "text": "Oops! Watch your step, Max!",
      "shot": "two:chad,max",
      "act": {
-      "chad": "point"
-     },
-     "then": {
-      "max": "fall",
-      "crowd": "laugh"
+      "chad": "laugh",
+      "max": "slip"
      },
      "sfx": [
-      "crash"
+      "hit"
      ]
     },
     {
      "say": "narrator",
-     "text": "Everybody laughed. But then Chad took one single step.",
+     "text": "Everybody laughed. Then Chad took one step.",
      "shot": "medium:chad",
-     "then": {
-      "chad": "fall"
+     "act": {
+      "chad": "nod"
      }
+    },
+    {
+     "say": "chad",
+     "text": "Who put this floor here?",
+     "shot": "wide",
+     "act": {
+      "chad": "slip",
+      "crowd": "shock"
+     },
+     "sfx": [
+      "crash"
+     ]
     }
    ]
   },
@@ -110,22 +139,22 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "He slipped in class. He slipped on the stairs. He slipped on nothing.",
+     "text": "He slipped in class. He slipped on the stairs. He slipped while sitting.",
      "shot": "wide",
      "act": {
-      "chad": "fall",
+      "chad": "slip",
       "crowd": "laugh"
      },
      "sfx": [
-      "boing"
+      "hit"
      ]
     },
     {
      "say": "chad",
-     "text": "Why is the floor so slippery today?",
+     "text": "Why is everything so slippery?",
      "shot": "close:chad",
      "act": {
-      "chad": "panic"
+      "chad": "angry"
      }
     },
     {
@@ -133,23 +162,26 @@
      "text": "It's not the floor, Chad. It's you.",
      "shot": "close:max",
      "act": {
-      "max": "laugh"
+      "max": "point"
      }
     },
     {
      "say": "narrator",
-     "text": "By lunch, Chad had fallen forty-seven times.",
-     "shot": "top",
+     "text": "The nurse gave him a helmet. He slipped on the helmet.",
+     "shot": "wide",
      "act": {
-      "chad": "fall"
-     }
+      "chad": "slip"
+     },
+     "sfx": [
+      "crash"
+     ]
     }
    ]
   },
   {
    "place": "laden",
    "time": "tag",
-   "mood": "chaos",
+   "mood": "spannung",
    "cast": [
     "chad",
     "max"
@@ -158,7 +190,7 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "After school, Chad went to buy a snack. I followed him. Just to watch.",
+     "text": "After school, I followed him to the supermarket. For science.",
      "shot": "medium:chad",
      "act": {
       "chad": "walk"
@@ -166,54 +198,59 @@
     },
     {
      "say": "narrator",
-     "text": "He slipped on a grape. Then on a wet floor sign. Then on another wet floor sign.",
+     "text": "He slipped on a grape. Then he slipped on a wet floor sign.",
      "shot": "wide",
      "act": {
-      "chad": "fall"
-     },
-     "sfx": [
-      "crash"
-     ]
-    },
-    {
-     "say": "chad",
-     "text": "Who puts wet floor signs on a dry floor?",
-     "shot": "close:chad",
-     "act": {
-      "chad": "angry"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "He knocked over a whole tower of cereal boxes.",
-     "shot": "top",
-     "act": {
-      "crowd": "shock"
-     },
-     "sfx": [
-      "crash"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "Everybody was laughing at him. Just like he laughed at me.",
-     "shot": "wide",
-     "act": {
+      "chad": "slip",
       "crowd": "laugh"
-     }
+     },
+     "sfx": [
+      "hit"
+     ]
     },
     {
      "say": "chad",
-     "text": "Okay. Maybe tripping people was not that funny.",
+     "text": "The sign isn't even wet!",
      "shot": "close:chad",
      "act": {
-      "chad": "sad"
+      "chad": "cry"
      }
     },
     {
      "say": "narrator",
-     "text": "And he slipped one more time. Right on the way out.",
+     "text": "Then he saw the giant cereal tower.",
+     "shot": "low:chad",
+     "act": {
+      "chad": "scared"
+     },
+     "sfx": [
+      "creak"
+     ]
+    },
+    {
+     "say": "max",
+     "text": "Chad. Don't breathe.",
+     "shot": "close:max",
+     "act": {
+      "max": "scared"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "He breathed.",
      "shot": "wide",
+     "act": {
+      "chad": "slip",
+      "crowd": "panic"
+     },
+     "sfx": [
+      "crash"
+     ]
+    },
+    {
+     "say": "chad",
+     "text": "Clean up on aisle Chad.",
+     "shot": "close:chad",
      "act": {
       "chad": "fall"
      }
@@ -231,16 +268,8 @@
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
-     "text": "The next morning, Chad helped me pick up all my books.",
-     "shot": "two:chad,max",
-     "act": {
-      "chad": "nod"
-     }
-    },
-    {
      "say": "chad",
-     "text": "Sorry about yesterday, Max. That wasn't cool.",
+     "text": "Max, I'm sorry I tripped you. It's really not funny.",
      "shot": "close:chad",
      "act": {
       "chad": "sad"
@@ -248,48 +277,62 @@
     },
     {
      "say": "narrator",
-     "text": "And just like that, his feet stopped slipping.",
+     "text": "And just like that, his feet worked again.",
      "shot": "medium:chad",
      "act": {
-      "chad": "jump"
+      "chad": "dance"
      },
      "sfx": [
       "magic"
      ]
     },
     {
-     "say": "max",
-     "text": "Wanna walk to class together? Carefully?",
-     "shot": "close:max",
+     "say": "chad",
+     "text": "Friends? Let's walk to class. Carefully.",
+     "shot": "two:chad,max",
      "act": {
-      "max": "laugh"
-     },
-     "then": {
-      "chad": "laugh"
+      "chad": "wave"
      }
     },
     {
      "say": "narrator",
-     "text": "We did. And neither of us fell. Well, almost.",
+     "text": "We made it eleven steps. A new record.",
      "shot": "wide",
      "act": {
-      "crowd": "laugh"
-     },
-     "then": {
-      "chad": "fall"
-     },
-     "hold": 0.5
+      "chad": "walk",
+      "max": "walk"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Then I stuck out my foot. Just a little. As a joke.",
+     "shot": "close:max",
+     "act": {
+      "max": "laugh"
+     }
+    },
+    {
+     "say": "chad",
+     "text": "Max. You didn't.",
+     "shot": "close:chad",
+     "act": {
+      "chad": "shock"
+     }
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
+     "text": "Oh no!",
+     "shot": "wide",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
-     }
+      "max": "slip",
+      "chad": "facepalm"
+     },
+     "sfx": [
+      "crash"
+     ]
     }
    ]
   }
- ]
+ ],
+ "hook": "HE TRIPPED ME ONCE"
 }

@@ -1,7 +1,14 @@
 {
  "title": "Sharing Snacks Makes You Fly",
- "description": "In this school, every time you share your snacks, you can fly. Bruno never shared. Not once.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Share a snack and you take off. What snack would you never share?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -50,24 +57,36 @@
   {
    "place": "klasse",
    "time": "tag",
-   "mood": "froh",
+   "mood": "chaos",
    "cast": [
     "max",
     "bruno"
    ],
    "extras": 5,
+   "start": {
+    "max": "fly"
+   },
    "beats": [
     {
      "say": "max",
-     "text": "In this school, every time you share your snacks, you can fly for one minute.",
-     "shot": "medium:max",
+     "text": "I shared one cookie. Now I'm stuck up here!",
+     "shot": "low:max",
      "act": {
-      "max": "point"
+      "max": "flap"
      }
     },
     {
      "say": "narrator",
-     "text": "Bruno had the biggest lunchbox in the whole school.",
+     "text": "In this school, sharing a snack makes you fly. One bite, one minute.",
+     "shot": "wide",
+     "act": {
+      "max": "flap",
+      "crowd": "look_up"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Bruno had never flown. Not one inch.",
      "shot": "medium:bruno",
      "act": {
       "bruno": "eat"
@@ -75,34 +94,27 @@
     },
     {
      "say": "bruno",
-     "text": "Mine! All mine! Don't even look at it!",
+     "text": "My lunchbox! My rules! Stop looking at it!",
      "shot": "close:bruno",
      "act": {
       "bruno": "angry"
      }
     },
     {
-     "say": "narrator",
-     "text": "I only had one cookie. But I broke it in half for a friend.",
-     "shot": "two:max,bruno",
-     "act": {
-      "max": "nod"
-     },
-     "sfx": [
-      "magic"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "And whoosh! I floated right up to the ceiling.",
+     "say": "max",
+     "text": "I'm on the ceiling, Bruno. I can see everything. Is that a whole chicken?",
      "shot": "low:max",
      "act": {
-      "max": "jump",
-      "crowd": "cheer"
-     },
-     "sfx": [
-      "whoosh"
-     ]
+      "max": "point"
+     }
+    },
+    {
+     "say": "bruno",
+     "text": "It's a light snack!",
+     "shot": "close:bruno",
+     "act": {
+      "bruno": "shock"
+     }
     }
    ]
   },
@@ -118,37 +130,69 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "At recess, a kite got stuck in the highest tree.",
+     "text": "Then our class kite got stuck in the tallest tree.",
      "shot": "wide",
      "act": {
-      "crowd": "look_up"
+      "crowd": "look_up",
+      "max": "look_up"
      }
     },
     {
      "say": "bruno",
-     "text": "I'll get it! I'm the best at everything!",
-     "shot": "close:bruno",
+     "text": "Stand back! I'll just jump!",
+     "shot": "medium:bruno",
      "act": {
-      "bruno": "point"
+      "bruno": "cheer"
      }
     },
     {
      "say": "narrator",
-     "text": "But Bruno couldn't fly. Because Bruno never shared.",
+     "text": "He jumped two inches. He pulled a muscle.",
+     "shot": "wide",
+     "act": {
+      "bruno": "slip",
+      "crowd": "laugh"
+     },
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "say": "max",
+     "text": "Bruno, just share something!",
+     "shot": "close:max",
+     "act": {
+      "max": "facepalm"
+     }
+    },
+    {
+     "say": "bruno",
+     "text": "Fine. Here is one crumb.",
+     "shot": "close:bruno",
+     "act": {
+      "bruno": "think"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "So he flew. For one second.",
      "shot": "medium:bruno",
      "act": {
       "bruno": "jump"
      },
      "then": {
       "bruno": "fall"
-     }
+     },
+     "sfx": [
+      "boing"
+     ]
     },
     {
-     "say": "max",
-     "text": "Bruno! Give somebody a snack! Trust me!",
-     "shot": "close:max",
+     "say": "bruno",
+     "text": "That is false advertising!",
+     "shot": "close:bruno",
      "act": {
-      "max": "talk"
+      "bruno": "cry"
      }
     }
    ]
@@ -164,24 +208,16 @@
    "extras": 0,
    "beats": [
     {
-     "say": "narrator",
-     "text": "That evening, I found Bruno sitting all alone with his giant lunchbox.",
+     "say": "bruno",
+     "text": "If I share, then I have less food.",
      "shot": "medium:bruno",
      "act": {
       "bruno": "sad"
      }
     },
     {
-     "say": "bruno",
-     "text": "Max, why can you fly and I can't? I have way more food!",
-     "shot": "close:bruno",
-     "act": {
-      "bruno": "angry"
-     }
-    },
-    {
      "say": "max",
-     "text": "Because food is better when you share it.",
+     "text": "But more friends. And you never have to take the bus again.",
      "shot": "close:max",
      "act": {
       "max": "nod"
@@ -189,7 +225,7 @@
     },
     {
      "say": "bruno",
-     "text": "But then I have less!",
+     "text": "No more bus?",
      "shot": "close:bruno",
      "act": {
       "bruno": "shock"
@@ -197,95 +233,98 @@
     },
     {
      "say": "max",
-     "text": "Yeah. But you get more friends. And you can fly.",
+     "text": "You could fly to school, Bruno.",
      "shot": "close:max",
      "act": {
       "max": "laugh"
      }
     },
     {
-     "say": "narrator",
-     "text": "Bruno had never thought about it like that.",
-     "shot": "two:bruno,max",
-     "act": {
-      "bruno": "think"
-     },
-     "hold": 0.4
-    },
-    {
      "say": "bruno",
-     "text": "Okay. Tomorrow I'll try it. But only a little bit.",
-     "shot": "close:bruno",
+     "text": "Why did nobody start with that?",
+     "shot": "medium:bruno",
      "act": {
-      "bruno": "nod"
+      "bruno": "cheer"
      }
     }
    ]
   },
   {
    "place": "park",
-   "time": "abend",
+   "time": "tag",
    "mood": "froh",
    "cast": [
     "bruno",
     "max"
    ],
-   "extras": 4,
+   "extras": 5,
    "beats": [
     {
-     "say": "narrator",
-     "text": "Bruno slowly opened his giant lunchbox.",
+     "say": "bruno",
+     "text": "Free snacks! For everybody!",
      "shot": "medium:bruno",
      "act": {
-      "bruno": "think"
-     }
-    },
-    {
-     "say": "bruno",
-     "text": "Okay. Who wants a sandwich?",
-     "shot": "close:bruno",
-     "act": {
-      "bruno": "nod"
-     },
-     "then": {
+      "bruno": "wave",
       "crowd": "cheer"
      }
     },
     {
      "say": "narrator",
-     "text": "He shared with the whole class. So he didn't just fly.",
+     "text": "He shared everything. Forty sandwiches, nine pizzas, one whole chicken.",
+     "shot": "wide",
+     "act": {
+      "bruno": "nod",
+      "crowd": "eat"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "And Bruno took off like a rocket.",
      "shot": "low:bruno",
      "act": {
-      "bruno": "jump"
+      "bruno": "fly flap"
+     },
+     "then": {
+      "bruno": "fly"
      },
      "sfx": [
-      "magic"
+      "whoosh"
      ]
     },
     {
-     "say": "narrator",
-     "text": "He flew higher than anyone. And he got the kite back.",
-     "shot": "wide",
+     "say": "bruno",
+     "text": "I got the kite! And a bird! The bird is angry!",
+     "shot": "low:bruno",
      "act": {
-      "bruno": "jump",
-      "max": "cheer",
-      "crowd": "cheer"
-     },
-     "sfx": [
-      "ding"
-     ],
-     "hold": 0.5
+      "bruno": "flap"
+     }
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
+     "text": "Bruno! When are you coming down?",
      "shot": "medium:max",
      "act": {
-      "crowd": "wave",
+      "max": "look_up"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Then I did the math. One bite, one minute.",
+     "shot": "close:max",
+     "act": {
+      "max": "think"
+     }
+    },
+    {
+     "say": "max",
+     "text": "See you in March, Bruno!",
+     "shot": "close:max",
+     "act": {
       "max": "wave"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "I SHARED ONE COOKIE"
 }

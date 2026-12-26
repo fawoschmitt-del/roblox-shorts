@@ -1,7 +1,14 @@
 {
  "title": "Bad Losers Turn Into Babies",
- "description": "In this town, if you lose and throw a tantrum, you turn into a baby. Zack had never lost... until today.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Sore losers get a diaper. Who in your family would be a baby right now?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -50,103 +57,82 @@
   {
    "place": "court",
    "time": "tag",
-   "mood": "froh",
+   "mood": "frech",
    "cast": [
     "zack",
     "max"
    ],
    "extras": 4,
+   "start": {
+    "zack": "baby"
+   },
    "beats": [
     {
      "say": "max",
-     "text": "In this town, if you lose and throw a tantrum, you turn into a baby.",
-     "shot": "medium:max",
+     "text": "This is Zack. He lost one game.",
+     "shot": "two:zack,max",
      "act": {
-      "max": "point"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "Zack had never lost a single game in his life.",
-     "shot": "low:zack",
-     "act": {
-      "zack": "cheer"
+      "max": "point",
+      "zack": "cry"
      }
     },
     {
      "say": "zack",
-     "text": "Nobody can beat me. Nobody!",
+     "text": "Goo goo! Ga ga!",
      "shot": "close:zack",
+     "act": {
+      "zack": "cry"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "In this town, if you throw a tantrum, you turn into a baby. Diaper included.",
+     "shot": "wide",
+     "act": {
+      "zack": "cry",
+      "crowd": "laugh"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Ten minutes earlier, he was the king of the court.",
+     "shot": "medium:zack",
+     "act": {
+      "zack": "unbaby cheer"
+     }
+    },
+    {
+     "say": "zack",
+     "text": "Nobody beats me! Not even gravity!",
+     "shot": "low:zack",
      "act": {
       "zack": "point"
      }
     },
     {
      "say": "narrator",
-     "text": "Then I showed up. The new kid. And I scored ten points in a row.",
-     "shot": "two:max,zack",
+     "text": "Then I scored. With my eyes closed. By accident.",
+     "shot": "medium:max",
      "act": {
       "max": "jump"
      },
-     "then": {
-      "crowd": "shock"
-     }
-    }
-   ]
-  },
-  {
-   "place": "court",
-   "time": "tag",
-   "mood": "spannung",
-   "cast": [
-    "zack",
-    "max"
-   ],
-   "extras": 4,
-   "beats": [
-    {
-     "say": "max",
-     "text": "Good game, Zack!",
-     "shot": "close:max",
-     "act": {
-      "max": "wave"
-     }
-    },
-    {
-     "say": "zack",
-     "text": "No! That's not fair! You cheated!",
-     "shot": "close:zack",
-     "act": {
-      "zack": "angry"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "He stomped his feet. He screamed. He threw the ball.",
-     "shot": "medium:zack",
-     "act": {
-      "zack": "angry"
-     },
      "sfx": [
-      "hit"
+      "ding"
      ]
     },
     {
-     "say": "narrator",
-     "text": "And then, he started shrinking.",
-     "shot": "wide",
-     "then": {
-      "zack": "shrink",
-      "crowd": "laugh"
-     }
-    },
-    {
      "say": "zack",
-     "text": "Goo goo! Ga ga!",
-     "shot": "low:zack",
+     "text": "No fair! The ball likes you better!",
+     "shot": "close:zack",
      "act": {
-      "zack": "cry"
-     }
+      "zack": "angry"
+     },
+     "then": {
+      "zack": "baby"
+     },
+     "sfx": [
+      "pop"
+     ]
     }
    ]
   },
@@ -159,72 +145,58 @@
     "max"
    ],
    "extras": 5,
-   "size": {
-    "zack": 0.3
+   "start": {
+    "zack": "baby"
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Baby Zack tried to walk home. It took him three hours.",
+     "text": "I had to walk him home. It took three hours.",
      "shot": "wide",
      "act": {
-      "zack": "walk"
+      "zack": "walk",
+      "max": "walk"
      }
     },
     {
      "say": "zack",
-     "text": "Goo! Ga ga goo!",
+     "text": "Ga! Goo ga ga!",
      "shot": "close:zack",
      "act": {
       "zack": "angry"
      }
     },
     {
-     "say": "narrator",
-     "text": "That meant: Somebody please carry me.",
-     "shot": "top",
-     "act": {
-      "crowd": "laugh"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "Kids pointed at him. Some even tried to give him a pacifier.",
-     "shot": "wide",
-     "act": {
-      "crowd": "point"
-     }
-    },
-    {
      "say": "max",
-     "text": "Zack? Is that you in the tiny diaper?",
+     "text": "He says he is still the champion.",
      "shot": "close:max",
-     "act": {
-      "max": "shock"
-     }
-    },
-    {
-     "say": "zack",
-     "text": "Ga.",
-     "shot": "low:zack",
-     "act": {
-      "zack": "sad"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I didn't laugh. Okay, maybe a little. Then I picked him up and carried him to the park.",
-     "shot": "two:max,zack",
      "act": {
       "max": "nod"
      }
     },
     {
-     "say": "max",
-     "text": "Don't worry, Zack. I've got you. Even babies need friends.",
-     "shot": "close:max",
+     "say": "narrator",
+     "text": "He tried to call a taxi. Then he tried to eat the taxi.",
+     "shot": "medium:zack",
      "act": {
-      "max": "laugh"
+      "zack": "eat"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "An old lady pinched his cheeks for eleven minutes.",
+     "shot": "wide",
+     "act": {
+      "crowd": "laugh",
+      "zack": "angry"
+     }
+    },
+    {
+     "say": "zack",
+     "text": "Waah! Mommy!",
+     "shot": "low:zack",
+     "act": {
+      "zack": "cry"
      }
     }
    ]
@@ -234,33 +206,33 @@
    "time": "abend",
    "mood": "ruhig",
    "cast": [
-    "max",
-    "zack"
+    "zack",
+    "max"
    ],
    "extras": 3,
-   "size": {
-    "zack": 0.3
+   "start": {
+    "zack": "baby"
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Everyone kept laughing at baby Zack. Everyone except me.",
-     "shot": "wide",
+     "text": "There is only one cure. You have to say good game. And mean it.",
+     "shot": "two:zack,max",
      "act": {
-      "crowd": "laugh"
+      "max": "think"
      }
     },
     {
      "say": "max",
-     "text": "Hey. Losing is okay. I lose all the time.",
-     "shot": "two:max,zack",
+     "text": "Come on, Zack. Two little words.",
+     "shot": "close:max",
      "act": {
       "max": "nod"
      }
     },
     {
      "say": "zack",
-     "text": "Really? You do?",
+     "text": "Goo... goo... good...",
      "shot": "close:zack",
      "act": {
       "zack": "think"
@@ -268,35 +240,115 @@
     },
     {
      "say": "max",
-     "text": "Yep. Rematch tomorrow?",
-     "shot": "close:max",
+     "text": "Yes! Keep going!",
+     "shot": "medium:max",
      "act": {
-      "max": "laugh"
+      "max": "cheer"
+     }
+    },
+    {
+     "say": "zack",
+     "text": "Good for nothing!",
+     "shot": "close:zack",
+     "act": {
+      "zack": "angry"
+     },
+     "then": {
+      "max": "facepalm"
+     },
+     "sfx": [
+      "error"
+     ]
+    },
+    {
+     "say": "zack",
+     "text": "Okay! Good game, Max! You were better!",
+     "shot": "low:zack",
+     "act": {
+      "zack": "cry"
+     },
+     "then": {
+      "zack": "unbaby"
+     },
+     "sfx": [
+      "magic"
+     ]
+    }
+   ]
+  },
+  {
+   "place": "court",
+   "time": "tag",
+   "mood": "froh",
+   "cast": [
+    "zack",
+    "max"
+   ],
+   "extras": 5,
+   "beats": [
+    {
+     "say": "zack",
+     "text": "New day. New game. I am totally calm.",
+     "shot": "medium:zack",
+     "act": {
+      "zack": "nod"
      }
     },
     {
      "say": "narrator",
-     "text": "Zack said yes. And this time, when he lost, he just smiled.",
+     "text": "He lost. Twenty to zero.",
      "shot": "wide",
-     "then": {
-      "zack": "grow",
-      "crowd": "cheer"
+     "act": {
+      "zack": "shock",
+      "crowd": "shock"
      },
      "sfx": [
-      "ding"
-     ],
-     "hold": 0.5
+      "bell"
+     ]
+    },
+    {
+     "say": "zack",
+     "text": "Good... game... Max.",
+     "shot": "close:zack",
+     "act": {
+      "zack": "wobble"
+     }
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
+     "text": "You did it! No diaper!",
      "shot": "medium:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "cheer"
+     },
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "narrator",
+     "text": "But the parents were watching too. And they yelled at the referee.",
+     "shot": "wide",
+     "act": {
+      "crowd": "angry"
+     },
+     "then": {
+      "crowd": "baby"
+     },
+     "sfx": [
+      "pop"
+     ]
+    },
+    {
+     "say": "max",
+     "text": "Um. Who is driving us home?",
+     "shot": "close:max",
+     "act": {
+      "max": "shock"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "HE LOST ONE GAME..."
 }

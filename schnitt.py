@@ -91,6 +91,15 @@ for j, (txt, a, b_, who) in enumerate(ws):
     t.use_outline = True; t.outline_color = (0, 0, 0, 1); t.outline_width = .09; t.use_shadow = False
     for k_, v_ in (('anchor_x', 'CENTER'), ('anchor_y', 'CENTER'), ('alignment_x', 'CENTER')):
         if hasattr(t, k_): setattr(t, k_, v_)
+if ST.get('hook'):                                       # Aufhaenger oben im Bild, solange der erste Satz laeuft
+    f1 = round(max(2.4, BE[1]['cut']) * FPS) + 1; kw = dict(name='hook', type='TEXT', channel=4, frame_start=1)
+    try: t = st.new_effect(length=f1 - 1, **kw)
+    except TypeError: t = st.new_effect(frame_end=f1, **kw)
+    h = ST['hook']; t.text = h; t.font = font; t.font_size = 92 if len(h) < 17 else 76 if len(h) < 21 else 62; t.color = (.08, .08, .1, 1); t.location = (.5, .845)
+    t.use_box = True; t.box_color = (1, .84, .12, 1); t.box_margin = .022; t.use_outline = False; t.use_shadow = False
+    if hasattr(t, 'box_roundness'): t.box_roundness = .35
+    for k_, v_ in (('anchor_x', 'CENTER'), ('anchor_y', 'CENTER'), ('alignment_x', 'CENTER')):
+        if hasattr(t, k_): setattr(t, k_, v_)
 r.image_settings.media_type = 'VIDEO'; r.image_settings.file_format = 'FFMPEG'; r.ffmpeg.format = 'MPEG4'; r.ffmpeg.codec = 'H264'; r.ffmpeg.constant_rate_factor = 'HIGH'
 r.ffmpeg.audio_codec = 'AAC'; r.ffmpeg.audio_bitrate = 192; r.use_file_extension = False; out = r.filepath = os.path.join(V, 'video.mp4'); bpy.ops.render.render(animation=True)
 mc = bpy.data.movieclips.load(out); print('VIDEO', os.path.getsize(out), mc.frame_duration, tuple(mc.size))

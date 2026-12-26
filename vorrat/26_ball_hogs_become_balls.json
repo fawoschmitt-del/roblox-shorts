@@ -1,7 +1,15 @@
 {
  "title": "Ball Hogs Turn Into Balls",
- "description": "On this court, if you never pass the ball, you turn into one. Jake never passed. Ever.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#basketball", "#shorts"],
+ "description": "Never pass the ball and you become the ball. Do you know a ball hog?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#basketball",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -23,7 +31,7 @@
     "scale": 0.75,
     "head": 1.15,
     "face": "flat",
-    "hold": "ball"
+    "hold": null
    }
   },
   "max": {
@@ -56,26 +64,45 @@
     "max"
    ],
    "extras": 4,
+   "start": {
+    "jake": "ball"
+   },
    "beats": [
     {
      "say": "max",
-     "text": "On this court, if you never pass the ball, you turn into one.",
-     "shot": "medium:max",
+     "text": "This basketball is my friend Jake.",
+     "shot": "two:jake,max",
      "act": {
       "max": "point"
      }
     },
     {
+     "say": "jake",
+     "text": "Get your fingers out of my nose!",
+     "shot": "close:jake",
+     "act": {
+      "jake": "angry"
+     }
+    },
+    {
      "say": "narrator",
-     "text": "Jake never passed. Not once. Not ever.",
+     "text": "On this court, if you never pass the ball, you become the ball.",
+     "shot": "wide",
+     "act": {
+      "crowd": "laugh"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Jake never passed. He once tackled his own team.",
      "shot": "medium:jake",
      "act": {
-      "jake": "laugh"
+      "jake": "unball cheer"
      }
     },
     {
      "say": "max",
-     "text": "Jake! I'm wide open! Pass it!",
+     "text": "Jake! I'm open! I've been open since Tuesday!",
      "shot": "close:max",
      "act": {
       "max": "wave"
@@ -83,19 +110,13 @@
     },
     {
      "say": "jake",
-     "text": "Nope! My ball! My shot!",
+     "text": "My ball! My game!",
      "shot": "close:jake",
      "act": {
-      "jake": "point"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "He missed. And then he started getting very, very round.",
-     "shot": "wide",
+      "jake": "angry"
+     },
      "then": {
-      "jake": "shrink",
-      "crowd": "shock"
+      "jake": "ball"
      },
      "sfx": [
       "boing"
@@ -112,16 +133,25 @@
     "max"
    ],
    "extras": 4,
-   "size": {
-    "jake": 0.3
+   "start": {
+    "jake": "ball"
    },
    "beats": [
     {
-     "say": "narrator",
-     "text": "Before he knew it, Jake was a bouncing basketball.",
-     "shot": "low:jake",
+     "say": "jake",
+     "text": "Why am I round? Don't you dare dribble me!",
+     "shot": "close:jake",
      "act": {
-      "jake": "jump"
+      "jake": "shock"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "We dribbled him. For twenty minutes.",
+     "shot": "wide",
+     "act": {
+      "max": "jump",
+      "crowd": "cheer"
      },
      "sfx": [
       "boing"
@@ -129,10 +159,10 @@
     },
     {
      "say": "jake",
-     "text": "Hey! Stop dribbling me!",
+     "text": "I can taste the floor! It tastes like shoes!",
      "shot": "close:jake",
      "act": {
-      "jake": "panic"
+      "jake": "cry"
      }
     },
     {
@@ -140,69 +170,84 @@
      "text": "Sorry, Jake. You're the only ball we have.",
      "shot": "close:max",
      "act": {
-      "max": "laugh"
+      "max": "nod"
      }
     },
     {
-     "say": "narrator",
-     "text": "And for the first time ever, Jake got passed. Again and again.",
-     "shot": "wide",
+     "say": "jake",
+     "text": "Then give me to somebody with clean hands!",
+     "shot": "medium:jake",
      "act": {
-      "max": "jump",
-      "crowd": "cheer"
-     },
-     "sfx": [
-      "whoosh"
-     ]
+      "jake": "angry"
+     }
     }
    ]
   },
   {
    "place": "court",
    "time": "tag",
-   "mood": "chaos",
+   "mood": "spannung",
    "cast": [
     "jake",
     "max"
    ],
    "extras": 4,
-   "size": {
-    "jake": 0.3
+   "start": {
+    "jake": "ball"
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "Jake got bounced. Jake got dunked. Jake got thrown across the whole court.",
+     "text": "Ten seconds left. We needed one point.",
      "shot": "wide",
      "act": {
-      "crowd": "cheer"
+      "crowd": "panic"
      },
      "sfx": [
-      "boing"
+      "bell"
      ]
     },
     {
-     "say": "jake",
-     "text": "Ow! Ow! Okay, I get it! I'm sorry!",
-     "shot": "low:jake",
+     "say": "max",
+     "text": "I'm passing you to Tiny Tim.",
+     "shot": "close:max",
      "act": {
-      "jake": "cry"
+      "max": "nod"
+     }
+    },
+    {
+     "say": "jake",
+     "text": "Tim? Tim is allergic to sports!",
+     "shot": "close:jake",
+     "act": {
+      "jake": "panic"
      }
     },
     {
      "say": "max",
-     "text": "Last play. We need one more point.",
-     "shot": "close:max",
+     "text": "It's called passing, Jake. You should try it.",
+     "shot": "medium:max",
      "act": {
-      "max": "think"
+      "max": "point"
+     }
+    },
+    {
+     "say": "jake",
+     "text": "Fine! Pass me! Pass me to Tim!",
+     "shot": "close:jake",
+     "act": {
+      "jake": "scared"
      }
     },
     {
      "say": "narrator",
-     "text": "So I passed Jake to the shortest kid on the team.",
-     "shot": "medium:max",
+     "text": "Tim closed his eyes. And he threw.",
+     "shot": "low:jake",
      "act": {
-      "max": "point"
+      "jake": "fly panic"
+     },
+     "then": {
+      "jake": "fly"
      },
      "sfx": [
       "whoosh"
@@ -210,38 +255,15 @@
     },
     {
      "say": "narrator",
-     "text": "The kid who had never scored a single point all year.",
+     "text": "Swish. We won. Tim fainted.",
      "shot": "wide",
      "act": {
-      "crowd": "shock"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "Swish. In.",
-     "shot": "top",
-     "then": {
-      "crowd": "cheer"
+      "crowd": "cheer",
+      "max": "cheer"
      },
      "sfx": [
       "ding"
      ]
-    },
-    {
-     "say": "jake",
-     "text": "Huh. Passing actually works.",
-     "shot": "low:jake",
-     "act": {
-      "jake": "laugh"
-     }
-    },
-    {
-     "say": "max",
-     "text": "See, Jake? The team wins when everybody plays.",
-     "shot": "close:max",
-     "act": {
-      "max": "laugh"
-     }
     }
    ]
   },
@@ -256,11 +278,11 @@
    "extras": 4,
    "beats": [
     {
-     "say": "narrator",
-     "text": "After the game, Jake finally turned back to normal.",
+     "say": "jake",
+     "text": "I'm back! I have arms! I have legs!",
      "shot": "medium:jake",
      "act": {
-      "jake": "shock"
+      "jake": "cheer"
      },
      "sfx": [
       "magic"
@@ -268,43 +290,60 @@
     },
     {
      "say": "jake",
-     "text": "Okay. Passing is way more fun when you're not the ball.",
+     "text": "And from now on, I always pass.",
      "shot": "close:jake",
      "act": {
       "jake": "nod"
      }
     },
     {
-     "say": "max",
-     "text": "So you'll pass to me next time?",
-     "shot": "close:max",
+     "say": "narrator",
+     "text": "He did. He passed the ball. He passed the salt. He even passed math.",
+     "shot": "two:jake,max",
      "act": {
-      "max": "think"
+      "jake": "nod"
      }
     },
     {
-     "say": "narrator",
-     "text": "He did. And I scored the winning shot.",
-     "shot": "wide",
+     "say": "jake",
+     "text": "Hey Max. How long have you had that ball?",
+     "shot": "close:jake",
      "act": {
-      "max": "jump",
-      "crowd": "cheer"
-     },
-     "sfx": [
-      "ding"
-     ],
-     "hold": 0.5
+      "jake": "think"
+     }
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
+     "text": "What? This is my ball.",
+     "shot": "close:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "angry"
+     }
+    },
+    {
+     "say": "jake",
+     "text": "Max. Don't say that.",
+     "shot": "close:jake",
+     "act": {
+      "jake": "shock"
+     },
+     "then": {
+      "max": "ball"
+     },
+     "sfx": [
+      "boing"
+     ]
+    },
+    {
+     "say": "max",
+     "text": "Not the nose! Please, not the nose!",
+     "shot": "close:max",
+     "act": {
+      "max": "cry"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "THIS BALL IS JAKE"
 }

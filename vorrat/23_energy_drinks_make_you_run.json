@@ -1,7 +1,14 @@
 {
  "title": "Energy Drinks Make You Run Forever",
- "description": "In this town, if you drink an energy drink, you can't stop running. Max didn't listen to his mom.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Max ignored the skull on the can. What is the worst thing you ever drank?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -43,61 +50,26 @@
      "mustache"
     ]
    }
+  },
+  "mom": {
+   "name": "Mom",
+   "voice": "af_heart",
+   "speed": 1.1,
+   "look": {
+    "skin": "light",
+    "shirt": "green",
+    "pants": "navy",
+    "shoes": "brown",
+    "hair": "brown",
+    "style": "bun",
+    "scale": 1.0,
+    "extras": [
+     "apron"
+    ]
+   }
   }
  },
  "scenes": [
-  {
-   "place": "kueche",
-   "time": "tag",
-   "mood": "frech",
-   "cast": [
-    "max"
-   ],
-   "extras": 0,
-   "beats": [
-    {
-     "say": "max",
-     "text": "In this town, if you drink an energy drink, you can't stop running.",
-     "shot": "medium:max",
-     "act": {
-      "max": "point"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Mom said no energy drinks. But Mom's not here.",
-     "shot": "close:max",
-     "act": {
-      "max": "laugh"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "So I drank the whole can in one giant sip.",
-     "shot": "medium:max",
-     "act": {
-      "max": "eat"
-     },
-     "sfx": [
-      "pop"
-     ]
-    },
-    {
-     "say": "max",
-     "text": "Whoa. I feel... fast.",
-     "shot": "close:max",
-     "act": {
-      "max": "shock"
-     },
-     "then": {
-      "max": "run"
-     },
-     "sfx": [
-      "whoosh"
-     ]
-    }
-   ]
-  },
   {
    "place": "strasse",
    "time": "tag",
@@ -105,46 +77,52 @@
    "cast": [
     "max"
    ],
-   "extras": 6,
+   "extras": 5,
    "beats": [
     {
+     "say": "max",
+     "text": "I drank one can! I can't stop running!",
+     "shot": "medium:max",
+     "act": {
+      "max": "run panic"
+     }
+    },
+    {
      "say": "narrator",
-     "text": "I ran out the door. And I didn't stop.",
+     "text": "In this town, energy drinks make your legs go crazy. For a whole day.",
      "shot": "wide",
      "act": {
       "max": "run",
       "crowd": "shock"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Help! My legs won't listen to me!",
-     "shot": "close:max",
-     "act": {
-      "max": "panic"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I ran through the market, the school, and a stranger's birthday party.",
-     "shot": "wide",
-     "act": {
-      "crowd": "panic"
-     },
-     "sfx": [
-      "crash"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "I even ran past my mom. Twice.",
-     "shot": "top",
-     "act": {
-      "max": "run"
      },
      "sfx": [
       "whoosh"
      ]
+    },
+    {
+     "say": "narrator",
+     "text": "Mom warned me. The can warned me. The can had a skull on it.",
+     "shot": "close:max",
+     "act": {
+      "max": "run"
+     }
+    },
+    {
+     "say": "max",
+     "text": "I thought it was a pirate drink!",
+     "shot": "close:max",
+     "act": {
+      "max": "run cry"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "I ran past my school. I waved. Then I ran past it again.",
+     "shot": "wide",
+     "act": {
+      "max": "run",
+      "crowd": "wave"
+     }
     }
    ]
   },
@@ -159,73 +137,112 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "I ran through the park. Seventeen times.",
-     "shot": "wide",
-     "act": {
-      "max": "run"
-     },
-     "sfx": [
-      "whoosh"
-     ]
-    },
-    {
-     "say": "max",
-     "text": "Somebody stop me! I'm getting dizzy!",
-     "shot": "close:max",
-     "act": {
-      "max": "panic"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "A dog chased me. Then the dog gave up.",
-     "shot": "wide",
-     "act": {
-      "crowd": "laugh"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "A pigeon tried to race me. The pigeon lost.",
-     "shot": "top",
-     "act": {
-      "max": "run"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "My mom drove next to me with the car window open, yelling my name.",
+     "text": "I ran around the park forty times. The ducks started clapping.",
      "shot": "medium:max",
      "act": {
       "max": "run"
      }
     },
     {
+     "say": "narrator",
+     "text": "A dog chased me. After ten minutes, the dog took a taxi.",
+     "shot": "wide",
+     "act": {
+      "max": "run",
+      "crowd": "laugh"
+     }
+    },
+    {
      "say": "max",
-     "text": "I'm never drinking that stuff again! Never!",
+     "text": "Can somebody please hold my legs?",
      "shot": "close:max",
      "act": {
-      "max": "cry"
+      "max": "run panic"
      }
     },
     {
      "say": "narrator",
-     "text": "But my legs had other plans.",
+     "text": "I ran through a birthday party. Twice. I got cake both times.",
      "shot": "wide",
      "act": {
-      "max": "run"
+      "max": "run",
+      "crowd": "panic"
      },
      "sfx": [
-      "whoosh"
+      "crash"
      ]
     },
     {
      "say": "max",
-     "text": "Mom! Make it stop! I want my legs back!",
+     "text": "It was really good cake.",
      "shot": "close:max",
      "act": {
-      "max": "panic"
+      "max": "run eat"
      }
+    }
+   ]
+  },
+  {
+   "place": "strasse",
+   "time": "tag",
+   "mood": "spannung",
+   "cast": [
+    "max",
+    "mom"
+   ],
+   "extras": 4,
+   "beats": [
+    {
+     "say": "mom",
+     "text": "Max! Get in the car right now!",
+     "shot": "medium:mom",
+     "act": {
+      "mom": "run"
+     }
+    },
+    {
+     "say": "max",
+     "text": "I can't, Mom! I'm faster than the car!",
+     "shot": "close:max",
+     "act": {
+      "max": "run panic"
+     }
+    },
+    {
+     "say": "mom",
+     "text": "What did you drink?",
+     "shot": "close:mom",
+     "act": {
+      "mom": "run angry"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Water?",
+     "shot": "close:max",
+     "act": {
+      "max": "run scared"
+     }
+    },
+    {
+     "say": "mom",
+     "text": "Water doesn't make you glow, Max!",
+     "shot": "close:mom",
+     "act": {
+      "mom": "point"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "She tried to catch me with a fishing net. She caught the mailman.",
+     "shot": "wide",
+     "act": {
+      "mom": "slip",
+      "crowd": "laugh"
+     },
+     "sfx": [
+      "crash"
+     ]
     }
    ]
   },
@@ -241,15 +258,19 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "Finally I ran onto the school track. Twenty laps in a row.",
+     "text": "Then I ran onto the school track.",
      "shot": "wide",
      "act": {
-      "max": "run"
-     }
+      "max": "run",
+      "coach": "shock"
+     },
+     "sfx": [
+      "whoosh"
+     ]
     },
     {
      "say": "coach",
-     "text": "Kid! You just broke the school record!",
+     "text": "Kid! You just broke the world record! Eleven times!",
      "shot": "close:coach",
      "act": {
       "coach": "shock"
@@ -257,15 +278,15 @@
     },
     {
      "say": "max",
-     "text": "Cool! Can somebody please stop me?",
+     "text": "Cool! Where are the brakes?",
      "shot": "close:max",
      "act": {
-      "max": "panic"
+      "max": "run panic"
      }
     },
     {
      "say": "coach",
-     "text": "Welcome to the team, son!",
+     "text": "Welcome to the team! The big race starts now!",
      "shot": "medium:coach",
      "act": {
       "coach": "cheer"
@@ -273,26 +294,36 @@
     },
     {
      "say": "narrator",
-     "text": "So I made the track team. But now I only drink water.",
-     "shot": "wide",
+     "text": "And that was the exact moment my legs ran out of power.",
+     "shot": "medium:max",
      "act": {
-      "crowd": "cheer"
+      "max": "wobble"
+     }
+    },
+    {
+     "say": "coach",
+     "text": "Ready? Set? Go!",
+     "shot": "two:max,coach",
+     "act": {
+      "coach": "point"
+     },
+     "then": {
+      "max": "sleep"
      },
      "sfx": [
-      "ding"
-     ],
-     "hold": 0.5
+      "bell"
+     ]
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
+     "text": "I came in last. The dog came in first.",
+     "shot": "close:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "snore"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "I CAN'T STOP RUNNING"
 }

@@ -1,7 +1,14 @@
 {
  "title": "Too Loud? You Get Muted",
- "description": "In this school, if you're too loud, you get muted. Just like in a video game. Max is VERY loud.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Too loud? You get muted. How long would you last in this school?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -76,37 +83,13 @@
    "beats": [
     {
      "say": "max",
-     "text": "In this school, if you're too loud, you get muted. Just like in a video game.",
-     "shot": "medium:max",
-     "act": {
-      "max": "point"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Hey everybody! Guess what I had for breakfast!",
+     "text": "Guess what I had for breakfast!",
      "shot": "close:max",
      "act": {
       "max": "cheer"
-     }
-    },
-    {
-     "say": "teacher",
-     "text": "Max. Inside voice, please.",
-     "shot": "medium:teacher",
-     "act": {
-      "teacher": "point"
-     }
-    },
-    {
-     "say": "max",
-     "text": "This is my inside voice!",
-     "shot": "close:max",
-     "act": {
-      "max": "talk"
      },
      "then": {
-      "max": "shock"
+      "max": "mute"
      },
      "sfx": [
       "error"
@@ -114,11 +97,35 @@
     },
     {
      "say": "narrator",
-     "text": "And just like that, I was muted.",
-     "shot": "medium:max",
+     "text": "In this school, if you're too loud, you get muted. Like in a video game.",
+     "shot": "wide",
      "act": {
       "max": "panic",
       "crowd": "laugh"
+     }
+    },
+    {
+     "say": "teacher",
+     "text": "Ah. Finally. Peace.",
+     "shot": "close:teacher",
+     "act": {
+      "teacher": "laugh"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "It was waffles. And now nobody will ever know.",
+     "shot": "close:max",
+     "act": {
+      "max": "cry"
+     }
+    },
+    {
+     "say": "teacher",
+     "text": "You get your voice back when you learn to whisper.",
+     "shot": "medium:teacher",
+     "act": {
+      "teacher": "point"
      }
     }
    ]
@@ -131,10 +138,46 @@
     "max"
    ],
    "extras": 5,
+   "start": {
+    "max": "mute"
+   },
    "beats": [
     {
      "say": "narrator",
-     "text": "I tried everything to get my voice back.",
+     "text": "I tried everything. I jumped. I clapped. I did a whole dance about waffles.",
+     "shot": "medium:max",
+     "act": {
+      "max": "dance"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "My friends just gave me a thumbs up.",
+     "shot": "wide",
+     "act": {
+      "crowd": "nod",
+      "max": "dance"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "At lunch, I pointed at the pizza. They gave me a salad.",
+     "shot": "close:max",
+     "act": {
+      "max": "point"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "A salad. I have never needed my voice more.",
+     "shot": "low:max",
+     "act": {
+      "max": "cry"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "But then I noticed something weird. Other people talk too.",
      "shot": "medium:max",
      "act": {
       "max": "think"
@@ -142,56 +185,11 @@
     },
     {
      "say": "narrator",
-     "text": "I jumped. I clapped. I drew a giant sign that said, I'm sorry.",
+     "text": "And some of them are actually interesting. Eva can juggle eleven eggs!",
      "shot": "wide",
      "act": {
-      "max": "jump"
-     },
-     "sfx": [
-      "boing"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "My friends just gave me a thumbs up.",
-     "shot": "wide",
-     "act": {
-      "crowd": "laugh"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "At lunch, I tried to order pizza. I got a salad.",
-     "shot": "close:max",
-     "act": {
+      "crowd": "talk",
       "max": "shock"
-     },
-     "sfx": [
-      "error"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "Being muted was the worst.",
-     "shot": "top",
-     "act": {
-      "max": "sad"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "But for the first time ever, I started listening to other people.",
-     "shot": "medium:max",
-     "act": {
-      "max": "nod"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "And honestly? People had a lot of interesting things to say.",
-     "shot": "wide",
-     "act": {
-      "crowd": "talk"
      }
     }
    ]
@@ -205,44 +203,70 @@
     "eva"
    ],
    "extras": 4,
+   "start": {
+    "max": "mute"
+   },
    "beats": [
     {
      "say": "narrator",
-     "text": "I yelled. I screamed. Not a single sound came out.",
-     "shot": "close:max",
+     "text": "Then came the big game. Eva had the ball.",
+     "shot": "medium:eva",
      "act": {
-      "max": "angry"
+      "eva": "jump"
      }
     },
     {
      "say": "narrator",
-     "text": "Then at the big game, my best friend Eva got the ball.",
+     "text": "And five giant kids were coming right behind her.",
      "shot": "wide",
      "act": {
-      "eva": "run",
-      "crowd": "cheer"
-     }
+      "crowd": "cheer",
+      "eva": "idle",
+      "max": "shock"
+     },
+     "sfx": [
+      "creak"
+     ]
     },
     {
      "say": "narrator",
-     "text": "She didn't see the other team coming. I had to warn her. But I couldn't shout.",
-     "shot": "medium:max",
+     "text": "I wanted to scream. But I was still muted.",
+     "shot": "close:max",
      "act": {
       "max": "panic"
      }
     },
     {
-     "say": "max",
-     "text": "Eva... behind you.",
+     "say": "narrator",
+     "text": "So I did something I had never done before.",
      "shot": "close:max",
      "act": {
-      "max": "talk"
+      "max": "think"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Eva. Behind you.",
+     "shot": "close:max",
+     "act": {
+      "max": "nod"
      },
      "then": {
+      "max": "unmute"
+     },
+     "sfx": [
+      "magic"
+     ]
+    },
+    {
+     "say": "eva",
+     "text": "Whoa! Thanks, Max!",
+     "shot": "medium:eva",
+     "act": {
       "eva": "jump"
      },
      "sfx": [
-      "whoosh"
+      "ding"
      ]
     }
    ]
@@ -253,25 +277,48 @@
    "mood": "froh",
    "cast": [
     "max",
-    "eva"
+    "eva",
+    "teacher"
    ],
    "extras": 4,
    "beats": [
     {
      "say": "narrator",
-     "text": "And she heard him. She dodged and scored.",
+     "text": "She jumped. She scored. We won.",
      "shot": "wide",
      "act": {
-      "eva": "jump",
-      "crowd": "cheer"
-     },
-     "sfx": [
-      "ding"
-     ]
+      "crowd": "cheer",
+      "eva": "cheer",
+      "max": "cheer"
+     }
     },
     {
      "say": "eva",
-     "text": "How did I hear you over all that noise?",
+     "text": "That was the quietest thing you ever said.",
+     "shot": "close:eva",
+     "act": {
+      "eva": "laugh"
+     }
+    },
+    {
+     "say": "teacher",
+     "text": "I am so proud. You finally learned it.",
+     "shot": "close:teacher",
+     "act": {
+      "teacher": "nod"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Yes. From now on, only my inside voice.",
+     "shot": "close:max",
+     "act": {
+      "max": "nod"
+     }
+    },
+    {
+     "say": "eva",
+     "text": "So, what did you have for breakfast?",
      "shot": "close:eva",
      "act": {
       "eva": "think"
@@ -279,31 +326,28 @@
     },
     {
      "say": "max",
-     "text": "Turns out quiet works better.",
-     "shot": "close:max",
-     "act": {
-      "max": "laugh"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I got unmuted that night. But I kept my inside voice. Mostly.",
-     "shot": "wide",
-     "act": {
-      "crowd": "laugh"
-     },
-     "hold": 0.5
-    },
-    {
-     "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
+     "text": "Waffles! I had waffles! With syrup!",
      "shot": "medium:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "cheer jump"
+     },
+     "then": {
+      "max": "mute"
+     },
+     "sfx": [
+      "error"
+     ]
+    },
+    {
+     "say": "teacher",
+     "text": "Every single time.",
+     "shot": "close:teacher",
+     "act": {
+      "teacher": "facepalm"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "TOO LOUD = MUTED"
 }

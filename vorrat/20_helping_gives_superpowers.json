@@ -1,7 +1,14 @@
 {
  "title": "Helping Gives You Superpowers",
- "description": "In this city, every time you help someone, you get a superpower. Max was the smallest kid in town.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Every good deed gives you a random superpower. Which one do you hope for?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -73,130 +80,121 @@
     "grandpa"
    ],
    "extras": 4,
-   "beats": [
-    {
-     "say": "max",
-     "text": "In this city, every time you help someone, you get a superpower for one day.",
-     "shot": "medium:max",
-     "act": {
-      "max": "point"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I was the smallest kid in town. Nobody ever noticed me.",
-     "shot": "medium:max",
-     "act": {
-      "max": "sad"
-     }
-    },
-    {
-     "say": "grandpa",
-     "text": "Oh no! My groceries!",
-     "shot": "close:grandpa",
-     "act": {
-      "grandpa": "panic"
-     },
-     "sfx": [
-      "drop"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "Everyone just walked past. But I stopped to help.",
-     "shot": "two:max,grandpa",
-     "act": {
-      "max": "nod"
-     }
-    },
-    {
-     "say": "grandpa",
-     "text": "Thank you, young man!",
-     "shot": "close:grandpa",
-     "act": {
-      "grandpa": "wave"
-     },
-     "then": {
-      "max": "grow"
-     },
-     "sfx": [
-      "magic"
-     ]
-    }
-   ]
-  },
-  {
-   "place": "strasse",
-   "time": "tag",
-   "mood": "froh",
-   "cast": [
-    "max"
-   ],
-   "extras": 5,
-   "size": {
-    "max": 0.8
+   "start": {
+    "max": "fly"
    },
    "beats": [
     {
-     "say": "narrator",
-     "text": "I tested my new powers all morning.",
-     "shot": "wide",
+     "say": "max",
+     "text": "I helped one grandpa. Now I can fly!",
+     "shot": "low:max",
      "act": {
-      "max": "jump"
-     },
-     "sfx": [
-      "boing"
-     ]
+      "max": "flap"
+     }
     },
     {
      "say": "narrator",
-     "text": "I lifted a car. I jumped over a house. I even opened a pickle jar.",
+     "text": "In this city, helping someone gives you a superpower. For exactly one day.",
+     "shot": "wide",
+     "act": {
+      "max": "flap",
+      "crowd": "look_up"
+     }
+    },
+    {
+     "say": "grandpa",
+     "text": "You only carried my melon, kid.",
+     "shot": "close:grandpa",
+     "act": {
+      "grandpa": "look_up"
+     }
+    },
+    {
+     "say": "max",
+     "text": "And now I'm basically a bird!",
      "shot": "low:max",
      "act": {
       "max": "cheer"
      }
     },
     {
-     "say": "max",
-     "text": "This is amazing! I should help people way more often!",
-     "shot": "close:max",
+     "say": "narrator",
+     "text": "There is just one catch. You can't pick the power.",
+     "shot": "medium:max",
      "act": {
-      "max": "laugh"
+      "max": "land shock"
      }
+    }
+   ]
+  },
+  {
+   "place": "strasse",
+   "time": "tag",
+   "mood": "chaos",
+   "cast": [
+    "max"
+   ],
+   "extras": 5,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "I helped a cat out of a tree. I got super strength.",
+     "shot": "low:max",
+     "act": {
+      "max": "cheer"
+     },
+     "sfx": [
+      "hit"
+     ]
     },
     {
      "say": "narrator",
-     "text": "So I did. I helped a cat down from a tree.",
+     "text": "I opened a pickle jar. The jar is gone now. So is the kitchen.",
      "shot": "medium:max",
      "act": {
-      "max": "nod"
+      "max": "shock"
+     },
+     "sfx": [
+      "glass"
+     ]
+    },
+    {
+     "say": "narrator",
+     "text": "I helped a lady cross the street. Now I can smell colors.",
+     "shot": "medium:max",
+     "act": {
+      "max": "think"
      },
      "sfx": [
       "magic"
      ]
     },
     {
+     "say": "max",
+     "text": "Purple smells like feet.",
+     "shot": "close:max",
+     "act": {
+      "max": "sad"
+     }
+    },
+    {
      "say": "narrator",
-     "text": "I carried an old lady's bags. And with every good deed, I got stronger.",
+     "text": "I picked up some trash. Now I can talk to pigeons.",
      "shot": "wide",
      "act": {
-      "crowd": "cheer"
-     }
+      "max": "wave",
+      "crowd": "laugh"
+     },
+     "sfx": [
+      "magic"
+     ]
     },
     {
      "say": "max",
-     "text": "Who else needs help today?",
+     "text": "They only talk about bread.",
      "shot": "close:max",
      "act": {
-      "max": "wave"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "By lunchtime, I was the most famous kid in the whole city.",
-     "shot": "wide",
-     "act": {
-      "crowd": "cheer"
+      "max": "facepalm"
      }
     }
    ]
@@ -206,26 +204,15 @@
    "time": "tag",
    "mood": "spannung",
    "cast": [
-    "max",
-    "brad"
+    "brad",
+    "max"
    ],
    "extras": 5,
-   "size": {
-    "max": 0.8
-   },
    "beats": [
     {
-     "say": "narrator",
-     "text": "But not everybody was happy about that. Especially not Brad.",
-     "shot": "low:max",
-     "act": {
-      "max": "cheer"
-     }
-    },
-    {
      "say": "brad",
-     "text": "Ha! Little Max thinks he's a hero now?",
-     "shot": "close:brad",
+     "text": "Look! Little Max thinks he's a hero!",
+     "shot": "medium:brad",
      "act": {
       "brad": "laugh"
      }
@@ -235,19 +222,48 @@
      "text": "Then a giant truck rolled down the hill. Straight at Brad.",
      "shot": "wide",
      "act": {
-      "crowd": "panic"
+      "crowd": "panic",
+      "brad": "shock"
      },
      "sfx": [
-      "crash"
+      "creak"
      ]
     },
     {
      "say": "brad",
-     "text": "Help! Somebody help me!",
+     "text": "Help! Not you! Okay, you!",
      "shot": "close:brad",
      "act": {
-      "brad": "scared"
+      "brad": "panic"
      }
+    },
+    {
+     "say": "narrator",
+     "text": "I had one second to pick a power. My brain picked the pigeons.",
+     "shot": "close:max",
+     "act": {
+      "max": "panic"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Pigeons! Attack!",
+     "shot": "medium:max",
+     "act": {
+      "max": "point"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Four hundred pigeons stopped that truck.",
+     "shot": "wide",
+     "act": {
+      "crowd": "cheer",
+      "max": "cheer"
+     },
+     "sfx": [
+      "crash"
+     ]
     }
    ]
   },
@@ -256,28 +272,60 @@
    "time": "abend",
    "mood": "froh",
    "cast": [
-    "max",
-    "brad"
+    "brad",
+    "max"
    ],
    "extras": 5,
-   "size": {
-    "max": 0.8
-   },
    "beats": [
     {
-     "say": "narrator",
-     "text": "I jumped in front and stopped the truck with one hand.",
-     "shot": "low:max",
+     "say": "brad",
+     "text": "You saved me. Even though I laughed at you.",
+     "shot": "close:brad",
      "act": {
-      "max": "jump"
+      "brad": "nod"
+     }
+    },
+    {
+     "say": "max",
+     "text": "That's what heroes do. Also, you owe them bread.",
+     "shot": "close:max",
+     "act": {
+      "max": "nod"
+     }
+    },
+    {
+     "say": "brad",
+     "text": "Can I be a hero too?",
+     "shot": "medium:brad",
+     "act": {
+      "brad": "think"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "So Brad held a door open. For one person.",
+     "shot": "two:brad,max",
+     "act": {
+      "brad": "wave"
+     }
+    },
+    {
+     "say": "brad",
+     "text": "I can feel it! I'm getting my power!",
+     "shot": "low:brad",
+     "act": {
+      "brad": "cheer"
+     },
+     "then": {
+      "brad": "ball"
      },
      "sfx": [
-      "hit"
+      "magic"
      ]
     },
     {
      "say": "brad",
-     "text": "You saved me? Even after I laughed at you?",
+     "text": "Why am I round?",
      "shot": "close:brad",
      "act": {
       "brad": "shock"
@@ -285,38 +333,14 @@
     },
     {
      "say": "max",
-     "text": "That's what helping is for.",
+     "text": "I told you. You can't pick.",
      "shot": "close:max",
      "act": {
-      "max": "nod"
-     },
-     "then": {
-      "crowd": "cheer"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "And for saving Brad, I got another superpower. Flying.",
-     "shot": "wide",
-     "act": {
-      "max": "jump",
-      "crowd": "cheer"
-     },
-     "sfx": [
-      "whoosh"
-     ],
-     "hold": 0.5
-    },
-    {
-     "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
-     "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "laugh"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "I HELPED ONE GRANDPA"
 }

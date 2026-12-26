@@ -9,6 +9,7 @@ Szene-Felder: `size` überschreibt Größen in dieser Szene (`{"chad": 0.35, "cr
   "id": "2026-12-14_kurzname",
   "title": "Every Lie Makes You Taller",
   "description": "Kurze Beschreibung fürs Hochladen.",
+  "hook": "HE LIED ONCE",
   "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
   "narrator": {"voice": "am_puck", "speed": 1.15},
   "cast": {
@@ -66,9 +67,25 @@ Kinder: Frauenstimme mit `"pitch": 1.15`–`1.25` (höher und schneller).
 ## Feste Hauptperson (Pflicht)
 Hauptperson ist immer **Max** (Profilbild-Figur): Schlüssel `max`, Aussehen genau wie in den Dateien in `vorrat/` (gelb, grüner Hoodie, braune Stachelhaare; nur `hold` darf wechseln).
 `"narrator": {"voice": "am_puck", "speed": 1.15, "held": "max"}`: Max und der Erzähler haben dieselbe Stimme. Auf GitHub spricht ihn Chatterbox (`cloud/max_stimme.py`, höher und ruhiger gemacht, jeder Satz mit Whisper geprüft); `am_puck` ist nur der Ersatz, falls das nicht klappt. Andere Figuren: Kokoro. Der Erzähler ist Max, also Ich-Form. Max ist in jeder Szene dabei.
-Erster und letzter Satz: `"say": "max"`, direkt in die Kamera. Keine andere Figur heißt Max, hat grünen Hoodie mit braunen Stachelhaaren oder die Stimme `am_puck`.
+Erster Satz: `"say": "max"` (oder `narrator`, falls Max gerade stumm oder eingefroren ist). Keine andere Figur heißt Max, hat grünen Hoodie mit braunen Stachelhaaren oder die Stimme `am_puck`.
 
-## Gute Geschichten (Stil wie @Gneef)
-- Erster Satz = Haken mit einer verrückten Regel/Welt („In this town, every lie makes you taller“).
-- Kleiner Held, Problem, Wendung, Held gewinnt durch genau seine Schwäche, kurzer witziger oder rührender Schluss.
-- 18–26 Beats, Sätze kurz. Ziel: über 1 Minute (TikTok zahlt nur ab 1 Minute), also 180–220 Wörter in 4 Szenen. Figuren sprechen 3–6 Mal. Jeden Tag andere Regel, andere Orte, andere Figuren.
+## Aufhänger und Startzustand
+- **hook** (Pflicht, höchstens 26 Zeichen): steht oben im gelben Kasten, solange der erste Satz läuft, z. B. `"THIS BALL IS JAKE"`.
+- **start** an der Szene: Zustand schon ab dem ersten Bild, z. B. `"start": {"jake": "ball"}` oder `"start": {"max": "fly", "crowd": "sleep"}`.
+- **size** ist die Größe zu Beginn der Szene.
+
+## Sichtbare Gags (engine/effekte.py)
+Nicht nur erzählen, sondern ZEIGEN. Alle bleiben bis Szenenende oder bis zur Gegenaktion:
+`fly`/`land` (schwebt, jedes `fly` etwa 1 m höher), `sleep`/`wake` (kippt um, Zzz, Schnarchblase), `freeze`/`melt` (Eisblock), `ball`/`unball` (Basketball mit Gesicht),
+`baby`/`unbaby` (klein, Schnuller, Lätzchen, Windel), `old`/`young` (Bart, graue Haare, Stock), `mute`/`unmute` (Stumm-Zeichen und Klebeband), `ghost`/`unghost` (nur noch die Schuhe sichtbar), `confetti` (platzt in Konfetti, `show` holt zurück).
+Kurz: `slip` (rutscht aus, Sterne), `snore`, `wobble`, `flap` (rudert mit den Armen), `facepalm`. Mehrere zugleich: `"max": "run panic"`.
+Automatisch: Schweißtropfen bei `panic`/`scared`, Dampf bei `angry`, Tränen bei `cry`/`laugh`, Ausrufezeichen bei `shock`, Wackelkamera bei `crash`/`hit`.
+
+## Gute Geschichten
+- **Erstes Bild = der Gag läuft schon.** Erster Satz höchstens 12 Wörter und von Max, z. B. „This basketball is my friend Jake.“ Die Regel kommt erst im zweiten Satz.
+- Danach alle 2 Sätze ein Witz: Übertreibung mit genauer Zahl („eleven minutes“), trockene Antwort, falsche Logik. Die Figur meint alles ernst.
+- Dreimal steigern, jede Szene muss verrückter sein als die davor.
+- **Letzter Satz = Pointe**, die der Titel nicht verrät: Die Regel trifft jemand Unerwarteten, oder ein früherer Witz kommt zurück. Keine Moral, kein „Would you survive ...“. Die Frage an die Zuschauer steht in `description`.
+- Nicht immer größer/kleiner. Ein Effekt soll frühestens nach 5 Videos wiederkommen.
+- 23–27 Beats, 165–230 Wörter, 4 Szenen, höchstens 22 Wörter pro Satz. `stimmen.py` verlängert die Pausen, falls das Video unter 64 Sekunden bleibt, und bricht unter 61 Sekunden ab.
+- `python cloud/pruefen.py` muss bei jeder Datei OK zeigen.

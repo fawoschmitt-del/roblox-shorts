@@ -1,7 +1,14 @@
 {
  "title": "Having A Crush Makes You Float",
- "description": "In this school, when you have a crush, you float off the ground. Max could not stop floating.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Everybody can see when you have a crush. But nobody guessed this one.",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -49,59 +56,69 @@
   {
    "place": "klasse",
    "time": "tag",
-   "mood": "froh",
+   "mood": "frech",
    "cast": [
     "max",
     "zoe"
    ],
    "extras": 5,
+   "start": {
+    "max": "fly"
+   },
    "beats": [
     {
      "say": "max",
-     "text": "In this school, when you have a crush on someone, you float off the ground.",
-     "shot": "medium:max",
+     "text": "I don't have a crush! I just float sometimes!",
+     "shot": "low:max",
      "act": {
-      "max": "point"
+      "max": "flap"
      }
     },
     {
      "say": "narrator",
-     "text": "I had a secret crush on Zoe. Very secret.",
-     "shot": "two:max,zoe",
+     "text": "In this school, if you have a crush, you float. And everybody can see it.",
+     "shot": "wide",
      "act": {
-      "max": "think"
+      "max": "flap",
+      "crowd": "laugh"
      }
     },
     {
      "say": "zoe",
-     "text": "Hey Max. Can I borrow a pencil?",
+     "text": "Max has a crush! Who is it?",
      "shot": "close:zoe",
      "act": {
-      "zoe": "wave"
+      "zoe": "laugh"
      }
     },
     {
      "say": "max",
-     "text": "S-sure! Here! Take ten!",
-     "shot": "close:max",
+     "text": "Nobody!",
+     "shot": "low:max",
      "act": {
-      "max": "talk"
+      "max": "panic"
      },
      "then": {
-      "max": "jump",
-      "crowd": "shock"
+      "max": "fly"
      },
      "sfx": [
       "boing"
      ]
     },
     {
-     "say": "narrator",
-     "text": "And I floated right up to the ceiling.",
+     "say": "zoe",
+     "text": "Is it me?",
+     "shot": "medium:zoe",
+     "act": {
+      "zoe": "think"
+     }
+    },
+    {
+     "say": "max",
+     "text": "No offense, Zoe. It's not you.",
      "shot": "low:max",
      "act": {
-      "max": "panic",
-      "crowd": "laugh"
+      "max": "shake"
      }
     }
    ]
@@ -118,7 +135,7 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "I tried to stay on the ground. I really did.",
+     "text": "I tried to stay down. I filled my pockets with rocks. I wore two backpacks.",
      "shot": "medium:max",
      "act": {
       "max": "think"
@@ -126,70 +143,43 @@
     },
     {
      "say": "narrator",
-     "text": "I filled my pockets with rocks. I wore really heavy boots.",
+     "text": "It didn't help. I floated over a bus. The driver waved.",
      "shot": "low:max",
      "act": {
-      "max": "walk"
-     }
-    },
-    {
-     "say": "zoe",
-     "text": "Hi, Max!",
-     "shot": "close:zoe",
-     "act": {
-      "zoe": "wave"
+      "max": "fly flap"
      },
      "then": {
-      "max": "jump"
-     },
-     "sfx": [
-      "boing"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "It didn't help. I floated over two cars and a bus.",
-     "shot": "wide",
-     "act": {
-      "crowd": "laugh"
+      "max": "fly"
      },
      "sfx": [
       "whoosh"
      ]
     },
     {
-     "say": "max",
-     "text": "Why does this happen every time she says hi?",
-     "shot": "close:max",
+     "say": "zoe",
+     "text": "Is it Lucy? Is it Emma? Is it the bus driver?",
+     "shot": "medium:zoe",
      "act": {
-      "max": "panic"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "Everybody knew why. Everybody except me.",
-     "shot": "top",
-     "act": {
-      "crowd": "laugh"
+      "zoe": "look_up"
      }
     },
     {
      "say": "max",
-     "text": "Maybe if I stop looking at her, I'll come back down.",
-     "shot": "close:max",
+     "text": "Stop guessing!",
+     "shot": "low:max",
      "act": {
-      "max": "think"
+      "max": "angry"
      }
     },
     {
      "say": "narrator",
-     "text": "I closed my eyes. And floated straight into a tree.",
-     "shot": "wide",
+     "text": "A bird sat down on my head. It laid an egg.",
+     "shot": "low:max",
      "act": {
-      "max": "jump"
+      "max": "sad"
      },
      "sfx": [
-      "crash"
+      "pop"
      ]
     }
    ]
@@ -197,117 +187,161 @@
   {
    "place": "flur",
    "time": "tag",
-   "mood": "chaos",
+   "mood": "spannung",
    "cast": [
     "max",
     "zoe"
    ],
-   "extras": 5,
+   "extras": 4,
+   "start": {
+    "max": "fly"
+   },
    "beats": [
     {
      "say": "narrator",
-     "text": "Every time Zoe smiled, I floated even higher.",
-     "shot": "medium:max",
-     "act": {
-      "max": "jump"
-     },
-     "sfx": [
-      "boing"
-     ]
-    },
-    {
-     "say": "narrator",
-     "text": "I floated out of class, down the hall, and over the lunch line.",
+     "text": "It happened every day. Always at twelve o'clock.",
      "shot": "wide",
      "act": {
-      "crowd": "laugh"
+      "max": "flap"
      }
     },
     {
      "say": "zoe",
-     "text": "Max? Why do you keep floating away from me?",
+     "text": "Twelve o'clock? That's lunch time.",
      "shot": "close:zoe",
      "act": {
       "zoe": "think"
      }
     },
     {
-     "say": "max",
-     "text": "Because... I really, really like you!",
-     "shot": "close:max",
+     "say": "zoe",
+     "text": "And you always float toward the cafeteria.",
+     "shot": "medium:zoe",
      "act": {
-      "max": "talk"
-     },
-     "then": {
-      "zoe": "shock"
+      "zoe": "point"
      }
+    },
+    {
+     "say": "max",
+     "text": "Zoe! Don't open that door!",
+     "shot": "low:max",
+     "act": {
+      "max": "panic"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "She opened the door.",
+     "shot": "wide",
+     "act": {
+      "max": "panic",
+      "zoe": "walk"
+     },
+     "sfx": [
+      "door"
+     ]
     }
    ]
   },
   {
-   "place": "park",
-   "time": "abend",
+   "place": "flur",
+   "time": "tag",
    "mood": "froh",
    "cast": [
     "max",
     "zoe"
    ],
-   "extras": 3,
+   "extras": 4,
+   "start": {
+    "max": "fly"
+   },
+   "props": [
+    "pizza"
+   ],
    "beats": [
     {
      "say": "narrator",
-     "text": "There was a long, awkward silence.",
-     "shot": "two:max,zoe",
-     "act": {
-      "zoe": "think"
-     },
-     "hold": 0.5
-    },
-    {
-     "say": "zoe",
-     "text": "Good. Because I like you too.",
-     "shot": "close:zoe",
-     "act": {
-      "zoe": "laugh"
-     },
-     "then": {
-      "zoe": "jump"
-     },
+     "text": "And there it was. Golden. Round. Beautiful. With extra cheese.",
+     "shot": "see:pizza",
      "sfx": [
       "magic"
      ]
     },
     {
-     "say": "narrator",
-     "text": "Now we both float to school. Together.",
-     "shot": "wide",
+     "say": "zoe",
+     "text": "You have a crush on the pizza?",
+     "shot": "close:zoe",
      "act": {
-      "max": "jump",
-      "zoe": "jump"
+      "zoe": "shock"
+     }
+    },
+    {
+     "say": "max",
+     "text": "She understands me!",
+     "shot": "low:max",
+     "act": {
+      "max": "cry"
+     }
+    },
+    {
+     "say": "zoe",
+     "text": "Max. Just eat it.",
+     "shot": "medium:zoe",
+     "act": {
+      "zoe": "facepalm"
      }
     },
     {
      "say": "narrator",
-     "text": "The teacher had to buy a really, really tall ladder.",
-     "shot": "top",
+     "text": "I took one bite. And I floated back down.",
+     "shot": "medium:max",
      "act": {
-      "crowd": "laugh"
+      "max": "land eat"
      },
      "sfx": [
       "ding"
-     ],
-     "hold": 0.5
+     ]
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
+     "text": "I'm free! I'm finally free!",
+     "shot": "close:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "cheer"
+     }
+    },
+    {
+     "say": "zoe",
+     "text": "Good. Because today they also have donuts.",
+     "shot": "close:zoe",
+     "act": {
+      "zoe": "nod"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Donuts?",
+     "shot": "close:max",
+     "act": {
+      "max": "shock"
+     },
+     "then": {
+      "max": "fly fly"
+     },
+     "sfx": [
+      "whoosh"
+     ]
+    },
+    {
+     "say": "zoe",
+     "text": "And he's gone.",
+     "shot": "medium:zoe",
+     "act": {
+      "zoe": "look_up"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "WHY IS HE FLOATING?"
 }

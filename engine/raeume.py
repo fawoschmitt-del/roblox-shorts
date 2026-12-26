@@ -44,8 +44,6 @@ def kueche():
     box('ofen', (1.1, .04, .7), (-1, 2.67, .6), BLACK, None, .03); [zyl('knopf', .05, .05, (-1.4 + k * .27, 2.65, 1.75), BLACK, 8, (pi / 2, 0, 0)) for k in range(4)]
     box('kgr', (.05, .05, 1.2), (3.5, 2.52, 2.4), METALL, None, .01)
     for k in range(4): box('mag', (.22, .02, .25), (3.8 + (k % 2) * .5, 2.53, 2.9 - (k // 2) * .4), b(k) if k % 2 else PAPIER, None, .01)
-    for x in (-1.6, 1.6): stuhl(x, -1.6, int(x > 0) + 2, False)
-    for x in (-.6, .6): zyl('tt', .25, .03, (x, -1.6, 1.08), WHITE, 20); zyl('glas', .07, .2, (x + .3, -1.3, 1.16), mat('glasK', 'cfeeff', .05), 12)
     box('fen', (.1, 2.0, 1.6), (-5.88, 0, 3.0), mat('glas', '9fe3ff', .1, .6), None, .02); box('fbank', (.3, 2.2, .06), (-5.8, 0, 2.18), WHITE, None, .01)
     cone('kraut', .15, .12, .25, (-5.75, .4, 2.33), mat('topf', 'c8643a', .7), None, 8); ball('kb', .18, (-5.75, .4, 2.55), mat('blatt', '3fae4a', .7), low=True)
     box('uhr', (.6, .06, .6), (2.8, 3.88, 4.4), WHITE, None, .3); zyl('dlampe', .4, .3, (0, -.5, 4.75), mat('lampe', 'fffbe8', .5, 3), 20)

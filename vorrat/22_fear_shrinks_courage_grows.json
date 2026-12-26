@@ -1,7 +1,14 @@
 {
  "title": "Fear Makes You Tiny",
- "description": "In this town, being scared makes you smaller and being brave makes you bigger. Max is scared of everything.",
- "hashtags": ["#roblox", "#robloxstory", "#robloxanimation", "#funny", "#trend", "#shorts"],
+ "description": "Being scared makes you tiny. What would shrink you the fastest?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
  "narrator": {
   "voice": "am_puck",
   "speed": 1.15,
@@ -50,25 +57,45 @@
   {
    "place": "strand",
    "time": "tag",
-   "mood": "froh",
+   "mood": "chaos",
    "cast": [
     "max",
     "sara"
    ],
    "extras": 4,
+   "size": {
+    "max": 0.36
+   },
    "beats": [
     {
      "say": "max",
-     "text": "In this town, being scared makes you smaller. Being brave makes you bigger.",
-     "shot": "medium:max",
+     "text": "Help! I'm being attacked by a crab!",
+     "shot": "low:max",
      "act": {
-      "max": "point"
+      "max": "panic"
      }
     },
     {
      "say": "narrator",
-     "text": "And I was scared of everything. Waves, crabs, even sand.",
-     "shot": "medium:max",
+     "text": "In this town, being scared makes you tiny. And I'm scared of everything.",
+     "shot": "wide",
+     "act": {
+      "max": "scared",
+      "sara": "think"
+     }
+    },
+    {
+     "say": "sara",
+     "text": "That's a baby crab, Max. It's waving.",
+     "shot": "close:sara",
+     "act": {
+      "sara": "laugh"
+     }
+    },
+    {
+     "say": "max",
+     "text": "That's how they get you!",
+     "shot": "low:max",
      "act": {
       "max": "scared"
      },
@@ -78,21 +105,18 @@
     },
     {
      "say": "sara",
-     "text": "Come on, Max! The water is super warm!",
-     "shot": "close:sara",
+     "text": "What else are you scared of?",
+     "shot": "medium:sara",
      "act": {
-      "sara": "wave"
+      "sara": "think"
      }
     },
     {
-     "say": "max",
-     "text": "No way! What if there's a shark?",
+     "say": "narrator",
+     "text": "Waves. Seagulls. Sand. And soup. Especially soup.",
      "shot": "close:max",
      "act": {
-      "max": "panic"
-     },
-     "then": {
-      "max": "shrink"
+      "max": "cry"
      }
     }
    ]
@@ -107,28 +131,20 @@
    ],
    "extras": 4,
    "size": {
-    "max": 0.4
+    "max": 0.3
    },
    "beats": [
     {
      "say": "narrator",
-     "text": "I hid behind a bucket. Then behind a sandcastle.",
+     "text": "I hid behind a sandcastle. Then the sandcastle looked scary.",
      "shot": "medium:max",
      "act": {
       "max": "scared"
      }
     },
     {
-     "say": "sara",
-     "text": "Max? Where did you go?",
-     "shot": "close:sara",
-     "act": {
-      "sara": "think"
-     }
-    },
-    {
      "say": "max",
-     "text": "Down here! A seagull is looking at me!",
+     "text": "A seagull is looking at me! It knows my name!",
      "shot": "low:max",
      "act": {
       "max": "panic"
@@ -138,16 +154,8 @@
      }
     },
     {
-     "say": "narrator",
-     "text": "Every scary thing made me even smaller. And now everything was scary.",
-     "shot": "wide",
-     "act": {
-      "crowd": "laugh"
-     }
-    },
-    {
      "say": "sara",
-     "text": "Max, you have to be brave. Just one little bit.",
+     "text": "Be brave! Just a tiny little bit!",
      "shot": "close:sara",
      "act": {
       "sara": "point"
@@ -155,7 +163,7 @@
     },
     {
      "say": "max",
-     "text": "Brave? Me? I'm scared of my own shadow!",
+     "text": "I'm scared of my own shadow! It copies everything I do!",
      "shot": "low:max",
      "act": {
       "max": "scared"
@@ -166,10 +174,18 @@
     },
     {
      "say": "narrator",
-     "text": "By now, I could hide inside a seashell. And I did. For a whole hour.",
+     "text": "By lunch, I was smaller than a sandwich.",
      "shot": "top",
      "act": {
       "max": "scared"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Somebody put mustard on me.",
+     "shot": "close:max",
+     "act": {
+      "max": "cry"
      }
     }
    ]
@@ -189,15 +205,11 @@
    "beats": [
     {
      "say": "narrator",
-     "text": "By lunch, I was smaller than a sandwich.",
-     "shot": "top"
-    },
-    {
-     "say": "narrator",
-     "text": "Then a big wave pulled Sara's ball far out into the sea.",
+     "text": "Then a big wave stole Sara's ball.",
      "shot": "wide",
      "act": {
-      "sara": "shock"
+      "sara": "shock",
+      "max": "shock"
      },
      "sfx": [
       "whoosh"
@@ -205,7 +217,7 @@
     },
     {
      "say": "sara",
-     "text": "My ball! My grandpa gave me that ball!",
+     "text": "My grandpa gave me that ball!",
      "shot": "close:sara",
      "act": {
       "sara": "cry"
@@ -213,14 +225,42 @@
     },
     {
      "say": "max",
-     "text": "I... I'll get it.",
+     "text": "Somebody should do something!",
      "shot": "low:max",
      "act": {
-      "max": "nod"
+      "max": "think"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Everybody looked at me. I looked behind me. Nobody was there.",
+     "shot": "wide",
+     "act": {
+      "crowd": "point",
+      "sara": "point"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Oh. Me. Great.",
+     "shot": "close:max",
+     "act": {
+      "max": "wobble"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "I took one brave step. And I got bigger.",
+     "shot": "medium:max",
+     "act": {
+      "max": "walk"
      },
      "then": {
-      "max": "grow"
-     }
+      "max": "big"
+     },
+     "sfx": [
+      "magic"
+     ]
     }
    ]
   },
@@ -233,32 +273,36 @@
     "sara"
    ],
    "extras": 4,
-   "size": {
-    "max": 0.6
-   },
    "beats": [
     {
      "say": "narrator",
-     "text": "With every brave step into the water, I got bigger.",
-     "shot": "medium:max",
+     "text": "I ran into the waves. I yelled at a shark. The shark said sorry.",
+     "shot": "wide",
      "act": {
-      "max": "walk"
-     }
+      "max": "cheer",
+      "crowd": "cheer"
+     },
+     "sfx": [
+      "whoosh"
+     ]
     },
     {
      "say": "narrator",
-     "text": "I swam out, grabbed the ball and came back a giant.",
+     "text": "And when I came back, I was a giant.",
      "shot": "low:max",
      "act": {
-      "max": "cheer"
+      "max": "big"
      },
      "then": {
-      "max": "grow"
-     }
+      "max": "big"
+     },
+     "sfx": [
+      "magic"
+     ]
     },
     {
      "say": "sara",
-     "text": "Max! You're the bravest kid on the whole beach!",
+     "text": "You're the bravest kid on the whole beach!",
      "shot": "close:sara",
      "act": {
       "sara": "jump"
@@ -266,29 +310,42 @@
     },
     {
      "say": "max",
-     "text": "Thanks. Can we go home now? I just saw a crab.",
-     "shot": "close:max",
+     "text": "I fear nothing! Nothing!",
+     "shot": "low:max",
      "act": {
-      "max": "laugh"
-     },
-     "then": {
-      "crowd": "laugh"
-     },
-     "sfx": [
-      "boing"
-     ],
-     "hold": 0.5
+      "max": "point"
+     }
+    },
+    {
+     "say": "sara",
+     "text": "Great! Do you want some soup?",
+     "shot": "medium:sara",
+     "act": {
+      "sara": "nod"
+     }
     },
     {
      "say": "max",
-     "text": "Would you survive in a world like this? Tell me in the comments!",
-     "shot": "medium:max",
+     "text": "Soup?",
+     "shot": "close:max",
      "act": {
-      "crowd": "wave",
-      "max": "wave"
+      "max": "shock"
+     },
+     "then": {
+      "max": "small small"
+     }
+    },
+    {
+     "say": "sara",
+     "text": "Every single time.",
+     "shot": "top",
+     "act": {
+      "sara": "laugh",
+      "max": "panic"
      }
     }
    ]
   }
- ]
+ ],
+ "hook": "HE'S SCARED OF SOUP"
 }
