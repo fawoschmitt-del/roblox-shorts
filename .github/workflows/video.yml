@@ -2,7 +2,7 @@ name: Taegliches Video
 
 on:
   schedule:
-    - cron: '0 5 * * *'         # 05:00 UTC = 06:00 Uhr; Videos jetzt >1 min, fertig ca. 11 Uhr, Post 14:30
+    - cron: '17 0 * * *'        # 00:17 UTC = 01:17 Uhr (Sommer 02:17); GitHub startet oft Stunden zu spaet, Post 14:30
   workflow_dispatch:
     inputs:
       test:

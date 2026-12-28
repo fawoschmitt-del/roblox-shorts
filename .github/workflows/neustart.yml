@@ -1,0 +1,24 @@
+name: Neustart bei Ausfall
+
+# Faellt beim Rendern ein GitHub-Rechner aus, werden nur die kaputten Teile einmal neu gestartet.
+on:
+  workflow_run:
+    workflows: [Taegliches Video]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  neustart:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LAUF: ${{ github.event.workflow_run.id }}
+    steps:
+      - run: |
+          # Lief der Schnitt schon, ist vielleicht schon gepostet: dann nicht neu starten (sonst doppelte Posts)
+          S=$(gh api "repos/${{ github.repository }}/actions/runs/$LAUF/jobs?per_page=100" -q '.jobs[] | select(.name == "schnitt") | .conclusion')
+          echo "schnitt: $S"
+          if [ "$S" = skipped ]; then gh run rerun "$LAUF" --failed -R "${{ github.repository }}"; fi

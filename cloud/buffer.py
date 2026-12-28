@@ -25,7 +25,7 @@ MUT = """mutation P($input: CreatePostInput!) {
 }"""
 
 
-LETZTE = '''query L($i: PostsInput!) { posts(first: 5, input: $i) { edges { node { sentAt dueAt } } } }'''
+LETZTE = '''query L($i: PostsInput!) { posts(first: 10, input: $i) { edges { node { via sentAt dueAt } } } }'''
 
 
 def frage(query, variablen):
@@ -43,7 +43,7 @@ def yt_ziel(kanal):
     try:
         d = frage(LETZTE, {'i': {'organizationId': '6b07ead9dd55bfceaae3d5bf', 'sort': [{'field': 'dueAt', 'direction': 'desc'}],
                                  'filter': {'status': ['sent', 'scheduled'], 'channelIds': [kanal]}}})
-        zeiten = [dt.datetime.fromisoformat((e['node']['sentAt'] or e['node']['dueAt']).replace('Z', '+00:00')) for e in d['posts']['edges']]
+        zeiten = [dt.datetime.fromisoformat((e['node']['sentAt'] or e['node']['dueAt']).replace('Z', '+00:00')) for e in d['posts']['edges'] if e['node']['via'] != 'network']   # network = im Browser hochgeladen, zaehlt bei Buffer nicht
         ziel = max([ZIEL] + [z + dt.timedelta(hours=24, minutes=2) for z in zeiten])
     except (Exception, SystemExit) as e:              # lieber mit Abstand posten als gar nicht
         print('LETZTER POST UNBEKANNT', e, flush=True); ziel = ZIEL + dt.timedelta(minutes=15)
