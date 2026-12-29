@@ -115,7 +115,7 @@ jobs:
         if: ${{ !inputs.test && env.BUFFER_KEY != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          YT_KANAL: 6b0812448541f09ecbadfd9e   # Buffer gratis: nur 1 YouTube-Post pro 24 h, also nur ein Video am Tag
+          ZERNIO_KEY: ${{ secrets.ZERNIO_KEY }}   # YouTube laeuft ueber Zernio, Buffer gratis kann es nicht mehr
           TT_KANAL: 6b07ebca8541f09ecbac83e4
           UHRZEIT: '14:30'
         run: |
