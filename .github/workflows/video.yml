@@ -101,6 +101,17 @@ jobs:
         run: bash cloud/b.sh schnitt.py -- arbeit
       - name: Kontrollbogen
         run: xvfb-run -a blender -b --factory-startup -P bogen.py -- arbeit/kontrolle.png 10 180 $(ls arbeit/check/*.png | sort) > /dev/null
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Neuer Look (klappt er nicht, bleibt das Video von oben)
+        continue-on-error: true
+        timeout-minutes: 90
+        env: { DO_NOT_TRACK: 1, HYPERFRAMES_NO_TELEMETRY: 1 }
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          npx --yes hyperframes@0.10.46 browser ensure
+          python3 cloud/look.py arbeit
+          ffmpeg -v error -y -i arbeit/video.mp4 -vf "fps=1/2,scale=180:-1,tile=10x4" -frames:v 1 arbeit/kontrolle.png
       - uses: actions/upload-artifact@v4
         with:
           name: 'VIDEO-${{ needs.stimme.outputs.id }}'

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Nunito, sans-serif; font-weight: 900; }
+      #cam, #bild { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #bild { object-fit: contain; }
+      #blitz { position: absolute; inset: 0; opacity: 0; background: #fff; }
+      .t, .h { color: #fff; -webkit-text-stroke: 26px #10131f; paint-order: stroke fill; white-space: nowrap; }
+      .g, #hook { position: absolute; left: 40px; width: 1000px; text-align: center; }
+      .g { top: 1250px; }
+      .t { line-height: 1.1; }
+      .w { display: inline-block; margin: 0 12px; }
+      #hook { top: 200px; }
+      .h { line-height: 1; }
+      #h2 { color: #ffd21f; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="LAENGE" data-width="1080" data-height="1920">
+      <div id="cam"><video id="bild" class="clip" src="assets/bild.mp4" data-start="0" data-duration="LAENGE" data-track-index="0" muted playsinline></video></div>
+      <div id="blitz"></div>
+      <!--TEXTE-->
+      <audio id="ton" src="assets/ton.wav" data-start="0" data-duration="LAENGE" data-track-index="5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const R = (a, y, s0, s1, d, e) => tl.set("#cam", { transformOrigin: "540px " + y + "px" }, a).fromTo("#cam", { scale: s0 }, { scale: s1, duration: d, ease: e, immediateRender: false }, a);
+      const wackel = (a, k) => [1, -1, .7, -.5, .25, 0].forEach((v, i) => tl.set("#cam", { x: v * k, y: -v * k * .6 }, a + i / 30));
+      const blitz = (a, o) => tl.fromTo("#blitz", { opacity: o }, { opacity: 0, duration: .22, ease: "power2.out", immediateRender: false }, a);
+      tl.set("#cam", { scale: 1.7, transformOrigin: "540px 800px" }, 0);
+      /*ABLAUF*/
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

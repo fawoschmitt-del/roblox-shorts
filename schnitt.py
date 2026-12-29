@@ -37,6 +37,7 @@ for b in BE:
             for a in str(al).split():
                 if a in FX and a not in done and a not in sb.get('sfx', []): fx(a, t0, k); k += 1; done.add(a)
     if b['beat'] == 0 and b['scene'] > 0: whoosh(b['cut'])
+for t in [.02] + [w[1] - .02 for v_, w in zip(BE[0]['words'], BE[0]['words'][1:]) if v_[0][-1] in '.!?'][-1:]: add(S_('impactPunch_heavy'), t, .45)   # Schlag zum Aufhaenger und zum Kamerasprung (cloud/look.py)
 # ---------------------------------------------------------------- Musik nach Stimmung
 MOODS = json.load(open(os.path.join(MD, 'stimmung.json'), encoding='utf-8-sig')); R = random.Random(zlib.crc32(str(ST.get('id')).encode()))
 parts = []
