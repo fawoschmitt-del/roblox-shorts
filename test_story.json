@@ -1,0 +1,394 @@
+{
+ "title": "Saying Later Freezes You",
+ "description": "Say later and you freeze for an hour. How often would you be frozen today?",
+ "hashtags": [
+  "#roblox",
+  "#robloxstory",
+  "#robloxanimation",
+  "#funny",
+  "#trend",
+  "#shorts"
+ ],
+ "narrator": {
+  "voice": "am_puck",
+  "speed": 1.15,
+  "held": "max"
+ },
+ "cast": {
+  "max": {
+   "name": "Max",
+   "voice": "am_puck",
+   "speed": 1.15,
+   "look": {
+    "skin": "yellow",
+    "shirt": "green",
+    "pants": "navy",
+    "shoes": "white",
+    "hair": "brown",
+    "style": "messy",
+    "scale": 0.6,
+    "head": 1.25,
+    "face": "smile",
+    "extras": [
+     "hood"
+    ]
+   }
+  },
+  "mom": {
+   "name": "Mom",
+   "voice": "af_heart",
+   "speed": 1.1,
+   "look": {
+    "skin": "light",
+    "shirt": "purple",
+    "pants": "navy",
+    "shoes": "brown",
+    "hair": "brown",
+    "style": "bun",
+    "scale": 1.0,
+    "extras": [
+     "apron"
+    ]
+   }
+  },
+  "teacher": {
+   "name": "Mr. Hill",
+   "voice": "bm_george",
+   "speed": 1.1,
+   "look": {
+    "skin": "dark",
+    "shirt": "white",
+    "pants": "brown",
+    "shoes": "black",
+    "hair": "black",
+    "style": "bald",
+    "scale": 1.0,
+    "extras": [
+     "glasses"
+    ]
+   }
+  }
+ },
+ "scenes": [
+  {
+   "place": "zimmer",
+   "time": "tag",
+   "mood": "frech",
+   "cast": [
+    "max",
+    "mom"
+   ],
+   "extras": 0,
+   "start": {
+    "max": "freeze"
+   },
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "This is me. I said one word to my mom. One.",
+     "shot": "two:max,mom",
+     "act": {
+      "mom": "enter tap:max@word laugh@one"
+     },
+     "hand": {
+      "mom": "coat"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "In this house, if you say later, you freeze. For a whole hour.",
+     "shot": "wide",
+     "act": {
+      "mom": "point:max@you laugh@freeze"
+     }
+    },
+    {
+     "say": "mom",
+     "text": "I hang my coats on him. He is very good at it.",
+     "shot": "two:max,mom",
+     "act": {
+      "mom": "put:max@coats brag@very"
+     },
+     "hand": {
+      "mom": "@on"
+     },
+     "auf": {
+      "max": "coat@on"
+     }
+    },
+    {
+     "say": "max",
+     "text": "I have rights, Mom!",
+     "shot": "close:max",
+     "sfx": [
+      "glass"
+     ],
+     "act": {
+      "max": "melt angry"
+     },
+     "auf": {
+      "max": ""
+     }
+    },
+    {
+     "say": "mom",
+     "text": "Clean your room, sweetie.",
+     "shot": "ots:mom,max",
+     "act": {
+      "mom": "hips point:max@room"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Sure. Later.",
+     "shot": "medium:max",
+     "sfx": [
+      "glass"
+     ],
+     "act": {
+      "max": "shrug wave@later"
+     },
+     "then": {
+      "max": "freeze",
+      "mom": "facepalm"
+     }
+    }
+   ]
+  },
+  {
+   "place": "klasse",
+   "time": "tag",
+   "mood": "frech",
+   "cast": [
+    "max",
+    "teacher"
+   ],
+   "extras": 5,
+   "beats": [
+    {
+     "say": "teacher",
+     "text": "Max, what is seven times eight?",
+     "shot": "low:teacher",
+     "act": {
+      "teacher": "hips point:max@seven"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Can I tell you later?",
+     "shot": "close:max",
+     "sfx": [
+      "glass"
+     ],
+     "act": {
+      "max": "think"
+     },
+     "then": {
+      "max": "freeze",
+      "crowd": "laugh"
+     }
+    },
+    {
+     "say": "teacher",
+     "text": "Fifty six. He is as cold as his grades.",
+     "shot": "two:teacher,max",
+     "act": {
+      "teacher": "shrug tap:max@cold",
+      "crowd": "laugh@cold"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "They put me next to the window. A pigeon moved in.",
+     "shot": "two:max,teacher",
+     "act": {
+      "teacher": "push:max",
+      "crowd": "laugh"
+     },
+     "auf": {
+      "max": "bird@pigeon"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "I was a snowman with homework.",
+     "shot": "medium:max",
+     "act": {
+      "crowd": "laugh"
+     },
+     "hand": {
+      "max": "books@homework"
+     }
+    }
+   ]
+  },
+  {
+   "place": "flur",
+   "time": "tag",
+   "mood": "chaos",
+   "cast": [
+    "max",
+    "teacher"
+   ],
+   "extras": 4,
+   "beats": [
+    {
+     "say": "max",
+     "text": "I froze nine times today. I can't feel my hair.",
+     "shot": "close:max",
+     "act": {
+      "max": "cry"
+     }
+    },
+    {
+     "say": "teacher",
+     "text": "Then just say now instead of later.",
+     "shot": "ots:teacher,max",
+     "act": {
+      "teacher": "shrug nod@now"
+     }
+    },
+    {
+     "say": "max",
+     "text": "That's it? That's the whole trick?",
+     "shot": "close:max",
+     "act": {
+      "max": "shock"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Now! Now! Now!",
+     "shot": "medium:max",
+     "act": {
+      "max": "jump"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Nothing froze. I was unstoppable.",
+     "shot": "wide",
+     "sfx": [
+      "ding"
+     ],
+     "act": {
+      "max": "dance",
+      "crowd": "cheer",
+      "teacher": "clap"
+     }
+    },
+    {
+     "say": "teacher",
+     "text": "Great. Then show me your homework.",
+     "shot": "close:teacher",
+     "act": {
+      "teacher": "clap point:max@show"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Now is such a strong word.",
+     "shot": "close:max",
+     "act": {
+      "max": "wobble shrug@strong"
+     }
+    }
+   ]
+  },
+  {
+   "place": "zimmer",
+   "time": "abend",
+   "mood": "froh",
+   "cast": [
+    "max",
+    "mom"
+   ],
+   "extras": 0,
+   "beats": [
+    {
+     "say": "narrator",
+     "text": "From that day on, I said now to everything. Dishes? Now. Trash? Now.",
+     "shot": "medium:max",
+     "sfx": [
+      "whoosh"
+     ],
+     "act": {
+      "max": "dance carry@dishes"
+     },
+     "hand": {
+      "max": "dishes@dishes"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "Dessert? Super now.",
+     "shot": "close:max",
+     "act": {
+      "max": "eat"
+     },
+     "hand": {
+      "max": "icecream"
+     }
+    },
+    {
+     "say": "mom",
+     "text": "Who are you, and where is my son?",
+     "shot": "ots:mom,max",
+     "act": {
+      "mom": "shock hips@where"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Mom, can we go to the park? You promised!",
+     "shot": "two:max,mom",
+     "act": {
+      "max": "to:mom jump@can point:mom@you"
+     },
+     "hand": {
+      "max": ""
+     }
+    },
+    {
+     "say": "mom",
+     "text": "Of course, honey. Later.",
+     "shot": "medium:mom",
+     "sfx": [
+      "glass"
+     ],
+     "act": {
+      "mom": "nod wave@later"
+     },
+     "then": {
+      "mom": "freeze",
+      "max": "shock"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Mom?",
+     "shot": "two:max,mom",
+     "act": {
+      "max": "tap:mom"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Wow. She really is good at holding coats.",
+     "shot": "two:max,mom",
+     "act": {
+      "max": "to:mom shrug@she put:mom@is laugh@holding"
+     },
+     "hand": {
+      "max": "coat@she @good"
+     },
+     "auf": {
+      "mom": "coat@good"
+     }
+    }
+   ]
+  }
+ ],
+ "hook": "I SAID ONE WORD",
+ "id": "2026-12-29_saying_later_freezes_you"
+}

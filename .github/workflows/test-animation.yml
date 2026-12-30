@@ -1,0 +1,42 @@
+name: Animations-Test (postet nichts)
+on: { push: { branches: [test-animation] } }
+permissions: { contents: read, actions: read }
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { teil: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.3.1 }
+      - run: bash cloud/blender.sh
+      - uses: actions/download-artifact@v4
+        with: { name: arbeit, path: arbeit, run-id: 52469873155, github-token: '${{ github.token }}' }
+      - run: |
+          cp test_story.json arbeit/story.json
+          for i in 0 1 2 3; do bash cloud/b.sh engine/film.py -- arbeit $i anim ${{ matrix.teil }} 20; done
+      - uses: actions/upload-artifact@v4
+        with: { name: 'bilder-${{ matrix.teil }}', path: arbeit/frames/, retention-days: 2 }
+  schnitt:
+    needs: bilder
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.3.1 }
+      - run: bash cloud/blender.sh
+      - uses: actions/download-artifact@v4
+        with: { name: arbeit, path: arbeit, run-id: 52469873155, github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'bilder-*', path: arbeit/frames, merge-multiple: true }
+      - run: cp test_story.json arbeit/story.json; bash cloud/b.sh schnitt.py -- arbeit
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - continue-on-error: true
+        env: { DO_NOT_TRACK: 1, HYPERFRAMES_NO_TELEMETRY: 1 }
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          npx --yes hyperframes@0.10.46 browser ensure
+          python3 cloud/look.py arbeit
+      - uses: actions/upload-artifact@v4
+        with: { name: TESTVIDEO, path: arbeit/video.mp4, retention-days: 14 }
