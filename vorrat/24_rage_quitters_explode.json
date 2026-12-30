@@ -61,7 +61,7 @@
    "speed": 1.1,
    "look": {
     "skin": "yellow",
-    "shirt": "blue",
+    "shirt": "purple",
     "pants": "navy",
     "shoes": "black",
     "hair": "brown",
@@ -87,7 +87,7 @@
      "shot": "two:dylan,max",
      "act": {
       "dylan": "angry",
-      "max": "point"
+      "max": "point:dylan"
      },
      "then": {
       "dylan": "confetti"
@@ -109,7 +109,10 @@
      "text": "I beat him with one hand. The other hand was eating a sandwich.",
      "shot": "close:max",
      "act": {
-      "max": "laugh"
+      "max": "brag@one eat@eating"
+     },
+     "hand": {
+      "max": "sandwich@other"
      }
     },
     {
@@ -125,7 +128,7 @@
      "text": "Last week, he rage quit a staring contest.",
      "shot": "close:max",
      "act": {
-      "max": "facepalm"
+      "max": "think facepalm@staring"
      }
     }
    ]
@@ -149,7 +152,7 @@
      "text": "Max! Why is your brother on the carpet again?",
      "shot": "medium:mom",
      "act": {
-      "mom": "shock"
+      "mom": "enter shock@why"
      }
     },
     {
@@ -157,7 +160,7 @@
      "text": "He lost at checkers.",
      "shot": "close:max",
      "act": {
-      "max": "wobble"
+      "max": "shrug"
      }
     },
     {
@@ -165,7 +168,7 @@
      "text": "Get the broom.",
      "shot": "close:mom",
      "act": {
-      "mom": "facepalm"
+      "mom": "crossed facepalm@broom"
      }
     },
     {
@@ -178,7 +181,11 @@
      },
      "sfx": [
       "whoosh"
-     ]
+     ],
+     "hand": {
+      "max": "broom@sweep",
+      "mom": "bucket@water"
+     }
     },
     {
      "say": "dylan",
@@ -196,7 +203,7 @@
      "text": "That was the vacuum cleaner.",
      "shot": "close:max",
      "act": {
-      "max": "laugh"
+      "max": "shrug laugh@vacuum"
      }
     }
    ]
@@ -232,7 +239,7 @@
      "text": "You can just say good game, you know.",
      "shot": "close:max",
      "act": {
-      "max": "nod"
+      "max": "nod shrug@know"
      }
     },
     {
@@ -311,7 +318,7 @@
      "text": "He did it! No confetti!",
      "shot": "medium:max",
      "act": {
-      "max": "cheer"
+      "max": "cheer clap@no"
      }
     },
     {
@@ -319,7 +326,7 @@
      "text": "I'm so proud of you! Can I play too?",
      "shot": "close:mom",
      "act": {
-      "mom": "laugh"
+      "mom": "clap brag@can"
      }
     },
     {
@@ -354,6 +361,9 @@
      "shot": "close:max",
      "act": {
       "max": "facepalm"
+     },
+     "hand": {
+      "max": "broom@broom"
      }
     }
    ]

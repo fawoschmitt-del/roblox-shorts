@@ -89,7 +89,7 @@
      "text": "That's a baby crab, Max. It's waving.",
      "shot": "close:sara",
      "act": {
-      "sara": "laugh"
+      "sara": "laugh wave@waving"
      }
     },
     {
@@ -108,7 +108,7 @@
      "text": "What else are you scared of?",
      "shot": "medium:sara",
      "act": {
-      "sara": "think"
+      "sara": "think hips@else"
      }
     },
     {
@@ -158,7 +158,7 @@
      "text": "Be brave! Just a tiny little bit!",
      "shot": "close:sara",
      "act": {
-      "sara": "point"
+      "sara": "hips cheer@brave"
      }
     },
     {
@@ -213,7 +213,10 @@
      },
      "sfx": [
       "whoosh"
-     ]
+     ],
+     "hand": {
+      "sara": "@stole"
+     }
     },
     {
      "say": "sara",
@@ -228,7 +231,7 @@
      "text": "Somebody should do something!",
      "shot": "low:max",
      "act": {
-      "max": "think"
+      "max": "think shrug@something"
      }
     },
     {
@@ -245,7 +248,7 @@
      "text": "Oh. Me. Great.",
      "shot": "close:max",
      "act": {
-      "max": "wobble"
+      "max": "wobble shrug@me"
      }
     },
     {
@@ -291,7 +294,7 @@
      "text": "And when I came back, I was a giant.",
      "shot": "low:max",
      "act": {
-      "max": "big"
+      "max": "big brag"
      },
      "then": {
       "max": "big"
@@ -305,7 +308,7 @@
      "text": "You're the bravest kid on the whole beach!",
      "shot": "close:sara",
      "act": {
-      "sara": "jump"
+      "sara": "jump clap@bravest"
      }
     },
     {
@@ -313,7 +316,7 @@
      "text": "I fear nothing! Nothing!",
      "shot": "low:max",
      "act": {
-      "max": "point"
+      "max": "brag point@nothing"
      }
     },
     {
@@ -321,7 +324,10 @@
      "text": "Great! Do you want some soup?",
      "shot": "medium:sara",
      "act": {
-      "sara": "nod"
+      "sara": "nod give:max@soup"
+     },
+     "hand": {
+      "sara": "soup@soup"
      }
     },
     {

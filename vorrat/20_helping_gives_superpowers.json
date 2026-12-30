@@ -106,7 +106,10 @@
      "text": "You only carried my melon, kid.",
      "shot": "close:grandpa",
      "act": {
-      "grandpa": "look_up"
+      "grandpa": "look_up shrug@melon"
+     },
+     "hand": {
+      "grandpa": "melon"
      }
     },
     {
@@ -141,22 +144,28 @@
      "text": "I helped a cat out of a tree. I got super strength.",
      "shot": "low:max",
      "act": {
-      "max": "cheer"
+      "max": "cheer brag@super"
      },
      "sfx": [
       "hit"
-     ]
+     ],
+     "hand": {
+      "max": "cat@cat @got"
+     }
     },
     {
      "say": "narrator",
      "text": "I opened a pickle jar. The jar is gone now. So is the kitchen.",
      "shot": "medium:max",
      "act": {
-      "max": "shock"
+      "max": "cheer shock@gone shrug@kitchen"
      },
      "sfx": [
       "glass"
-     ]
+     ],
+     "hand": {
+      "max": "jar@jar @gone"
+     }
     },
     {
      "say": "narrator",
@@ -187,14 +196,17 @@
      },
      "sfx": [
       "magic"
-     ]
+     ],
+     "auf": {
+      "max": "bird@pigeons"
+     }
     },
     {
      "say": "max",
      "text": "They only talk about bread.",
      "shot": "close:max",
      "act": {
-      "max": "facepalm"
+      "max": "shrug facepalm@bread"
      }
     }
    ]
@@ -214,7 +226,7 @@
      "text": "Look! Little Max thinks he's a hero!",
      "shot": "medium:brad",
      "act": {
-      "brad": "laugh"
+      "brad": "laugh point:max@little laugh@thinks"
      }
     },
     {
@@ -234,7 +246,7 @@
      "text": "Help! Not you! Okay, you!",
      "shot": "close:brad",
      "act": {
-      "brad": "panic"
+      "brad": "panic shake@not panic@okay"
      }
     },
     {
@@ -242,7 +254,7 @@
      "text": "I had one second to pick a power. My brain picked the pigeons.",
      "shot": "close:max",
      "act": {
-      "max": "panic"
+      "max": "panic think@brain"
      }
     },
     {
@@ -280,9 +292,9 @@
     {
      "say": "brad",
      "text": "You saved me. Even though I laughed at you.",
-     "shot": "close:brad",
+     "shot": "two:brad,max",
      "act": {
-      "brad": "nod"
+      "brad": "to:max nod@saved"
      }
     },
     {
@@ -290,7 +302,7 @@
      "text": "That's what heroes do. Also, you owe them bread.",
      "shot": "close:max",
      "act": {
-      "max": "nod"
+      "max": "brag shrug@also"
      }
     },
     {
@@ -306,7 +318,8 @@
      "text": "So Brad held a door open. For one person.",
      "shot": "two:brad,max",
      "act": {
-      "brad": "wave"
+      "brad": "give:max",
+      "max": "clap"
      }
     },
     {
@@ -336,7 +349,7 @@
      "text": "I told you. You can't pick.",
      "shot": "close:max",
      "act": {
-      "max": "laugh"
+      "max": "shrug laugh@pick"
      }
     }
    ]

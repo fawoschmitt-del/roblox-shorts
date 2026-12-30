@@ -88,7 +88,7 @@
      "text": "I warned you, sweetie.",
      "shot": "close:grandma",
      "act": {
-      "grandma": "laugh"
+      "grandma": "crossed laugh@sweetie"
      }
     },
     {
@@ -168,7 +168,7 @@
      "text": "I just yelled at a cloud, Grandma. And I enjoyed it.",
      "shot": "medium:max",
      "act": {
-      "max": "point"
+      "max": "point brag@enjoyed"
      }
     },
     {
@@ -184,7 +184,10 @@
      "text": "I also had candy in my pocket. I don't know where it came from.",
      "shot": "medium:max",
      "act": {
-      "max": "shock"
+      "max": "think shock@candy"
+     },
+     "hand": {
+      "max": "candy@candy"
      }
     }
    ]
@@ -215,7 +218,10 @@
      "text": "Easy. Stop being bored and help me bake!",
      "shot": "medium:grandma",
      "act": {
-      "grandma": "cheer"
+      "grandma": "cheer give:max@help"
+     },
+     "hand": {
+      "grandma": "cake@bake"
      }
     },
     {
@@ -228,7 +234,10 @@
      },
      "sfx": [
       "whoosh"
-     ]
+     ],
+     "hand": {
+      "grandma": ""
+     }
     },
     {
      "say": "max",
@@ -277,7 +286,7 @@
      "text": "See? Having fun keeps you young.",
      "shot": "close:grandma",
      "act": {
-      "grandma": "nod"
+      "grandma": "nod brag@keeps"
      }
     },
     {
@@ -318,6 +327,9 @@
      "shot": "medium:max",
      "act": {
       "max": "panic"
+     },
+     "hand": {
+      "max": "books@homework"
      }
     }
    ]

@@ -73,7 +73,7 @@
      "text": "This basketball is my friend Jake.",
      "shot": "two:jake,max",
      "act": {
-      "max": "point"
+      "max": "point:jake"
      }
     },
     {
@@ -105,7 +105,7 @@
      "text": "Jake! I'm open! I've been open since Tuesday!",
      "shot": "close:max",
      "act": {
-      "max": "wave"
+      "max": "wave jump@been"
      }
     },
     {
@@ -170,7 +170,7 @@
      "text": "Sorry, Jake. You're the only ball we have.",
      "shot": "close:max",
      "act": {
-      "max": "nod"
+      "max": "shrug nod@only"
      }
     },
     {
@@ -212,7 +212,7 @@
      "text": "I'm passing you to Tiny Tim.",
      "shot": "close:max",
      "act": {
-      "max": "nod"
+      "max": "nod brag@tiny"
      }
     },
     {
@@ -228,7 +228,7 @@
      "text": "It's called passing, Jake. You should try it.",
      "shot": "medium:max",
      "act": {
-      "max": "point"
+      "max": "brag point:jake@you"
      }
     },
     {
@@ -282,7 +282,7 @@
      "text": "I'm back! I have arms! I have legs!",
      "shot": "medium:jake",
      "act": {
-      "jake": "cheer"
+      "jake": "cheer dance@arms"
      },
      "sfx": [
       "magic"
@@ -310,6 +310,9 @@
      "shot": "close:jake",
      "act": {
       "jake": "think"
+     },
+     "hand": {
+      "max": "ball"
      }
     },
     {
@@ -317,7 +320,7 @@
      "text": "What? This is my ball.",
      "shot": "close:max",
      "act": {
-      "max": "angry"
+      "max": "shake angry@my"
      }
     },
     {

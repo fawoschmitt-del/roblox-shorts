@@ -88,7 +88,7 @@
      "text": "Max has a crush! Who is it?",
      "shot": "close:zoe",
      "act": {
-      "zoe": "laugh"
+      "zoe": "laugh think@who"
      }
     },
     {
@@ -110,7 +110,7 @@
      "text": "Is it me?",
      "shot": "medium:zoe",
      "act": {
-      "zoe": "think"
+      "zoe": "think brag@me"
      }
     },
     {
@@ -138,7 +138,10 @@
      "text": "I tried to stay down. I filled my pockets with rocks. I wore two backpacks.",
      "shot": "medium:max",
      "act": {
-      "max": "think"
+      "max": "think shrug@backpacks"
+     },
+     "hand": {
+      "max": "rock@rocks"
      }
     },
     {
@@ -176,11 +179,14 @@
      "text": "A bird sat down on my head. It laid an egg.",
      "shot": "low:max",
      "act": {
-      "max": "sad"
+      "max": "look_up sad@egg"
      },
      "sfx": [
       "pop"
-     ]
+     ],
+     "auf": {
+      "max": "bird@bird"
+     }
     }
    ]
   },
@@ -218,7 +224,7 @@
      "text": "And you always float toward the cafeteria.",
      "shot": "medium:zoe",
      "act": {
-      "zoe": "point"
+      "zoe": "point:max crossed@toward"
      }
     },
     {
@@ -288,7 +294,7 @@
      "text": "Max. Just eat it.",
      "shot": "medium:zoe",
      "act": {
-      "zoe": "facepalm"
+      "zoe": "hips facepalm@eat"
      }
     },
     {
@@ -300,7 +306,10 @@
      },
      "sfx": [
       "ding"
-     ]
+     ],
+     "hand": {
+      "max": "pizza"
+     }
     },
     {
      "say": "max",
@@ -315,7 +324,10 @@
      "text": "Good. Because today they also have donuts.",
      "shot": "close:zoe",
      "act": {
-      "zoe": "nod"
+      "zoe": "nod shrug@today"
+     },
+     "hand": {
+      "zoe": "donut@donuts"
      }
     },
     {

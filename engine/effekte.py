@@ -6,9 +6,9 @@ import zlib
 
 DAUER = {'fly', 'land', 'sleep', 'wake', 'freeze', 'melt', 'ball', 'unball', 'baby', 'unbaby', 'old', 'young', 'mute', 'unmute', 'ghost', 'unghost', 'confetti'}
 KURZ = {'slip', 'float', 'snore'}
-AUTO = dict(panic='schweiss', scared='schweiss', shock='ausruf', cry='traenen', laugh='traenen', angry='dampf', slip='sterne')
+AUTO = dict(panic='schweiss', scared='schweiss', shock='ausruf', cry='traenen', angry='dampf', slip='sterne')
 
-def neu(): return dict(fly=0.0, sleep=None, freeze=None, ball=0.0, baby=0.0, bm=1.0, old=0.0, mute=None, ghost=False, conf=None)
+def neu(): return dict(fly=0.0, sleep=None, freeze=None, ball=0.0, baby=0.0, bm=1.0, old=0.0, mute=None, ghost=False, conf=None, burst=None)
 def zustand(q, a, u, t0, p):
     """a = Aktion, u = Sekunden seit Beginn, p = Feder 0..1"""
     if a == 'fly': q['fly'] += 1.0 * ss(0, .9, u)
@@ -16,7 +16,9 @@ def zustand(q, a, u, t0, p):
     elif a == 'sleep': q['sleep'] = t0; q['fall'] = ss(.15, .5, u)
     elif a == 'wake': q['sleep'] = None; q['fall'] *= 1 - ss(0, .3, u)
     elif a == 'freeze': q['freeze'] = t0
-    elif a == 'melt': q['freeze'] = None
+    elif a == 'melt':
+        if q['freeze'] is not None: q['burst'] = t0
+        q['freeze'] = None
     elif a == 'ball': q['ball'] = p
     elif a == 'unball': q['ball'] = 0.0
     elif a == 'baby': q['baby'] = p; q['m'] *= lerp(1, .62, p); q['bm'] *= .62
@@ -37,7 +39,7 @@ def durchsichtig(name, c, alpha, rough=.05, emit=0):
 def bauen(f, namen):
     """Baut nur, was in dieser Szene vorkommt. f.fx: Name -> Liste von Objekten"""
     f.fx = {}; rnd = random.Random(zlib.crc32(f.name.encode())); n = f.name; H = LEG + TOR + 1.1
-    f.koerper = [o for o in f.hip.children_recursive if o is not f.head and o not in set(f.head.children_recursive)]
+    f.koerper = [o for o in f.hip.children_recursive if o is not f.head and o not in set(f.head.children_recursive)] + [f.becken] + [o for l in f.legs + f.shins for o in l.children]
     f.fuesse = [o for ft in f.feet for o in ft.children]; f.kopfhaut = [o for o in f.head.children if o.name.split('.')[0].endswith('face') or 'cheek' in o.name or 'ohr' in o.name]
     f.haare = [o for o in f.head.children if o.type == 'MESH' and o.name.split('.')[0][len(n):] in ('h', 'h2', 'h3', 'spike', 'fringe', 'brow')]
     if 'freeze' in namen:
@@ -47,6 +49,10 @@ def bauen(f, namen):
         for k in range(9): L.append(cone('zapfen', .09, .0, rnd.uniform(.25, .6), (-1.1 + k * .275, -.85, .02 + H * .98), mat('eisfest', 'd8f4ff', .1, .15), w, 6, (pi, 0, 0)))
         for k in range(6): L.append(ball('schneeh', rnd.uniform(.14, .26), (-1.1 + k * .44, rnd.uniform(-.5, .3), H + .5), WHITE, w, (1, 1, .55), low=True))
         f.fx['eis'] = L
+        f.fx['splitter'] = [];
+        for k in range(34):
+            o = cone('splitter', rnd.uniform(.1, .26), 0, rnd.uniform(.2, .5), (0, 0, 0), eis if k % 3 else mat('eisfest', ''), None, 4); a = rnd.uniform(0, 2 * pi); v = rnd.uniform(1.2, 4.2)
+            o['v'] = (cos(a) * v, sin(a) * v * .7 - .8, rnd.uniform(1.5, 6)); o['r'] = [rnd.uniform(-9, 9) for _ in range(3)]; o['z'] = rnd.uniform(.2, H); f.fx['splitter'].append(o)
     if 'sleep' in namen or 'snore' in namen:
         f.fx['zzz'] = [text('z', 'Z', .55, (0, 0, 0), mat('zblau', '4a7dff', .4, .8)) for _ in range(4)]
         for z in f.fx['zzz']: z.data.extrude = .05
@@ -66,7 +72,7 @@ def bauen(f, namen):
         for k in range(7): L.append(cone('ba2', .15, .02, rnd.uniform(.5, .85), (-.4 + k * .133, -.5, -.18 - .12 * (3 - abs(k - 3))), g, f.head, 6, (pi, 0, 0)))
         L += [box('ba3', (.27, .09, .09), (sx * .15, -.54, .42), g, f.head, .03, (0, sx * .25, 0)) for sx in (-1, 1)]
         gm = mat('brille', '222233', .3); L += [torus('gl', .15, .025, (sx * .2, -.5, .58), gm, f.head, (pi / 2, 0, 0)) for sx in (-1, 1)]; L.append(box('steg', (.1, .03, .03), (0, -.52, .6), gm, f.head, 0))
-        L.append(cone('stock', .05, .05, 1.9, (0, -.12, -1.75), HOLZ_, f.arms[1], 8)); f.fx['old'] = L
+        L.append(cone('stock', .05, .05, 1.5, (0, -.05, -.72), HOLZ_, f.hand[1], 8)); f.fx['old'] = L
     if 'mute' in namen:
         r = empty('stummw', (0, 0, H + .95), f.root); r.scale = (1.15,) * 3
         L = [box('st1', (1.35, .16, 1.0), (0, 0, 0), mat('stummb', '20242f', .4), r, .2), box('st2', (.2, .08, .3), (-.38, -.1, 0), WHITE, r, .02), cone('st3', .34, .13, .3, (-.2, -.1, 0), WHITE, r, 4, (0, -pi / 2, 0))]
@@ -101,18 +107,11 @@ def _an(f, name, an=True):
 
 def koerper(f, q, T):
     """Verformt die Figur (nach act, vor dem Rendern)"""
-    k = f.root.scale.x; f.head.scale = (f.hs * (1 + .35 * q['baby']),) * 3
-    if q['fly']:
-        f.root.location.z += q['fly'] * (1.0 + .1 * sin(T * 2.6 + f.seed)); f.root.rotation_euler.y += .1 * sin(T * 1.9 + f.seed) * min(1, q['fly'])
-        for i, l in enumerate(f.legs): l.rotation_euler.x = .3 * sin(T * 5 + i * 2.2 + f.seed) * min(1, q['fly']); f.feet[i].location.y = 0
-        for i, ft in enumerate(f.feet): r = f.legs[i].rotation_euler.x; L = f.hip.location.z; ft.location = (ft.location.x, L * sin(r), L * (1 - cos(r))); ft.rotation_euler.x = r
-    if q['old']: f.hip.rotation_euler.x += .22; f.arms[1].rotation_euler = (-.32 + .05 * sin(T * 9), 0, 0)
+    f.head.scale = (f.hs * (1 + .35 * q['baby']),) * 3
+    if q['fly']: f.root.location.z += q['fly'] * (1.0 + .1 * sin(T * 2.6 + f.seed)); f.root.rotation_euler.y += .1 * sin(T * 1.9 + f.seed) * min(1, q['fly'])
     if q['ball']:
-        h = abs(sin(T * 5.2 + f.seed)); f.hip.location.z = -(TOR + .02) + .02 + .9 * h; f.hip.rotation_euler = (0, .22 * sin(T * 2.6 + f.seed), 0); f.head.rotation_euler = (0, 0, 0)
+        h = abs(sin(T * 5.2 + f.seed)); f.hip.location = (0, 0, -(TOR + .02) + .02 + .9 * h); f.hip.rotation_euler = (0, .22 * sin(T * 2.6 + f.seed), 0); f.head.rotation_euler = (0, 0, 0); f.head.location = (0, 0, TOR + .02); f.root.scale = (f.size * q['m'],) * 3
         s = 1 - .22 * max(0, 1 - h * 5); g = f.hs * 1.5; f.head.scale = (g * (2 - s) ** .5, g * (2 - s) ** .5, g * s)
-    if q['sleep'] is not None:
-        for e in f.eyes: e.scale = (1.15, 1, .1)
-        f.open.scale = (.7, .2, .35 + .3 * sin(T * 2.4)); f.mouth.scale = (.01,) * 3
 
 def zeigen(f, q, now, T):
     if not hasattr(f, 'fx'): return
@@ -128,6 +127,11 @@ def zeigen(f, q, now, T):
         for o in f.haare: o.data.materials[0] = mat('bart', '') if q['old'] else f.haarm
         f.alt = q['old']
     if hid: return
+    if q['burst'] is not None and T - q['burst'] < 1.6:           # Eis zerspringt
+        u = T - q['burst']; g = f.size
+        for o in f.fx.get('splitter', []):
+            v = o['v']; w = (1 - math.exp(-u * 2)) / 2; z = o['z'] * g + v[2] * g * u - 5.5 * u * u; r_ = o['r']; st = min(u, .8); o.location = f.root.location + Vector((v[0] * w, v[1] * w, 0)) * g * 1.6; o.location.z = max(.06, z)
+            o.rotation_euler = [x * st for x in r_]; o.scale = (g * 1.2 * min(1, (1.6 - u) * 3),) * 3; hide(o, False)
     if q['ghost']:
         hide(f.root, True)
         for o in f.fuesse: hide(o, False)
@@ -138,7 +142,7 @@ def zeigen(f, q, now, T):
         _an(f, 'bball')
     if q['baby']: _an(f, 'baby')
     if q['freeze'] is not None:
-        _an(f, 'eis'); p = min(1, (T - q['freeze']) * 7); f.fx['eis'][0].parent.scale = (1, 1, max(.02, p))
+        _an(f, 'eis'); u = T - q['freeze']; p = 1 - math.exp(-u * 11) * cos(u * 13) if u < 2 else 1; w = f.fx['eis'][0].parent; w.scale = (1 + .12 * math.exp(-u * 7) * sin(u * 30) if u < 2 else 1, 1, max(.02, p))
     if q['mute'] is not None: _an(f, 'stumm'); w = f.fx['stumm'][0].parent; w.rotation_euler.z = .25 * sin(T * 2); w.scale = (1.15 * (1 + .5 * math.exp(-(T - q['mute']) * 7)),) * 3
     if (q['sleep'] is not None or 'snore' in akt) and 'zzz' in f.fx:
         hp = f.head.matrix_world @ Vector((.1, -.5, .9)); s = f.root.scale.x

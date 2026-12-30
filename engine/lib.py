@@ -102,35 +102,45 @@ FONT = bpy.data.fonts.load(next(p for p in [os.environ.get('FONT', ''), 'C:/Wind
 def text(name, body, size, loc, m, parent=None, rot=(pi / 2, 0, 0)):
     cu = bpy.data.curves.new(name, 'FONT'); cu.body = body; cu.size = size; cu.font = FONT; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
     cu.materials.append(m); o = bpy.data.objects.new(name, cu); COL.objects.link(o); o.location = loc; o.rotation_euler = rot; o.parent = parent; return o
+_NACH = {}                                                         # Nachkommen merken: children_recursive durchsucht jedes Mal die ganze Szene
 def hide(o, h):
-    o.hide_render = h
-    for c in o.children_recursive: c.hide_render = h
+    if o.name not in _NACH: _NACH[o.name] = [o, *o.children_recursive]
+    for c in _NACH[o.name]:
+        if c.hide_render != h: c.hide_render = h                  # nur echte Aenderungen, jede kostet Blender viel Zeit
 
 # ---------------------------------------------------------------- Figur (schaut nach -Y)
 LEG, TOR = 1.2, 1.25
+KNOE = .2; BEIN = (LEG - KNOE) / 2; SCHULTER = TOR - .14; OARM, UARM = .42, .58          # Knoechelhoehe, halbes Bein, Schulter, Ober- und Unterarm bis zur Handmitte
 class Figure: pass
 def figure(name, loc, rotz, scale, skin, shirt, pants, shoe, hair, style, mouth='smile', head=1.0):
     f = Figure(); f.name = name
     f.root = empty(name, loc); f.root.rotation_euler.z = rotz; f.root.scale = (scale,) * 3
     f.hip = empty(name + 'hip', (0, 0, LEG), f.root); sock = mat('sock', 'f4f4f4')
-    f.legs, f.feet = [], []; shirt, pants, hair = eigen(shirt, 'S'), eigen(pants, 'H'), eigen(hair, 'F'); stoff(shirt); stoff(pants, 60, .2, .1); straehnen(hair); naht = mat('nahtfaden', 'e9e4d8', .8)
-    for sx in (-1, 1):
-        f.legs.append(box(name + 'leg', (.56, .58, LEG - .22), (sx * .3, 0, 0), pants, f.hip, .05, off=(0, 0, -(LEG - .22) / 2)))
-        box(name + 'tasche', (.22, .03, .2), (sx * .3, -.29, -.2), pants, f.legs[-1], .02).location = (0, -.295, -.24); box(name + 'saum', (.58, .6, .05), (0, 0, -(LEG - .22) + .05), pants, f.legs[-1], .015)
+    f.legs, f.shins, f.feet = [], [], []; shirt, pants, hair = eigen(shirt, 'S'), eigen(pants, 'H'), eigen(hair, 'F'); stoff(shirt); stoff(pants, 60, .2, .1); straehnen(hair); naht = mat('nahtfaden', 'e9e4d8', .8)
+    f.becken = box(name + 'becken', (1.17, .6, .3), (0, 0, LEG), pants, f.root, .06, off=(0, 0, -.1))
+    for sx in (-1, 1):                                            # Oberschenkel, Unterschenkel und Fuss haengen an root, glied() stellt sie
+        th, sh = empty(name + 'legw', (sx * .3, 0, LEG), f.root), empty(name + 'shinw', (sx * .3, 0, LEG - BEIN), f.root); f.legs.append(th); f.shins.append(sh)
+        box(name + 'leg', (.56, .58, BEIN + .1), (0, 0, 0), pants, th, .05, off=(0, 0, -BEIN / 2)); box(name + 'tasche', (.22, .03, .2), (0, -.295, -.24), pants, th, .02)
+        zyl = cone(name + 'knie', .285, .285, .552, (0, 0, 0), pants, sh, 20, (0, pi / 2, 0)); zyl.data.shade_smooth()
+        box(name + 'wade', (.555, .575, BEIN), (0, 0, 0), pants, sh, .05, off=(0, 0, -BEIN / 2)); box(name + 'saum', (.58, .6, .05), (0, 0, -BEIN + .03), pants, sh, .015)
+        box(name + 'sock', (.46, .46, .7), (0, 0, -BEIN + .3), sock, sh, .05)
         ft = empty(name + 'foot', (sx * .3, 0, 0), f.root); f.feet.append(ft)
-        box(name + 'shoe', (.6, .76, .24), (0, -.07, .14), shoe, ft, .07); box(name + 'sole', (.64, .82, .07), (0, -.07, .035), mat('sohle', 'ecebe6', .7), ft, .02); box(name + 'sock', (.46, .46, .85), (0, 0, .55), sock, ft, .04)
+        box(name + 'shoe', (.6, .76, .24), (0, -.07, .14), shoe, ft, .07); box(name + 'sole', (.64, .82, .07), (0, -.07, .035), mat('sohle', 'ecebe6', .7), ft, .02)
         for k in range(3): box(name + 'senkel', (.3, .035, .035), (0, -.2 - k * .09, .262), WHITE if shoe != WHITE else mat('senkel', '9aa3b5'), ft, .01, (0, 0, .12 * (-1) ** k))
         box(name + 'kappe', (.5, .16, .13), (0, -.4, .12), mat('kappe', 'f4f4f4', .5), ft, .04)
     box(name + 'torso', (1.2, .62, TOR), (0, 0, TOR / 2), shirt, f.hip, .07)
     box(name + 'belt', (1.24, .66, .14), (0, 0, .07), mat('guertel', '2b2b33', .5), f.hip, .03); box(name + 'buckle', (.24, .05, .13), (0, -.335, .07), mat('silber', 'c9ced8', .3), f.hip, .02)
     box(name + 'kragen', (.66, .5, .1), (0, -.03, TOR), shirt, f.hip, .04); box(name + 'saumt', (1.225, .645, .05), (0, 0, .19), shirt, f.hip, .02)
-    f.arms = []; skinf = eigen(skin, 'D')
+    f.arms, f.fore, f.hand = [], [], []; skinf = eigen(skin, 'D')
     if not skinf.get('d'): skinf['d'] = 1; q = next(n for n in skinf.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color']; q.default_value = [x * .55 for x in q.default_value[:3]] + [1]
-    for sx in (-1, 1):
-        a = empty(name + 'arm', (sx * .87, 0, TOR - .14), f.hip); f.arms.append(a)
-        box(name + 'sleeve', (.5, .56, .72), (0, 0, -.22), shirt, a, .06); box(name + 'hand', (.46, .5, .6), (0, 0, -.84), skin, a, .07)
-        box(name + 'cuff', (.54, .6, .09), (0, 0, -.55), shirt, a, .03); box(name + 'thumb', (.13, .17, .26), (-sx * .25, -.12, -.78), skin, a, .05)
-        for k in (-1, 0, 1): box(name + 'finger', (.02, .05, .2), (k * .115, -.243, -1.05), skinf, a, 0)
+    for sx in (-1, 1):                                            # Oberarm und Unterarm haengen am Oberkoerper, die Hand am Unterarm
+        a, v = empty(name + 'arm', (sx * .87, 0, SCHULTER), f.hip), empty(name + 'fore', (sx * .87, 0, SCHULTER - OARM), f.hip); f.arms.append(a); f.fore.append(v)
+        box(name + 'sleeve', (.5, .56, OARM + .2), (0, 0, 0), shirt, a, .06, off=(0, 0, -(OARM - .1) / 2))
+        zyl = cone(name + 'elle', .262, .262, .492, (0, 0, 0), shirt, v, 20, (0, pi / 2, 0)); zyl.data.shade_smooth()
+        box(name + 'sleeve2', (.495, .54, .2), (0, 0, -.1), shirt, v, .04); box(name + 'cuff', (.54, .6, .09), (0, 0, -.17), shirt, v, .03)
+        box(name + 'hand', (.46, .5, .58), (0, 0, -.45), skin, v, .09); box(name + 'thumb', (.13, .17, .26), (-sx * .25, -.12, -.4), skin, v, .05)
+        for k in (-1, 0, 1): box(name + 'finger', (.02, .05, .2), (k * .115, -.243, -.66), skinf, v, 0)
+        f.hand.append(empty(name + 'hr', (0, 0, -UARM), v))
     f.head = empty(name + 'head', (0, 0, TOR + .02), f.hip); f.head.scale = (head,) * 3
     box(name + 'face', (1.0, .94, .94), (0, 0, .49), skin, f.head, .17)
     y = -.475; f.eyes = []
@@ -142,7 +152,8 @@ def figure(name, loc, rotz, scale, skin, shirt, pants, shoe, hair, style, mouth=
     box(name + 'nase', (.1, .07, .08), (0, -.485, .45), skin, f.head, .03)
     f.brows = [box(name + 'brow', (.21, .05, .05), (sx * .2, y, .78), hair, f.head, .015) for sx in (-1, 1)]
     f.mouth = arc(name + 'smile', .16, .09, .022, (0, y - .005, .33), f.head)
-    f.open = ball(name + 'open', .12, (0, y, .28), mat('mouth', '5c1420', .6), f.head, (1, .2, .01))
+    f.open = empty(name + 'openw', (0, y - .012, .3), f.head); mundform(name, f.open)
+    f.lach = [arc(name + 'lach', .1, -.09, .028, (sx * .2, y - .012, .56), f.head) for sx in (-1, 1)]
     f.flat = mouth == 'flat'; f.hs = head; f.haarm = hair; f.fx = {}; f.stand = []
     top = 1.0
     if style == 'messy':
@@ -171,23 +182,55 @@ def figure(name, loc, rotz, scale, skin, shirt, pants, shoe, hair, style, mouth=
     elif style == 'crown':
         box(name + 'h', (1.08, 1.0, .24), (0, .04, .95), hair, f.head, .1); top = 1.6; crown(name, f.head, 1.07)
     f.top = top
-    f.hand_r = empty(name + 'hr', (0, -.1, -1.12), f.arms[1])
-    return f
+    f.hand_r = f.hand[1]; return f
 def crown(name, parent, z):
     g = mat('gold', 'ffc928', .3); cone(name + 'kr', .5, .52, .3, (0, 0, z + .15), g, parent, 8)
     for i in range(8): a = i * pi / 4; cone(name + 'kz', .09, .0, .22, (cos(a) * .46, sin(a) * .46, z + .4), g, parent, 4)
-def stretch(f, s):
-    f.hip.location.z = LEG * s
-    for l in f.legs: l.scale.z = max(.2, (LEG * s - .22 - min(.55, max(0, s - 1) * .7)) / (LEG - .22))
+def mundform(name, p):
+    """Offener Mund: oben fast gerade, unten rund, mit Zaehnen und Zunge. Einheit: 1 breit, 1 hoch, haengt an p."""
+    def blatt(n, pts, y, m):
+        bm = bmesh.new(); vs = [bm.verts.new((x, y, z)) for x, z in pts]; f = bm.faces.new(vs); bm.normal_update()
+        if f.normal.y > 0: f.normal_flip()
+        obj(name + n, bm, (0, 0, 0), m, p)
+    N = 18; unten = lambda t, w=1, h=1: (-.5 * w * cos(t * pi), -.86 * h * sin(t * pi) ** .8)
+    oben = [(.5 * cos(i / 8 * pi), .14 * sin(i / 8 * pi)) for i in range(1, 8)]
+    blatt('mund', [unten(i / N) for i in range(N + 1)] + oben, 0, mat('mouth', '5c1420', .6))
+    blatt('zunge', [(.3 * cos(i / 14 * 2 * pi), -.62 + .2 * sin(i / 14 * 2 * pi)) for i in range(14)], -.004, mat('zunge', 'e8596a', .5))
+    blatt('zaehne', [(-.43, -.17), (.43, -.17)] + [(.47 * cos(i / 8 * pi), .02 + .1 * sin(i / 8 * pi)) for i in range(9)], -.008, mat('zahn', 'fbfaf5', .35))
+def glied(o, u, S, H, L1, L2, pol, sx=1, dehn=1.0):
+    """Zwei Knochen (o, u) von S nach H mit Knick Richtung pol. Gibt den erreichten Endpunkt zurueck. sx=-1: Knick nach vorne (Knie)."""
+    S, H = Vector(S), Vector(H); d = H - S; L = max(.02, d.length); a = d / L; k = min(dehn, max(1.0, L / (L1 + L2) * 1.002)); l1, l2 = L1 * k, L2 * k
+    L = max(abs(l1 - l2) + .01, min(L, (l1 + l2) * .9995)); b = Vector(pol); b -= a * b.dot(a)
+    if b.length < 1e-4: b = Vector((0, 1, 0)) - a * a.y
+    b.normalize(); c = (l1 * l1 + L * L - l2 * l2) / (2 * l1 * L); c = max(-1, min(1, c)); E = S + a * (l1 * c) + b * (l1 * math.sqrt(1 - c * c)); Z = S + a * L
+    x = a.cross(b) * sx
+    for ob, P, Q, sk in ((o, S, E, l1 / L1), (u, E, Z, l2 / L2)):
+        z = (P - Q).normalized(); y = z.cross(x).normalized(); ob.location = P; ob.rotation_mode = 'QUATERNION'
+        ob.rotation_quaternion = Matrix((x, y, z)).transposed().to_quaternion(); ob.scale.z = sk
+    return Z
+def arm_zu(f, i, ziel):
+    """Hand i (0 links im Bild, 1 rechts) an einen Punkt im Oberkoerper-Raum fuehren, der Ellenbogen knickt von selbst"""
+    sx = (-1, 1)[i]; hoch = ss(-.75, .15, ziel[2] - SCHULTER); return glied(f.arms[i], f.fore[i], (sx * .87, 0, SCHULTER), ziel, OARM, UARM, (sx * .95 * hoch, .15 + .6 * (1 - hoch), -.4 * hoch), 1, 1.18)
+def bein_zu(f, i, huefte, fuss, kipp, h):
+    """Bein i von der Huefte zum Fuss, das Knie knickt nach vorne. h = Beinlaenge (1 = normal)"""
+    L = (LEG * h - KNOE) / 2; sock = min(.5, max(0, h - 1) * .7); fuss = Vector(fuss); kn = fuss + Vector((0, KNOE * sin(kipp), KNOE * cos(kipp)))
+    e = glied(f.legs[i], f.shins[i], huefte, kn, L, L, (0, -1, .15), -1); fuss += e - kn; f.feet[i].location = fuss; f.feet[i].rotation_euler = (-kipp, 0, 0)
+    f.legs[i].scale.z = L / BEIN
+    for o in f.shins[i].children:
+        n = o.name
+        if 'wade' in n: o.scale.z = max(.15, (L - sock) / BEIN)
+        elif 'saum' in n: o.location.z = -(L - sock) + .03
+        elif 'sock' in n: o.location.z = -L + .3
+    f.shins[i].scale.z = 1
 
 # ---------------------------------------------------------------- Requisiten
 def prop(kind, parent):
-    r = empty('prop', (0, 0, 0), parent); r.rotation_euler = (1.75, 0, 0)
+    r = empty('prop', (0, 0, 0), parent)
     if kind == 'broccoli':
         cone('stem', .1, .14, .5, (0, 0, .1), mat('stem', 'a8d977', .8), r, 8)
         for i in range(7): a = i * 1.05; q = .2 if i else 0; ball('flo', .19, (cos(a) * q, sin(a) * q, .45 + (0 if i else .12)), mat('flo', '2f9e44', .95), r, low=True)
-    elif kind == 'ball': r.rotation_euler = (0, 0, 0); ball('ball', .32, (0, -.15, -.25), mat('ballo', 'f07a26', .7), r)
-    elif kind == 'phone': box('ph', (.36, .06, .62), (0, -.2, .1), BLACK, r, .04, (-1.75, 0, 0)); box('sc', (.3, .02, .52), (0, -.24, .1), mat('screen', '5ab8ff', .2, 1.5), r, .02, (-1.75, 0, 0))
+    elif kind == 'ball': r.rotation_euler = (0, 0, 0); ball('ball', .34, (0, -.1, .42), mat('ballo', 'f07a26', .7), r)
+    elif kind == 'phone': box('ph', (.36, .06, .62), (0, -.2, .1), BLACK, r, .04); box('sc', (.3, .02, .52), (0, -.24, .1), mat('screen', '5ab8ff', .2, 1.5), r, .02)
     elif kind == 'book': box('bk', (.6, .2, .75), (0, -.1, .2), mat('book', 'c0392b', .6), r, .03); box('pg', (.55, .21, .7), (.03, -.1, .2), WHITE, r, .01)
     elif kind == 'cake': cone('ck', .35, .35, .35, (0, 0, .3), mat('cake', 'f7c7d9', .6), r, 20); cone('ic', .36, .36, .08, (0, 0, .5), WHITE, r, 20); cone('ca', .03, .03, .2, (0, 0, .64), mat('kerze', 'ff4d6d'), r, 8)
     elif kind == 'icecream': cone('cn', .02, .18, .55, (0, 0, .1), mat('waffel', 'd9a05b', .8), r, 10, (pi, 0, 0)); ball('sc', .2, (0, 0, .45), mat('eis', 'ff9ec4', .6), r)

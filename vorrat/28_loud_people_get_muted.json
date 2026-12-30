@@ -109,7 +109,7 @@
      "text": "Ah. Finally. Peace.",
      "shot": "close:teacher",
      "act": {
-      "teacher": "laugh"
+      "teacher": "crossed laugh@peace"
      }
     },
     {
@@ -118,6 +118,9 @@
      "shot": "close:max",
      "act": {
       "max": "cry"
+     },
+     "hand": {
+      "max": "waffles@waffles"
      }
     },
     {
@@ -125,7 +128,7 @@
      "text": "You get your voice back when you learn to whisper.",
      "shot": "medium:teacher",
      "act": {
-      "teacher": "point"
+      "teacher": "hips point:max@back"
      }
     }
    ]
@@ -147,7 +150,7 @@
      "text": "I tried everything. I jumped. I clapped. I did a whole dance about waffles.",
      "shot": "medium:max",
      "act": {
-      "max": "dance"
+      "max": "jump@jumped clap@clapped dance@dance"
      }
     },
     {
@@ -164,7 +167,10 @@
      "text": "At lunch, I pointed at the pizza. They gave me a salad.",
      "shot": "close:max",
      "act": {
-      "max": "point"
+      "max": "point shock@salad"
+     },
+     "hand": {
+      "max": "salad@salad"
      }
     },
     {
@@ -305,7 +311,7 @@
      "text": "I am so proud. You finally learned it.",
      "shot": "close:teacher",
      "act": {
-      "teacher": "nod"
+      "teacher": "clap nod@proud"
      }
     },
     {
@@ -329,14 +335,17 @@
      "text": "Waffles! I had waffles! With syrup!",
      "shot": "medium:max",
      "act": {
-      "max": "cheer jump"
+      "max": "cheer jump@syrup"
      },
      "then": {
       "max": "mute"
      },
      "sfx": [
       "error"
-     ]
+     ],
+     "hand": {
+      "max": "waffles@waffles"
+     }
     },
     {
      "say": "teacher",

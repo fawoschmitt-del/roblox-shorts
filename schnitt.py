@@ -1,5 +1,6 @@
 """Ton, Musik, Untertitel, Video.  blender -b --factory-startup -P schnitt.py -- <videoordner> [ton]"""
 import bpy, aud, numpy as np, wave, os, sys, json, glob, zlib, random
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'engine')); from lesen import lesen
 A = sys.argv[sys.argv.index('--') + 1:]; V = os.path.abspath(A[0])
 ST = json.load(open(os.path.join(V, 'story.json'), encoding='utf8')); TL = json.load(open(os.path.join(V, 'timing.json')))
 SR, FPS = 44100, 30; END = round(TL['end'] * FPS); N = int(SR * END / FPS); BE = TL['beats']
@@ -27,15 +28,21 @@ FX = dict(pop=('pluck', .12), grow=('powerUp', .1), big=('powerUp', .1), shrink=
 def fx(name, t, k=0):
     if name == 'whoosh': whoosh(t); return
     if name in FX: n, g = FX[name]; add(S_(n, k), t, g)
+VON_SELBST = dict(push=('hit', .3), slip=('fall', .45), melt=('glass', .1), enter=('schritte', 0), exit=('schritte', 0), to=('schritte', 0))   # Aktion -> Geraeusch, Verzoegerung
 k = 0
 for b in BE:
     sb = ST['scenes'][b['scene']]['beats'][b['beat']]
     for name in sb.get('sfx', []): fx(name, b['t'] - .05, k); k += 1
+    laut = set(sb.get('sfx', []))
     for acts, t0 in ((sb.get('act', {}), b['t'] - .05), (sb.get('then', {}), b['t'] + b['d'] + .05)):
         done = set()
         for al in acts.values():
-            for a in str(al).split():
-                if a in FX and a not in done and a not in sb.get('sfx', []): fx(a, t0, k); k += 1; done.add(a)
+            for a, z, t in lesen(b, al, t0):
+                n, dt = VON_SELBST.get(a, (a, 0))
+                if n == 'schritte': [add(S_('footstep', k + q), t + .06 + q * .2, .1) for q in range(4)]
+                elif n in FX and (a, t) not in done and not laut & {a, n}: fx(n, t + dt, k); k += 1; done.add((a, t))
+    for al in sb.get('auf', {}).values():                    # etwas faellt auf den Kopf
+        for tok in al.split(): fx('drop', lesen(b, 'x@' + tok.partition('@')[2], b['t'])[0][2] + .2, k)
     if b['beat'] == 0 and b['scene'] > 0: whoosh(b['cut'])
 for t in [.02] + [w[1] - .02 for v_, w in zip(BE[0]['words'], BE[0]['words'][1:]) if v_[0][-1] in '.!?'][-1:]: add(S_('impactPunch_heavy'), t, .45)   # Schlag zum Aufhaenger und zum Kamerasprung (cloud/look.py)
 # ---------------------------------------------------------------- Musik nach Stimmung

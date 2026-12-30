@@ -70,7 +70,7 @@
      "shot": "two:chad,max",
      "act": {
       "chad": "slip",
-      "max": "point"
+      "max": "point:chad"
      },
      "sfx": [
       "fall"
@@ -90,7 +90,7 @@
      "text": "This morning I was the king of this hallway!",
      "shot": "medium:chad",
      "act": {
-      "chad": "laugh"
+      "chad": "laugh brag@king"
      }
     },
     {
@@ -98,8 +98,8 @@
      "text": "Oops! Watch your step, Max!",
      "shot": "two:chad,max",
      "act": {
-      "chad": "laugh",
-      "max": "slip"
+      "chad": "push:max laugh@watch",
+      "max": "slip@watch"
      },
      "sfx": [
       "hit"
@@ -110,7 +110,7 @@
      "text": "Everybody laughed. Then Chad took one step.",
      "shot": "medium:chad",
      "act": {
-      "chad": "nod"
+      "chad": "brag nod@then"
      }
     },
     {
@@ -162,7 +162,7 @@
      "text": "It's not the floor, Chad. It's you.",
      "shot": "close:max",
      "act": {
-      "max": "point"
+      "max": "shake point:chad@you"
      }
     },
     {
@@ -174,7 +174,10 @@
      },
      "sfx": [
       "crash"
-     ]
+     ],
+     "auf": {
+      "chad": "helmet@helmet"
+     }
     }
    ]
   },
@@ -272,7 +275,7 @@
      "text": "Max, I'm sorry I tripped you. It's really not funny.",
      "shot": "close:chad",
      "act": {
-      "chad": "sad"
+      "chad": "sad shrug@funny"
      }
     },
     {
@@ -291,7 +294,7 @@
      "text": "Friends? Let's walk to class. Carefully.",
      "shot": "two:chad,max",
      "act": {
-      "chad": "wave"
+      "chad": "wave give:max@lets"
      }
     },
     {

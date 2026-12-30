@@ -180,7 +180,7 @@ def tv(p):
     box('tvb', (1.45, .02, .8), (0, -.06, 1.15), m('tvbild', '4ab0ff', .3, 1.2), p, 0); return 1.7, False
 def statue(p):
     g = m('stein2', 'b9bdc4', .8); box('sock', (1.3, 1.3, 1.0), (0, 0, .5), g, p, .04)
-    f = figure('stat', (0, 0, 1.0), 0, 1.0, g, g, g, g, g, 'crown', 'flat'); f.root.parent = p; f.arms[1].rotation_euler.x = -2.6; return 5.0, False
+    f = figure('stat', (0, 0, 1.0), 0, 1.0, g, g, g, g, g, 'crown', 'flat'); f.root.parent = p; arm_zu(f, 1, (1.05, -.25, 2.05)); return 5.0, False
 def baum(p): tree(0, 0, 1.2).parent = p; return 4.5, False
 def auto(p): car(0, 0, pi / 2, 4).parent = p; return 2.0, False
 def lkw(p):
@@ -240,7 +240,52 @@ def ball_(p):
     for r in ((0, 0, 0), (pi / 2, 0, 0)): torus('bn', .3, .012, (0, 0, .3), BLACK, p, r)
     return .7, False
 
+# ---------------------------------------------------------------- Dinge fuer die Hand
+def mantel(p, c='c0392b'):
+    f = stoff(m('mantel' + c, c, .8)); g = m('mantelk', 'ffc928', .4); box('mt', (.9, .34, 1.15), (0, 0, .62), f, p, .12); box('mu', (1.02, .4, .3), (0, 0, .16), f, p, .1); box('mk', (.62, .42, .2), (0, -.02, 1.22), m('mantelp', 'f2e3c9', .9), p, .09)
+    for sx in (-1, 1): box('ma', (.28, .3, .95), (sx * .56, 0, .68), f, p, .1, (0, sx * -.18, 0))
+    for k in range(3): ball('mb', .05, (0, -.18, .35 + k * .28), g, p)
+    return 1.3, False
+def geschirr(p):
+    for k in range(4): zyl('gs', .4 - .02 * k, .05, (.02 * (-1) ** k, 0, .05 + k * .1), m('teller', 'ffffff', .3), p, 24); zyl('gr', .28, .06, (.02 * (-1) ** k, 0, .06 + k * .1), m('tellerr', '7fb6ff', .3), p, 24)
+    return .45, False
+def sack(p):
+    f = m('sack', '2f3440', .35); ball('sk', .42, (0, 0, .4), f, p, (1, .9, 1)); cone('sz', .16, .05, .22, (0, 0, .85), f, p, 10); cone('so', .05, .2, .16, (0, 0, 1.0), f, p, 8); torus('sb', .08, .03, (0, 0, .92), m('sackb', 'ff4d4d', .5), p); return 1.1, False
+def dose(p):
+    zyl('ds', .3, .95, (0, 0, .5), m('dose', '3ddc63', .25, .3), p, 24); zyl('dr', .27, 1.05, (0, 0, .525), pole(), p, 24); ball('dk', .15, (0, -.24, .56), m('teller', 'ffffff', .3), p, (1, .5, 1))
+    for sx in (-1, 1): ball('da', .045, (sx * .06, -.32, .58), BLACK, p)
+    return 1.05, False
+def zettel(p):
+    box('ze', (.8, .04, 1.0), (0, 0, .5), m('teller', 'ffffff', .3), p, .01, (0, 0, .1))
+    for k in range(5): box('zl', (.5 - .08 * (k % 3), .02, .04), (-.02 * k, -.03, .85 - k * .16), m('tinte', '3b57c4', .6), p, 0, (0, .1 * (-1) ** k, .1))
+    return 1.0, False
+def netz(p):
+    zyl('ns', .04, 1.3, (0, 0, .6), m('stiel2', 'b07a45', .6), p, 8); torus('nr', .36, .035, (0, 0, 1.6), pole(), p, (pi / 2, 0, 0)); cone('nn', .34, .05, .6, (0, .3, 1.6), m('netz', 'e9f4ff', .8), p, 12, (-pi / 2, 0, 0)); return 2.0, False
+def helm(p): h = m('helm', 'ff5a36', .25); ball('he', .62, (0, 0, .1), h, p, (1, 1, .85)); box('hr', (1.3, 1.3, .1), (0, -.05, .05), h, p, .05); box('hs', (.2, 1.25, .12), (0, 0, .56), m('teller', 'ffffff', .3), p, .05); return .7, False
+def melone(p):
+    ball('me', .5, (0, 0, .45), m('melone', '2f9e44', .45), p, (1.15, 1, .9))
+    for k in range(5): torus('ml', .49, .025, (0, 0, .45), m('melone2', '1d6b2c', .5), p, (pi / 2, 0, k * pi / 5)).scale = (1.1, .92, 1)
+    return .9, False
+def glas(p):
+    zyl('gl', .32, .7, (0, 0, .38), m('gurkgl', 'bfe8a8', .1), p, 20); zyl('gd', .34, .14, (0, 0, .8), m('deckel', 'e8323c', .4), p, 20); box('ge', (.4, .02, .3), (0, -.32, .38), m('teller', 'ffffff', .3), p, 0); ball('gg', .09, (0, -.33, .38), m('melone', '2f9e44', .45), p, (.6, .3, 1.4)); return .9, False
+def schuessel(p, inhalt, c):
+    cone('sc', .28, .52, .36, (0, 0, .2), m('schuessel', '5aa9ff', .3), p, 24); zyl('si', .48, .05, (0, 0, .37), m(inhalt, c, .5), p, 24)
+def suppe(p):
+    schuessel(p, 'suppe', 'ff9d2e'); ball('su', .07, (.15, -.1, .4), m('melone2', '1d6b2c', .5), p); zyl('sl', .03, .8, (.3, 0, .6), pole(), p, 8, (0, .5, 0)); return .9, False
+def salat(p):
+    schuessel(p, 'salat', '5fbf3a')
+    for k in range(7): ball('sb', .17, (.28 * cos(k * .9), .28 * sin(k * .9), .44 + .05 * (k % 3)), m('salat' + str(k % 2), ('7ed957', '4caf50')[k % 2], .8), p, (1.2, 1, .6), low=True)
+    for k in range(3): ball('st', .09, (.2 * cos(k * 2.1), .2 * sin(k * 2.1) - .1, .6), m('tomate', 'ff3b30', .35), p)
+    return .7, False
+def waffeln(p):
+    zyl('wt', .55, .05, (0, 0, .03), m('teller', 'ffffff', .3), p, 24)
+    for k in range(3):
+        box('wa', (.72, .72, .12), (0, 0, .13 + k * .14), m('waffel2', 'e0a244', .7), p, .04, (0, 0, .15 * k))
+        for j in (-1, 0, 1): box('wr', (.7, .04, .03), (0, j * .2, .2 + k * .14), m('waffel3', 'b97a2a', .7), p, 0, (0, 0, .15 * k))
+    box('wb', (.2, .2, .1), (0, 0, .55), m('butter', 'ffe97a', .4), p, .02); ball('ws', .3, (.05, -.1, .5), m('sirup', '8a4a12', .15), p, (1, 1, .12)); return .62, False
+
 # ---------------------------------------------------------------- Woerterbuch: Name -> (Modell, Suchwoerter)
+NIE = r'(?!)'
 DINGE = dict(
     cow=(kuh, r'cows?|calf'), dog=(hund, r'dogs?|pupp(y|ies)|doggy'), cat=(katze, r'cats?|kitt(y|en|ens)'), bird=(vogel, r'birds?|pigeons?|seagulls?|ducks?|parrots?'),
     crab=(krabbe, r'crabs?'), shark=(hai, r'sharks?'), tornado=(tornado, r'tornado(e?s)?'),
@@ -256,14 +301,16 @@ DINGE = dict(
     truck=(lkw, r'trucks?'), bike=(fahrrad, r'bikes?|bicycles?'), balloon=(ballon, r'balloons?'), kite=(drachen, r'kites?'),
     trash=(tonne, r'trash( can)?|garbage|bins?'), mailbox=(briefkasten, r'mailbox(es)?|letters?'), flowers=(blumen, r'flowers?|roses?'),
     snowman=(schneemann, r'snow ?m[ae]n'), robot=(roboter, r'robots?'), guitar=(gitarre, r'guitars?'), drum=(trommel, r'drums?'),
-    rocket=(rakete, r'rockets?'), ball=(ball_, r'balls?|basketballs?'),
+    rocket=(rakete, r'rockets?'), coat=(mantel, r'coats?|jacket'), dishes=(geschirr, r'dish(es)?|plates?'), trashbag=(sack, r'trash ?bags?'),
+    can=(dose, NIE), note=(zettel, NIE), net=(netz, NIE), helmet=(helm, NIE), melon=(melone, NIE), jar=(glas, NIE), soup=(suppe, NIE), salad=(salat, NIE), waffles=(waffeln, NIE),
+    ball=(ball_, r'balls?|basketballs?'),
 )
 OHNE = dict(tree={'klasse', 'flur', 'zimmer', 'kueche', 'laden'}, car={'klasse', 'flur', 'zimmer', 'kueche', 'laden', 'strasse'},
             ball={'court'}, shark={'klasse', 'flur', 'zimmer', 'kueche', 'laden'})   # schon im Ort oder passt nicht
 
 def finden(sc, cast):
     """Dinge der Szene in Reihenfolge ihrer ersten Erwaehnung: [(name, beat)]; Beat -1 = aus 'props'."""
-    gehalten = {cast[k]['look'].get('hold') for k in sc['cast'] if k in cast}
+    gehalten = {cast[k]['look'].get('hold') for k in sc['cast'] if k in cast} | {str(v).partition('@')[0] for b in sc['beats'] for q in ('hand', 'auf') for v in b.get(q, {}).values()}
     out = [(n, -1) for n in sc.get('props', []) if n in DINGE]
     for bi, b in enumerate(sc['beats']):
         t = re.sub(r"\blike an? \w+|rock,? paper|o'clock", '', b['text'].lower())   # Vergleiche zeigen wir nicht
@@ -285,6 +332,14 @@ def setzen(sc, cast, info, figs):
         d.root = empty('ding_' + n, q); d.root.rotation_euler.z = (-1 if q.x > 0 else 1) * .9 + (.25 if q.x > 0 else -.25)
         d.h, d.lebt = DINGE[n][0](d.root); out[n] = d
     return out
+
+def handding(name, parent, gross):
+    """Kleines Modell fuer die Hand oder auf den Kopf: groesste Seite = gross, steht auf z=0 von parent"""
+    global tisch; alt, tisch = tisch, lambda p: 0; r = empty('hd_' + name, (0, 0, 0), parent)
+    try: k = empty('hdk', (0, 0, 0), r); DINGE[name][0](k) if name in DINGE else prop(name, k)
+    finally: tisch = alt
+    bpy.context.view_layer.update(); Mi = r.matrix_world.inverted(); P = [Mi @ o.matrix_world @ Vector(c) for o in k.children_recursive if o.type == 'MESH' for c in o.bound_box]
+    lo, hi = [Vector([f(q[i] for q in P) for i in range(3)]) for f in (min, max)]; s = gross / max(hi - lo); k.scale = k.scale * s; k.location = Vector((-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z)) * s; r['h'] = (hi.z - lo.z) * s; return r
 
 def wippen(dinge, T):
     for d in dinge.values():

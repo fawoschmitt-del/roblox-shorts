@@ -102,6 +102,9 @@
      "act": {
       "max": "panic",
       "sis": "laugh"
+     },
+     "hand": {
+      "sis": "dice"
      }
     },
     {
@@ -109,7 +112,7 @@
      "text": "You rolled a two. You moved six. I can count, Max.",
      "shot": "close:sis",
      "act": {
-      "sis": "point"
+      "sis": "hips point:max@moved"
      }
     },
     {
@@ -117,7 +120,7 @@
      "text": "It was windy!",
      "shot": "low:max",
      "act": {
-      "max": "wobble"
+      "max": "wobble shrug@windy"
      }
     },
     {
@@ -125,7 +128,7 @@
      "text": "We are inside.",
      "shot": "close:sis",
      "act": {
-      "sis": "laugh"
+      "sis": "crossed laugh@inside"
      }
     }
    ]
@@ -152,7 +155,7 @@
      "text": "Oh nice! A tiny green guy. I'll be this one.",
      "shot": "medium:dad",
      "act": {
-      "dad": "cheer"
+      "dad": "enter clap@nice point:max@one"
      }
     },
     {
@@ -160,7 +163,7 @@
      "text": "Dad! It's me! Your son!",
      "shot": "low:max",
      "act": {
-      "max": "panic"
+      "max": "panic jump@me"
      }
     },
     {
@@ -168,7 +171,7 @@
      "text": "Wow. It even makes sounds.",
      "shot": "close:dad",
      "act": {
-      "dad": "shock"
+      "dad": "shock clap@sounds"
      }
     },
     {
@@ -190,7 +193,7 @@
      "text": "Dad, stop! That's Max! He cheated!",
      "shot": "close:sis",
      "act": {
-      "sis": "panic"
+      "sis": "panic point:max@max"
      }
     },
     {
@@ -198,7 +201,7 @@
      "text": "Okay. But he still owes me rent.",
      "shot": "close:dad",
      "act": {
-      "dad": "nod"
+      "dad": "nod shrug@owes"
      }
     }
    ]
@@ -248,7 +251,7 @@
      "text": "Just admit that you cheated! Then you grow back!",
      "shot": "close:sis",
      "act": {
-      "sis": "point"
+      "sis": "hips point:max@cheated"
      }
     },
     {
@@ -256,7 +259,7 @@
      "text": "Never! A champion never gives up!",
      "shot": "low:max",
      "act": {
-      "max": "angry"
+      "max": "angry brag@champion"
      }
     },
     {
@@ -299,7 +302,7 @@
      "text": "And poof. I was back.",
      "shot": "wide",
      "act": {
-      "max": "big big",
+      "max": "big big cheer",
       "sis": "cheer"
      },
      "sfx": [
@@ -311,7 +314,7 @@
      "text": "Wait. My birthday?",
      "shot": "close:sis",
      "act": {
-      "sis": "shock"
+      "sis": "shock hips@my"
      }
     },
     {
@@ -328,6 +331,9 @@
      "shot": "medium:sis",
      "act": {
       "sis": "cheer"
+     },
+     "hand": {
+      "sis": "dice"
      }
     },
     {
@@ -335,7 +341,7 @@
      "text": "Sophie. That is a two.",
      "shot": "close:max",
      "act": {
-      "max": "think"
+      "max": "think crossed@two"
      },
      "then": {
       "sis": "small"
@@ -357,7 +363,7 @@
      "text": "Dad! I found you a new one!",
      "shot": "close:max",
      "act": {
-      "max": "laugh"
+      "max": "cheer@dad laugh@new"
      }
     }
    ]
