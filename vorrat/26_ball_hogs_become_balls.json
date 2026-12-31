@@ -148,9 +148,9 @@
     {
      "say": "narrator",
      "text": "We dribbled him. For twenty minutes.",
-     "shot": "wide",
+     "shot": "two:max,jake",
      "act": {
-      "max": "jump",
+      "max": "tap:jake@dribbled tap:jake@twenty tap:jake@minutes",
       "crowd": "cheer"
      },
      "sfx": [

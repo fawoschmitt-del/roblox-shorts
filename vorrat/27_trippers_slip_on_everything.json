@@ -194,9 +194,10 @@
     {
      "say": "narrator",
      "text": "After school, I followed him to the supermarket. For science.",
-     "shot": "medium:chad",
+     "shot": "two:chad,max",
      "act": {
-      "chad": "walk"
+      "chad": "walk",
+      "max": "walk"
      }
     },
     {
@@ -204,7 +205,7 @@
      "text": "He slipped on a grape. Then he slipped on a wet floor sign.",
      "shot": "wide",
      "act": {
-      "chad": "slip",
+      "chad": "slip@slipped slip@slipped#2",
       "crowd": "laugh"
      },
      "sfx": [
@@ -222,7 +223,7 @@
     {
      "say": "narrator",
      "text": "Then he saw the giant cereal tower.",
-     "shot": "low:chad",
+     "shot": "see:cereal",
      "act": {
       "chad": "scared"
      },
@@ -241,14 +242,18 @@
     {
      "say": "narrator",
      "text": "He breathed.",
-     "shot": "wide",
+     "shot": "two:chad,max",
      "act": {
-      "chad": "slip",
+      "chad": "shock slip@0.9",
+      "max": "shock",
       "crowd": "panic"
      },
      "sfx": [
       "crash"
-     ]
+     ],
+     "auf": {
+      "chad": "cereal@0.5"
+     }
     },
     {
      "say": "chad",
@@ -258,6 +263,10 @@
       "chad": "fall"
      }
     }
+   ],
+   "props": [
+    "cereal",
+    "sign"
    ]
   },
   {

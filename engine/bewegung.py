@@ -61,11 +61,11 @@ def angry(f, p, u, T, w, hz):
 def shock(f, p, u, T, w, hz):
     k = sin(u / .34 * pi) if u < .34 else 0; g = ss(1.15, 1.4, u); z = .015 * sin(T * 34); p['z'] += .5 * k; p['sq'] += .16 * k; p['hy'] = .16 * ss(0, .2, u) * (1 - g); p['rx'] = lerp(-.2, .1, g); p['nk'] = lerp(.05, .1, g); p['h'] -= .06
     if k: fuss(p, 0, -.12, .1, .1); fuss(p, 1, .12, .1, .1)
-    hand(p, 'b', lerp(1.32, HALB(f) + .3, g) + z, lerp(-.4, -.3, g), lerp(1.3, MUND(f) - .05, g)); gesicht(p, es=1.25, eh=1.12, bu=.15, mo=1, mw=.8, sm=-.4)
+    hand(p, 'b', lerp(1.32, HALB(f) + .3, g) + z, lerp(-.4, -.3, g), lerp(1.3, MUND(f) - .05, g)); gesicht(p, es=1.25, eh=1.12, bu=.15, mo=1, mw=.8, sm=.3)
 def panic(f, p, u, T, w, hz):
-    q = T * 14 + f.seed; p['x'] += .2 * sin(T * 3.1 + f.seed) * f.size; p['yaw'] += .55 * cos(T * 3.1 + f.seed); p['rx'] = .06; p['nz'] = .25 * sin(T * 9); p['nx'] = -.08; p['h'] -= .05 + .05 * sin(q * 2)
+    q = T * 14 + f.seed; p['x'] += .2 * sin(T * 3.1 + f.seed) * f.size; p['yaw'] += .3 * cos(T * 3.1 + f.seed); p['rx'] = .06; p['nz'] = .25 * sin(T * 9); p['nx'] = -.08; p['h'] -= .05 + .05 * sin(q * 2)
     for i in (0, 1): c = sin(q + i * pi); fuss(p, i, 0, .25 * cos(q + i * pi), .42 * max(0, c), .5 * max(0, c))
-    hand(p, 'l', 1.2 + .15 * sin(T * 17), -.25 + .3 * sin(T * 13), 1.75 + .32 * sin(T * 16)); hand(p, 'r', 1.2 - .15 * sin(T * 17), -.25 - .3 * sin(T * 13), 1.75 - .32 * sin(T * 16))
+    hand(p, 'l', 1.25 + .15 * sin(T * 17), -.05 + .25 * sin(T * 13), 1.75 + .32 * sin(T * 16)); hand(p, 'r', 1.25 - .15 * sin(T * 17), -.05 - .25 * sin(T * 13), 1.75 - .32 * sin(T * 16))
     gesicht(p, mo=.95, mw=1.25, sm=-1, bt=-.45, bu=.11, es=1.1)
 def scared(f, p, u, T, w, hz):
     z = sin(T * 38); i = int((T + f.seed) / .55); r = rnd(f.name, i) * 2 - 1; p['h'] -= .24 + .015 * z; p['hx'] = .03 * z; p['rx'] = .1; p['nk'] = -.05; p['nz'] = .4 * r; p['gx'] = .05 * r; p['nx'] = -.05

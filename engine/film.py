@@ -35,7 +35,7 @@ import dinge                                                    # Dinge aus dem 
 PROPS = dinge.setzen(SC, ST['cast'], INFO, list(CAST.values()))
 def _spec(bi): b = SC['beats'][bi]; return b.get('shot') or ('close' if b.get('say', 'narrator') in CAST else 'wide')
 SEE = {d.beat: n for n, d in PROPS.items() if d.beat >= 0}   # erste Erwaehnung: Kamera zeigt das Ding
-SK = ['f5c199', '8d5a3a', 'ffddb8', 'e0a878', '6f4630']; SH = ['f15fa6', '37b36a', 'ffc928', 'f2f2f2', 'ff8a3d', '43b7e8', '9a6be0']
+SK = ['f5c199', '8d5a3a', 'ffddb8', 'e0a878', '6f4630']; SH = dict(pink='f15fa6', red='e5484d', yellow='ffc928', white='f2f2f2', orange='ff8a3d', blue='43b7e8', purple='9a6be0'); SH = [h for n, h in SH.items() if n not in {c['look'].get('shirt') for k, c in ST['cast'].items() if k in SC['cast']}]   # Gruen traegt nur Max, und niemand traegt die Farbe einer Hauptfigur
 HR = ['2a1b18', 'ff8a1f', 'f0c860', '6b3f22', '8c2f2f']; STY = ['bun', 'cap', 'long', 'slab', 'messy']
 CROWD = []; (x0, x1), (y0, y1) = INFO['crowd']; y0 = min(max(y0, 1.7), y1 - .4)      # Statisten stehen klar hinter den Hauptfiguren
 for i in range(SC.get('extras', 0)):
@@ -43,9 +43,9 @@ for i in range(SC.get('extras', 0)):
         p = (R.uniform(x0, x1), R.uniform(y0, y1))
         if all((p[0] - c.base.x) ** 2 + (p[1] - c.base.y) ** 2 > (2.6 if c in CROWD else 3.4) for c in CROWD + list(CAST.values()) + list(PROPS.values())): break
     j = R.randrange(100); s = SIZE.get('crowd', R.uniform(.82, 1.02))
-    f = figure(f'p{i}', (*p, 0), R.uniform(-.4, .4), s, mat('sk' + SK[j % 5], SK[j % 5]), mat('sh' + SH[j % 7], SH[j % 7]),
+    f = figure(f'p{i}', (*p, 0), R.uniform(-.4, .4), s, mat('sk' + SK[j % 5], SK[j % 5]), mat('sh' + SH[j % len(SH)], SH[j % len(SH)]),
                [mat('jeans', '35508f'), mat('dk', '3b3f4d'), mat('beige', 'd2a468')][j % 3], [WHITE, BLACK][j % 2], mat('hr' + HR[j % 5], HR[j % 5]), STY[j % 5])
-    extras(f, [['glasses'], ['hood'], [], ['mustache'] if s > .9 else [], ['glasses', 'hood'], []][j % 6], mat('sh' + SH[j % 7], SH[j % 7]))
+    extras(f, [['glasses'], ['hood'], [], ['mustache'] if s > .9 else [], ['glasses', 'hood'], []][j % 6], mat('sh' + SH[j % len(SH)], SH[j % len(SH)]))
     f.base, f.rot0, f.size, f.hold, f.key = Vector((*p, 0)), f.root.rotation_euler.z, s, None, f'p{i}'; CROWD.append(f)
 ALL = list(CAST.values()) + CROWD
 for i, f in enumerate(ALL): f.seed = i * 1.37
@@ -108,7 +108,7 @@ def stand(T):
         if a == 'push' and z and u > .3:                         # der Geschubste fliegt ein Stueck weg
             st[z]['px'] += .55 * (1 if z.base.x + st[z]['px'] > f.base.x + st[f]['px'] else -1) * ss(0, .3, u - .3)
             if u < 1.8: now[z].append(('geschubst', u - .3, f))
-        if T < ende and (a not in PERSIST or a in ('walk', 'run')): now[f].append((a, u, z))
+        if T < ende and (a not in PERSIST or a in ('walk', 'run')): now[f] = [x for x in now[f] if x[0] != a] + [(a, u, z)]     # zweimal ausrutschen: das zweite Mal zaehlt
     return st, now
 
 def beat_at(T):
@@ -148,7 +148,7 @@ for art, H_ in TRAGEN.items():
         for b in BEATS:
             v = SC['beats'][b['beat']].get(art, {}).get(k)
             for tok in ([''] if v == '' else (v or '').split()): n, _, w = tok.partition('@'); L.append((zeit(b, w, b['cut'] - .5 if not w else b['t']), n))   # "coat@she @good" = nehmen bei she, loslassen bei good
-        if L: H_[f] = [(t, dinge.handding(n, f.hand[1] if art == 'hand' else None, .62 if art == 'hand' else 1.0) if n else None) for t, n in L]
+        if L: H_[f] = [(t, dinge.handding(n, f.hand[1] if art == 'hand' else None, .62 if art == 'hand' else 2.2 if n == 'cereal' else 1.0) if n else None) for t, n in L]
 def _traegt(art, f, T):
     r = (0, None)
     for t, o in TRAGEN[art].get(f, ()):
@@ -166,7 +166,7 @@ def tragen(st, T):
             if art == 'hand': o.scale = (max(.01, k),) * 3; o.location = (0, -.06, .1)
             else:                                                 # faellt von oben auf den Kopf oder den Eisblock
                 g = f.size * q['m']; eis = q['freeze'] is not None; M = f.root.matrix_world if eis else f.head.matrix_world; sq = math.exp(-(u - .3) * 7) * sin((u - .3) * 24) * .25 if u > .3 else 0
-                o.location = M @ Vector((0, -.1, LEG + TOR + 1.72 if eis else f.top - .22)) + Vector((0, 0, 3.2 * (1 - min(1, u / .3)) ** 1.5 * (u < .3))); o.rotation_euler = (0, f.root.rotation_euler.y + .05 * sin(T * 2.1), f.root.rotation_euler.z); o.scale = (g * (1 + .5 * sq), g * (1 + .5 * sq), g * (1 - sq))
+                o.location = M @ Vector((0, -.1, LEG + TOR + 1.72 if eis else f.top - .22)) + Vector((0, 0, 3.2 * (1 - min(1, u / .3)) ** 1.5 * (u < .3))); o.rotation_euler = (0, f.root.rotation_euler.y + .05 * sin(T * 2.1), f.root.rotation_euler.z); g = max(g, min(.45, 2 * g)); o.scale = (g * (1 + .5 * sq), g * (1 + .5 * sq), g * (1 - sq))     # auf Winzlingen wirkt eine Katze gross
 STAUB = {f: [ball('staub', .14, (0, 0, -9), effekte.durchsichtig('staub', 'f3ead9', .6, .9), None) for _ in range(6)] for f in CAST.values() if f in KOMMT or any(x[2] is f and x[3] in ('run', 'panic') for x in PLAN)}
 def stauben(st, T):
     for f, L in STAUB.items():
@@ -212,6 +212,8 @@ def scharf(p, s, stark=True):                                    # Kantenlicht v
 def art_von(b, u=1.0):
     sb = SC['beats'][b['beat']]; spec = sb.get('shot') or (f"close:{b['say']}" if b['say'] in CAST else 'wide')
     if b['beat'] in SEE and b['say'] == 'narrator' and not sb.get('hand') and not sb.get('auf') and u * (b['cut_end'] - b['cut']) < min(1.1, .4 * (b['cut_end'] - b['cut'])) and (SI or b['beat']): spec = 'see:' + SEE[b['beat']]   # erst das Ding, dann die Reaktion
+    tut = [k for k in sb.get('act', {}) if k in CAST]; dauer = b['cut_end'] - b['cut']
+    if sb.get('shot', '').startswith('see:') and tut and u * dauer > max(1.2, .5 * dauer): spec = 'medium:' + tut[0]          # und danach, wer darauf reagiert
     kind, _, who = spec.partition(':'); return kind, [w.strip() for w in who.split(',') if w.strip()]
 def anker(f, st):                                                  # ruhiger Punkt am Kopf: die Kamera huepft nicht mit
     h = head(f); o = f.root.location; q = st[f]
@@ -235,14 +237,14 @@ def einstellung(b, st, u, phi, nah=1.0):
     if o and kind in ('close', 'medium', 'low', 'ots'):
         s = f.size * st[f]['m']; hp = anker(f, st) if (o - f.root.location).xy.length < .01 else Vector((o.x, o.y, kopfhoehe(f, st))); boden = st[f]['fly'] * f.size; H = max(.4, hp.z + .6 * f.hs * s - boden); mehr = .3 * H if st[f]['freeze'] is not None or st[f]['mute'] is not None or _traegt('auf', f, T_)[1] else 0
         if st[f]['ghost'] and kind != 'low': tg = Vector((o.x, o.y, .35 * s + boden)); return tg + d * 3.6 * s * ruck * nah + Vector((0, 0, .6 * s)), tg, 32, tg, [f]
-        if st[f]['ball']: tg = Vector((o.x, o.y, max(.4 * s, hp.z))); return tg + d * 3.8 * s * ruck * nah + Vector((0, 0, .5 * s)), tg, 32, hp, [f]
+        if st[f]['ball']: tg = Vector((o.x, o.y, max(.4 * s, hp.z))); return tg + d * 4.9 * s * ruck * nah + Vector((0, 0, .5 * s)), tg, 32, hp, [f]
         if st[f]['fall'] > .5: return hp + Vector((.6 * sin(phi), -4.4 * ruck * nah, 1.3)) * s, hp + Vector((-.5 * f.seite * s, 0, 0)), 30, hp, [f]
         if kind == 'ots' and len(who) > 1 and who[1] in CAST:       # ueber die Schulter von who[1] auf who[0]
             g = CAST[who[1]]; hg = anker(g, st); v = (hg - hp); v.z = 0; v = v.normalized(); q = Vector((-v.y, v.x, 0)); q = q if q.y < 0 else -q; sg = g.size * st[g]['m']
             return innen(hg + v * 2.9 * sg * ruck * nah + q * (.8 + .9 * abs(phi)) * sg + Vector((0, 0, max(.5, min(1.35, .5 + .9 * (s - sg))) * sg))), hp.lerp(hg, .3), 30, hp, [f, g]
         if kind == 'close': return innen(hp + d * 3.75 * s * ruck * nah * (1 - .07 * u) + Vector((0, 0, .12 * s))), hp + Vector((0, 0, -.16 * s)), 32, hp, [f]
-        if kind == 'medium': tg = Vector((hp.x, hp.y, boden + .52 * H)); return innen(tg + d * (1.32 * H + .5 + mehr) * ruck * nah * (1 - .06 * u) + Vector((0, 0, .12 * H))), tg, 30, hp, [f]
-        o0 = Vector((hp.x, hp.y, boden * .25)); return innen(o0 + d * (max(1.3, 1.08 * H) + .75 * boden) * ruck * nah * (1 - .05 * u) + Vector((0, 0, .24 * min(2.4, H)))), Vector((hp.x, hp.y, boden + (.72 if boden < .3 else .5) * H)), 20, hp, [f]
+        if kind == 'medium': tg = Vector((hp.x, hp.y, boden + .52 * H)); return innen(tg + d * (1.32 * H + min(.5, .4 * H) + mehr) * ruck * nah * (1 - .06 * u) + Vector((0, 0, .12 * H))), tg, 30, hp, [f]
+        o0 = Vector((hp.x, hp.y, boden * .25)); return innen(o0 + d * (max(.75, 1.08 * H) + .75 * boden) * ruck * nah * (1 - .05 * u) + Vector((0, 0, .24 * min(2.4, H)))), Vector((hp.x, hp.y, boden + (.72 if boden < .3 else .5) * H)), 20, hp, [f]
     fs = [CAST[k] for k in who if k in CAST and da(CAST[k], st, b)] if kind == 'two' else []
     fs = fs or [f for f in CAST.values() if da(f, st, b)] or [f for f in CROWD if sichtbar(f, st)] or ALL
     m = lambda f: f.size * st[f]['m']; quer = Vector((cos(phi), sin(phi), 0)); P_ = [(da(f, st, b) or f.root.location, (1.3 if st[f]['freeze'] is not None else 1.0) * m(f)) for f in fs]
@@ -256,7 +258,7 @@ def im_bild(p, pos, tgt, lens):                                    # Bildkoordin
     return (v.dot(x) / t * lens / 18 * 16 / 9, v.dot(y) / t * lens / 18) if t > .05 else None
 def kugeln(f, st):
     s = f.root.scale.x; q = st[f]; M = f.hip.matrix_world; L = [(head(f), .62 * f.hs * s, 'kopf')] + [(f.head.matrix_world @ Vector((0, 0, 1.08)), .5 * f.hs * s, 'haar')] * (f.top > 1.3)
-    if q['ball']: return L
+    if q['ball']: return [(head(f), .85 * f.hs * s, 'kopf')]            # mit Schirmmuetze
     if q['ghost']: return []
     if q['freeze'] is not None: return L + [(f.root.location + Vector((x * s, 0, z * s)), .85 * s, 'eis') for x in (-.6, .6) for z in (.8, 1.9, 3.0)]
     return L + [(M @ Vector((x, 0, z)), .48 * s, 'rumpf') for x in (-.3, .3) for z in (.3, .95)] + [(h.matrix_world.translation, .3 * s, 'hand') for h in f.hand] + [(f.root.location + Vector((0, 0, .6 * s)), .5 * s, 'bein')]
@@ -289,7 +291,7 @@ def waehlen():
     for b in BEATS:
         if os.environ.get('BEAT') and str(b['beat']) not in os.environ['BEAT'].split(','): continue
         proben = []
-        for u in (.12, .5, .8, .95):
+        for u in (.12, .3, .5, .65, .8, .95):
             T = T_ = lerp(b['cut'], b['cut_end'], u); _, st = pose(T); K = {f: kugeln(f, st) for f in ALL if sichtbar(f, st)}; G = {}
             for f in CAST.values():
                 if sichtbar(f, st) and not st[f]['ghost'] and f not in CROWD:
@@ -303,7 +305,7 @@ def shot(b, st, u):
     global T_; T_ = b['cut'] + u * max(.01, b['cut_end'] - b['cut']); CAM.data.dof.use_dof = False; RIM.data.energy = 0; kind, who = art_von(b, u); phi, nah, fort = WAHL[b['beat']]
     if kind == 'see' and who and who[0] in PROPS:
         d = PROPS[who[0]]; c = d.root.location; h = d.h; tg = Vector((c.x, c.y, h * .45))
-        off = Vector(((-.45 if INFO['indoor'] else .5) * (1 if c.x >= 0 else -1) + .1 * (1 if phi > 0 else -1), -1, 0)).normalized() * (1.2 * h + 2.2) * (1 - .06 * u)
+        off = Vector(((-.45 if INFO['indoor'] else .5) * (1 if c.x >= 0 else -1) + .1 * (1 if phi > 0 else -1), -1, 0)).normalized() * (1.2 * h + 2.2) * (1 - .2 * u)
         cam = tg + off + Vector((0, 0, .3 * h + .4)); aim(cam, tg, 22)
         for f in ALL:                                           # wer zwischen Kamera und Ding steht, wird kurz ausgeblendet
             q = f.root.location - c; t = q.dot(off) / off.length_squared
