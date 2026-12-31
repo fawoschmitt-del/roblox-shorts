@@ -35,15 +35,22 @@ Szene-Felder: `size` überschreibt Größen in dieser Szene (`{"chad": 0.35, "cr
 
 ## Felder
 - **say**: `narrator` oder ein Schlüssel aus `cast`. Spricht eine Figur, bewegt sich ihr Mund automatisch, alle anderen schauen sie an.
-- **shot** (Kamera): `wide` (alle), `two:a,b`, `medium:a` (ganze Figur), `close:a` (Gesicht), `low:a` (von unten, wirkt groß), `top` (von oben). Ohne Angabe: spricht eine Figur → `close`, sonst `wide`. Abwechseln! Jeder Beat ist ein eigener Schnitt.
+- **shot** (Kamera): `wide` (alle), `two:a,b`, `medium:a` (ganze Figur), `close:a` (Gesicht), `low:a` (von unten, wirkt groß), `top` (von oben), `ots:a,b` (über die Schulter von b auf a, gut für Gespräche). Den genauen Winkel sucht `engine/film.py` selbst, so dass alle Gesichter frei sind. Ohne Angabe: spricht eine Figur → `close`, sonst `wide`. Abwechseln! Jeder Beat ist ein eigener Schnitt.
 - **Dinge sichtbar machen:** Was im Text vorkommt (Kuh, Pizza, Leiter, Hai, Drachen ...), wird automatisch neben die Bühne gestellt. Beim ersten Nennen zeigt die Kamera zuerst das Ding und danach die Reaktion. Bis zu 4 Dinge pro Szene. Von Figuren gehaltene Dinge (`hold`) und Vergleiche ("like a statue") zählen nicht. Selbst festlegen geht mit `"props": ["cow", "kite"]` an der Szene oder mit `"shot": "see:cow"` am Beat. Die erlaubten Namen stehen in `engine/dinge.py` unter `DINGE`. `cloud/pruefen.py` zeigt pro Szene, was erkannt wurde.
 - **act**: Aktionen während des Satzes. `crowd` = alle Statisten.
 - **then**: Aktionen direkt nach dem Satz (mit kurzer Pause, gut für Pointen: Lügner wächst, alle erschrecken).
 - **hold**: zusätzliche Pause in Sekunden nach dem Beat.
 - **sfx**: Geräusche am Beat-Anfang: `pop grow shrink boing hit crash glass ding click whoosh magic error bell coin drop creak laser zap door`. `grow`, `shrink`, `jump`, `fall` machen ihr Geräusch automatisch.
 
+## Wann und mit wem: `aktion:ziel@wann`
+- `@wort` = genau bei diesem Wort des Satzes (klein, ohne Satzzeichen), `@now#2` = beim zweiten „now“, `@1.2` = Sekunden nach Satzbeginn. Ohne Angabe: ab Satzbeginn. Mehrere nacheinander: `"max": "shrug laugh@inside"`.
+- `:ziel` = eine andere Figur der Szene: `point:max@you`, `push:max`, `tap:max`, `hug:nina`, `give:max`, `put:max`, `to:max`.
+- **hand** (Ding in der Hand): `"hand": {"mom": "coat@coats"}`, loslassen mit `"@good"` oder `""`. **auf** (fällt auf den Kopf oder den Eisblock): `"auf": {"max": "bird@pigeon"}`. Erlaubt ist jedes Ding aus `DINGE`. Beides gilt bis Szenenende.
+- **Regel: Was gesagt wird, sieht man beim gleichen Wort.** Pro Satz 1–2 Aktionen, jede Szene mindestens eine Berührung oder ein Ding in der Hand, erstes Bild mitten in der Bewegung.
+
 ## Aktionen
-Kurz (nur während des Beats): `idle talk jump cheer panic shock sad angry point wave look_up laugh dance think eat cry scared spin nod shake`
+Kurz (nur während des Beats): `idle talk jump cheer panic shock sad angry point wave look_up laugh dance think eat cry scared spin nod shake shrug hips crossed clap brag carry`
+Gehen: `enter` (kommt herein), `exit`, `to:figur`, `back`, `away`. Anfassen: `push tap hug give put point` (mit Ziel)
 Bleibend (gelten bis Szenenende): `grow` (+Beine), `shrink`, `walk` / `run` (läuft nach vorne), `fall` (liegt), `hide`, `show`, `turn` (dreht sich um), `big` (Figur x1.6), `small` (x0.6)
 
 ## Orte (`place`)
@@ -52,6 +59,7 @@ Bleibend (gelten bis Szenenende): `grow` (+Beine), `shrink`, `walk` / `run` (lä
 `pos`: `front` (Standard), `back` (hinten, für Riesen), `left`, `right`.
 
 ## Aussehen (`look`)
+- **Grün trägt nur Max. In einer Szene haben nie zwei Figuren die gleiche Hemdfarbe** (`cloud/pruefen.py` prüft das). Mama ist lila.
 - Farben: Hex (`"e8323c"`) oder Name: `yellow white black red blue green pink purple orange grey brown teal gold tan darkpurple beige navy`; Haut: `yellow light tan brown dark`.
 - **style** (Haare/Kopf): `messy slab bun cap long tophat bald crown`
 - **extras**: `hood glasses sash cape apron mustache crown`
@@ -79,7 +87,7 @@ Nicht nur erzählen, sondern ZEIGEN. Alle bleiben bis Szenenende oder bis zur Ge
 `fly`/`land` (schwebt, jedes `fly` etwa 1 m höher), `sleep`/`wake` (kippt um, Zzz, Schnarchblase), `freeze`/`melt` (Eisblock), `ball`/`unball` (Basketball mit Gesicht),
 `baby`/`unbaby` (klein, Schnuller, Lätzchen, Windel), `old`/`young` (Bart, graue Haare, Stock), `mute`/`unmute` (Stumm-Zeichen und Klebeband), `ghost`/`unghost` (nur noch die Schuhe sichtbar), `confetti` (platzt in Konfetti, `show` holt zurück).
 Kurz: `slip` (rutscht aus, Sterne), `snore`, `wobble`, `flap` (rudert mit den Armen), `facepalm`. Mehrere zugleich: `"max": "run panic"`.
-Automatisch: Schweißtropfen bei `panic`/`scared`, Dampf bei `angry`, Tränen bei `cry`/`laugh`, Ausrufezeichen bei `shock`, Wackelkamera bei `crash`/`hit`.
+Automatisch: Schweißtropfen bei `panic`/`scared`, Dampf bei `angry`, Tränen bei `cry`, Schritte bei `enter`/`exit`/`to`, Eissplitter bei `melt`, Ausrufezeichen bei `shock`, Wackelkamera bei `crash`/`hit`.
 
 ## Gute Geschichten
 - **Erstes Bild = der Gag läuft schon.** Erster Satz höchstens 12 Wörter und von Max, z. B. „This basketball is my friend Jake.“ Die Regel kommt erst im zweiten Satz.

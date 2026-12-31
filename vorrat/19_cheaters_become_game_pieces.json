@@ -179,7 +179,7 @@
      "text": "He rolled a nine. I have never traveled so violently.",
      "shot": "medium:max",
      "act": {
-      "max": "fly spin"
+      "max": "fly panic"
      },
      "then": {
       "max": "land"
@@ -244,7 +244,10 @@
     {
      "say": "narrator",
      "text": "The cat licked its lips. It did not care about family.",
-     "shot": "see:cat"
+     "shot": "see:cat",
+     "act": {
+      "max": "scared"
+     }
     },
     {
      "say": "sis",
@@ -265,14 +268,17 @@
     {
      "say": "narrator",
      "text": "The cat sat down. On me.",
-     "shot": "top",
+     "shot": "medium:max",
      "act": {
       "max": "panic",
       "sis": "shock"
      },
      "sfx": [
       "hit"
-     ]
+     ],
+     "auf": {
+      "max": "cat@sat"
+     }
     }
    ]
   },

@@ -277,6 +277,17 @@ def salat(p):
     for k in range(7): ball('sb', .17, (.28 * cos(k * .9), .28 * sin(k * .9), .44 + .05 * (k % 3)), m('salat' + str(k % 2), ('7ed957', '4caf50')[k % 2], .8), p, (1.2, 1, .6), low=True)
     for k in range(3): ball('st', .09, (.2 * cos(k * 2.1), .2 * sin(k * 2.1) - .1, .6), m('tomate', 'ff3b30', .35), p)
     return .7, False
+def packung(p, x, z, k):
+    c = m('pack' + str(k % 3), ('ff5a36', '3f7bff', 'ffc928')[k % 3], .5); box('pk', (.5, .22, .7), (x, 0, z), c, p, .02); box('pb', (.4, .02, .22), (x, -.115, z + .15), m('teller', 'ffffff', .3), p, 0); ball('pf', .1, (x, -.12, z - .14), m('flocke', 'e0a244', .7), p, (1, .3, 1), low=True)
+def turm(p):
+    k = 0
+    for reihe, n in enumerate((4, 3, 2, 1)):
+        for i in range(n): packung(p, (i - (n - 1) / 2) * .54, .36 + reihe * .72, k); k += 1
+    return 2.9, False
+def schild(p):
+    g = m('warn', 'ffd21f', .4)
+    for sy in (-1, 1): box('ws', (.6, .05, 1.2), (0, sy * .2, .58), g, p, .02, (sy * .3, 0, 0))
+    box('wx', (.36, .03, .08), (0, -.24, .75), BLACK, p, 0, (-.3, .6, 0)); box('wy', (.36, .03, .08), (0, -.3, .5), BLACK, p, 0, (-.3, -.6, 0)); return 1.25, False
 def waffeln(p):
     zyl('wt', .55, .05, (0, 0, .03), m('teller', 'ffffff', .3), p, 24)
     for k in range(3):
@@ -303,6 +314,7 @@ DINGE = dict(
     snowman=(schneemann, r'snow ?m[ae]n'), robot=(roboter, r'robots?'), guitar=(gitarre, r'guitars?'), drum=(trommel, r'drums?'),
     rocket=(rakete, r'rockets?'), coat=(mantel, r'coats?|jacket'), dishes=(geschirr, r'dish(es)?|plates?'), trashbag=(sack, r'trash ?bags?'),
     can=(dose, NIE), note=(zettel, NIE), net=(netz, NIE), helmet=(helm, NIE), melon=(melone, NIE), jar=(glas, NIE), soup=(suppe, NIE), salad=(salat, NIE), waffles=(waffeln, NIE),
+    cereal=(turm, r'cereal( tower)?'), sign=(schild, r'floor sign'),
     ball=(ball_, r'balls?|basketballs?'),
 )
 OHNE = dict(tree={'klasse', 'flur', 'zimmer', 'kueche', 'laden'}, car={'klasse', 'flur', 'zimmer', 'kueche', 'laden', 'strasse'},
