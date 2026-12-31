@@ -1,5 +1,5 @@
 name: Animations-Test (postet nichts)
-on: { push: { branches: [test-animation] } }
+on: { push: { branches: [test-animation-2] } }
 permissions: { contents: read, actions: read }
 jobs:
   bilder:
@@ -11,7 +11,7 @@ jobs:
         with: { path: ~/blender, key: blender-5.3.1 }
       - run: bash cloud/blender.sh
       - uses: actions/download-artifact@v4
-        with: { name: arbeit, path: arbeit, run-id: 52469873155, github-token: '${{ github.token }}' }
+        with: { name: arbeit, path: arbeit, run-id: 52915067124, github-token: '${{ github.token }}' }
       - run: |
           cp test_story.json arbeit/story.json
           for i in 0 1 2 3; do bash cloud/b.sh engine/film.py -- arbeit $i anim ${{ matrix.teil }} 20; done
@@ -26,7 +26,7 @@ jobs:
         with: { path: ~/blender, key: blender-5.3.1 }
       - run: bash cloud/blender.sh
       - uses: actions/download-artifact@v4
-        with: { name: arbeit, path: arbeit, run-id: 52469873155, github-token: '${{ github.token }}' }
+        with: { name: arbeit, path: arbeit, run-id: 52915067124, github-token: '${{ github.token }}' }
       - uses: actions/download-artifact@v4
         with: { pattern: 'bilder-*', path: arbeit/frames, merge-multiple: true }
       - run: cp test_story.json arbeit/story.json; bash cloud/b.sh schnitt.py -- arbeit

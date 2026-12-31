@@ -1,6 +1,6 @@
 {
- "title": "Saying Later Freezes You",
- "description": "Say later and you freeze for an hour. How often would you be frozen today?",
+ "title": "Cheaters Become Game Pieces",
+ "description": "Cheat at a board game and you become a game piece. Who cheats the most in your family?",
  "hashtags": [
   "#roblox",
   "#robloxstory",
@@ -34,34 +34,34 @@
     ]
    }
   },
-  "mom": {
-   "name": "Mom",
-   "voice": "af_heart",
+  "sis": {
+   "name": "Sophie",
+   "voice": "af_bella",
    "speed": 1.1,
+   "pitch": 1.22,
    "look": {
-    "skin": "light",
-    "shirt": "purple",
-    "pants": "navy",
-    "shoes": "brown",
+    "skin": "yellow",
+    "shirt": "pink",
+    "pants": "purple",
+    "shoes": "white",
     "hair": "brown",
     "style": "bun",
-    "scale": 1.0,
-    "extras": [
-     "apron"
-    ]
+    "scale": 0.5,
+    "head": 1.2,
+    "face": "smile"
    }
   },
-  "teacher": {
-   "name": "Mr. Hill",
-   "voice": "bm_george",
+  "dad": {
+   "name": "Dad",
+   "voice": "am_michael",
    "speed": 1.1,
    "look": {
-    "skin": "dark",
-    "shirt": "white",
-    "pants": "brown",
-    "shoes": "black",
+    "skin": "yellow",
+    "shirt": "grey",
+    "pants": "navy",
+    "shoes": "brown",
     "hair": "black",
-    "style": "bald",
+    "style": "slab",
     "scale": 1.0,
     "extras": [
      "glasses"
@@ -72,225 +72,63 @@
  "scenes": [
   {
    "place": "zimmer",
-   "time": "tag",
-   "mood": "frech",
-   "cast": [
-    "max",
-    "mom"
-   ],
-   "extras": 0,
-   "start": {
-    "max": "freeze"
-   },
-   "beats": [
-    {
-     "say": "narrator",
-     "text": "This is me. I said one word to my mom. One.",
-     "shot": "two:max,mom",
-     "act": {
-      "mom": "enter tap:max@word laugh@one"
-     },
-     "hand": {
-      "mom": "coat"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "In this house, if you say later, you freeze. For a whole hour.",
-     "shot": "wide",
-     "act": {
-      "mom": "point:max@you laugh@freeze"
-     }
-    },
-    {
-     "say": "mom",
-     "text": "I hang my coats on him. He is very good at it.",
-     "shot": "two:max,mom",
-     "act": {
-      "mom": "put:max@coats brag@very"
-     },
-     "hand": {
-      "mom": "@on"
-     },
-     "auf": {
-      "max": "coat@on"
-     }
-    },
-    {
-     "say": "max",
-     "text": "I have rights, Mom!",
-     "shot": "close:max",
-     "sfx": [
-      "glass"
-     ],
-     "act": {
-      "max": "melt angry"
-     },
-     "auf": {
-      "max": ""
-     }
-    },
-    {
-     "say": "mom",
-     "text": "Clean your room, sweetie.",
-     "shot": "ots:mom,max",
-     "act": {
-      "mom": "hips point:max@room"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Sure. Later.",
-     "shot": "medium:max",
-     "sfx": [
-      "glass"
-     ],
-     "act": {
-      "max": "shrug wave@later"
-     },
-     "then": {
-      "max": "freeze",
-      "mom": "facepalm"
-     }
-    }
-   ]
-  },
-  {
-   "place": "klasse",
-   "time": "tag",
-   "mood": "frech",
-   "cast": [
-    "max",
-    "teacher"
-   ],
-   "extras": 5,
-   "beats": [
-    {
-     "say": "teacher",
-     "text": "Max, what is seven times eight?",
-     "shot": "low:teacher",
-     "act": {
-      "teacher": "hips point:max@seven"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Can I tell you later?",
-     "shot": "close:max",
-     "sfx": [
-      "glass"
-     ],
-     "act": {
-      "max": "think"
-     },
-     "then": {
-      "max": "freeze",
-      "crowd": "laugh"
-     }
-    },
-    {
-     "say": "teacher",
-     "text": "Fifty six. He is as cold as his grades.",
-     "shot": "two:teacher,max",
-     "act": {
-      "teacher": "shrug tap:max@cold",
-      "crowd": "laugh@cold"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "They put me next to the window. A pigeon moved in.",
-     "shot": "two:max,teacher",
-     "act": {
-      "teacher": "push:max",
-      "crowd": "laugh"
-     },
-     "auf": {
-      "max": "bird@pigeon"
-     }
-    },
-    {
-     "say": "narrator",
-     "text": "I was a snowman with homework.",
-     "shot": "medium:max",
-     "act": {
-      "crowd": "laugh"
-     },
-     "hand": {
-      "max": "books@homework"
-     }
-    }
-   ]
-  },
-  {
-   "place": "flur",
-   "time": "tag",
+   "time": "abend",
    "mood": "chaos",
    "cast": [
     "max",
-    "teacher"
+    "sis"
    ],
-   "extras": 4,
+   "extras": 0,
+   "size": {
+    "max": 0.22
+   },
+   "props": [
+    "boardgame",
+    "dice"
+   ],
    "beats": [
     {
      "say": "max",
-     "text": "I froze nine times today. I can't feel my hair.",
-     "shot": "close:max",
+     "text": "My sister wants to roll the dice on my head!",
+     "shot": "low:max",
      "act": {
-      "max": "cry"
-     }
-    },
-    {
-     "say": "teacher",
-     "text": "Then just say now instead of later.",
-     "shot": "ots:teacher,max",
-     "act": {
-      "teacher": "shrug nod@now"
-     }
-    },
-    {
-     "say": "max",
-     "text": "That's it? That's the whole trick?",
-     "shot": "close:max",
-     "act": {
-      "max": "shock"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Now! Now! Now!",
-     "shot": "medium:max",
-     "act": {
-      "max": "jump"
+      "max": "panic"
      }
     },
     {
      "say": "narrator",
-     "text": "Nothing froze. I was unstoppable.",
+     "text": "In this house, if you cheat at a board game, you become a game piece.",
      "shot": "wide",
-     "sfx": [
-      "ding"
-     ],
      "act": {
-      "max": "dance",
-      "crowd": "cheer",
-      "teacher": "clap"
+      "max": "panic",
+      "sis": "laugh"
+     },
+     "hand": {
+      "sis": "dice"
      }
     },
     {
-     "say": "teacher",
-     "text": "Great. Then show me your homework.",
-     "shot": "close:teacher",
+     "say": "sis",
+     "text": "You rolled a two. You moved six. I can count, Max.",
+     "shot": "close:sis",
      "act": {
-      "teacher": "clap point:max@show"
+      "sis": "hips point:max@moved"
      }
     },
     {
      "say": "max",
-     "text": "Now is such a strong word.",
-     "shot": "close:max",
+     "text": "It was windy!",
+     "shot": "low:max",
      "act": {
-      "max": "wobble shrug@strong"
+      "max": "wobble shrug@windy"
+     }
+    },
+    {
+     "say": "sis",
+     "text": "We are inside.",
+     "shot": "close:sis",
+     "act": {
+      "sis": "crossed laugh@inside"
      }
     }
    ]
@@ -298,97 +136,245 @@
   {
    "place": "zimmer",
    "time": "abend",
-   "mood": "froh",
+   "mood": "chaos",
    "cast": [
     "max",
-    "mom"
+    "sis",
+    "dad"
    ],
    "extras": 0,
+   "size": {
+    "max": 0.22
+   },
+   "props": [
+    "boardgame"
+   ],
+   "beats": [
+    {
+     "say": "dad",
+     "text": "Oh nice! A tiny green guy. I'll be this one.",
+     "shot": "medium:dad",
+     "act": {
+      "dad": "enter clap@nice point:max@one"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Dad! It's me! Your son!",
+     "shot": "low:max",
+     "act": {
+      "max": "panic jump@me"
+     }
+    },
+    {
+     "say": "dad",
+     "text": "Wow. It even makes sounds.",
+     "shot": "close:dad",
+     "act": {
+      "dad": "shock clap@sounds"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "He rolled a nine. I have never traveled so violently.",
+     "shot": "medium:max",
+     "act": {
+      "max": "fly panic"
+     },
+     "then": {
+      "max": "land"
+     },
+     "sfx": [
+      "whoosh"
+     ]
+    },
+    {
+     "say": "sis",
+     "text": "Dad, stop! That's Max! He cheated!",
+     "shot": "close:sis",
+     "act": {
+      "sis": "panic point:max@max"
+     }
+    },
+    {
+     "say": "dad",
+     "text": "Okay. But he still owes me rent.",
+     "shot": "close:dad",
+     "act": {
+      "dad": "nod shrug@owes"
+     }
+    }
+   ]
+  },
+  {
+   "place": "zimmer",
+   "time": "nacht",
+   "mood": "spannung",
+   "cast": [
+    "max",
+    "sis"
+   ],
+   "extras": 0,
+   "size": {
+    "max": 0.22
+   },
+   "props": [
+    "cat"
+   ],
    "beats": [
     {
      "say": "narrator",
-     "text": "From that day on, I said now to everything. Dishes? Now. Trash? Now.",
-     "shot": "medium:max",
-     "sfx": [
-      "whoosh"
-     ],
+     "text": "Then the cat came.",
+     "shot": "see:cat",
      "act": {
-      "max": "dance carry@dishes"
+      "max": "scared"
      },
-     "hand": {
-      "max": "dishes@dishes"
+     "sfx": [
+      "creak"
+     ]
+    },
+    {
+     "say": "max",
+     "text": "Nice kitty. I am not a snack. I am family.",
+     "shot": "low:max",
+     "act": {
+      "max": "scared"
      }
     },
     {
      "say": "narrator",
-     "text": "Dessert? Super now.",
+     "text": "The cat licked its lips. It did not care about family.",
+     "shot": "see:cat",
+     "act": {
+      "max": "scared"
+     }
+    },
+    {
+     "say": "sis",
+     "text": "Just admit that you cheated! Then you grow back!",
+     "shot": "close:sis",
+     "act": {
+      "sis": "hips point:max@cheated"
+     }
+    },
+    {
+     "say": "max",
+     "text": "Never! A champion never gives up!",
+     "shot": "low:max",
+     "act": {
+      "max": "angry brag@champion"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "The cat sat down. On me.",
+     "shot": "medium:max",
+     "act": {
+      "max": "panic",
+      "sis": "shock"
+     },
+     "sfx": [
+      "hit"
+     ],
+     "auf": {
+      "max": "cat@sat"
+     }
+    }
+   ]
+  },
+  {
+   "place": "zimmer",
+   "time": "nacht",
+   "mood": "froh",
+   "cast": [
+    "max",
+    "sis"
+   ],
+   "extras": 0,
+   "size": {
+    "max": 0.22
+   },
+   "beats": [
+    {
+     "say": "max",
+     "text": "Okay! I cheated! And last week! And at your birthday!",
+     "shot": "low:max",
+     "act": {
+      "max": "cry"
+     }
+    },
+    {
+     "say": "narrator",
+     "text": "And poof. I was back.",
+     "shot": "wide",
+     "act": {
+      "max": "big big cheer",
+      "sis": "cheer"
+     },
+     "sfx": [
+      "magic"
+     ]
+    },
+    {
+     "say": "sis",
+     "text": "Wait. My birthday?",
+     "shot": "close:sis",
+     "act": {
+      "sis": "shock hips@my"
+     }
+    },
+    {
+     "say": "max",
+     "text": "That part was private.",
      "shot": "close:max",
      "act": {
-      "max": "eat"
-     },
-     "hand": {
-      "max": "icecream"
+      "max": "wobble"
      }
     },
     {
-     "say": "mom",
-     "text": "Who are you, and where is my son?",
-     "shot": "ots:mom,max",
+     "say": "sis",
+     "text": "Rematch! Look, I rolled a six! I win!",
+     "shot": "medium:sis",
      "act": {
-      "mom": "shock hips@where"
+      "sis": "cheer"
+     },
+     "hand": {
+      "sis": "dice"
      }
     },
     {
      "say": "max",
-     "text": "Mom, can we go to the park? You promised!",
-     "shot": "two:max,mom",
+     "text": "Sophie. That is a two.",
+     "shot": "close:max",
      "act": {
-      "max": "to:mom jump@can point:mom@you"
-     },
-     "hand": {
-      "max": ""
-     }
-    },
-    {
-     "say": "mom",
-     "text": "Of course, honey. Later.",
-     "shot": "medium:mom",
-     "sfx": [
-      "glass"
-     ],
-     "act": {
-      "mom": "nod wave@later"
+      "max": "think crossed@two"
      },
      "then": {
-      "mom": "freeze",
-      "max": "shock"
+      "sis": "small"
+     },
+     "sfx": [
+      "magic"
+     ]
+    },
+    {
+     "say": "sis",
+     "text": "It was windy!",
+     "shot": "low:sis",
+     "act": {
+      "sis": "panic"
      }
     },
     {
      "say": "max",
-     "text": "Mom?",
-     "shot": "two:max,mom",
+     "text": "Dad! I found you a new one!",
+     "shot": "close:max",
      "act": {
-      "max": "tap:mom"
-     }
-    },
-    {
-     "say": "max",
-     "text": "Wow. She really is good at holding coats.",
-     "shot": "two:max,mom",
-     "act": {
-      "max": "to:mom shrug@she put:mom@is laugh@holding"
-     },
-     "hand": {
-      "max": "coat@she @good"
-     },
-     "auf": {
-      "mom": "coat@good"
+      "max": "cheer@dad laugh@new"
      }
     }
    ]
   }
  ],
- "hook": "I SAID ONE WORD",
- "id": "2026-12-29_saying_later_freezes_you"
+ "hook": "SHE ROLLED A SIX...",
+ "id": "2026-12-31_cheaters_become_game_pieces"
 }
