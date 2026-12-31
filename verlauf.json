@@ -18,5 +18,6 @@
   {"datum": "2026-12-27", "id": "2026-12-27_bad_losers_turn_into_babies", "titel": "Bad Losers Turn Into Babies", "regel": "Sore losers get a diaper. Who in your family would be a baby right now?", "orte": ["court", "park", "strasse"], "hochgeladen": false},
   {"datum": "2026-12-28", "id": "2026-12-28_sharing_snacks_makes_you_fly", "titel": "Sharing Snacks Makes You Fly", "regel": "Share a snack and you take off. What snack would you never share?", "orte": ["klasse", "park", "zimmer"], "hochgeladen": false},
   {"datum": "2026-12-29", "id": "2026-12-29_saying_later_freezes_you", "titel": "Saying Later Freezes You", "regel": "Say later and you freeze for an hour. How often would you be frozen today?", "orte": ["flur", "klasse", "zimmer"], "hochgeladen": false},
-  {"datum": "2026-12-30", "id": "2026-12-30_no_please_no_voice", "titel": "Forget Please, Lose Your Voice", "regel": "Forget to say please and you get muted. Would you still have a voice?", "orte": ["laden", "park", "strasse"], "hochgeladen": false}
+  {"datum": "2026-12-30", "id": "2026-12-30_no_please_no_voice", "titel": "Forget Please, Lose Your Voice", "regel": "Forget to say please and you get muted. Would you still have a voice?", "orte": ["laden", "park", "strasse"], "hochgeladen": false},
+  {"datum": "2026-12-31", "id": "2026-12-31_cheaters_become_game_pieces", "titel": "Cheaters Become Game Pieces", "regel": "Cheat at a board game and you become a game piece. Who cheats the most in your family?", "orte": ["zimmer"], "hochgeladen": false}
 ]
