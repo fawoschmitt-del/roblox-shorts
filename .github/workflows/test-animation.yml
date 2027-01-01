@@ -1,5 +1,5 @@
 name: Animations-Test (postet nichts)
-on: { push: { branches: [test-animation-2] } }
+on: { push: { branches: [test-animation-3] } }
 permissions: { contents: read, actions: read }
 jobs:
   bilder:
