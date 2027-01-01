@@ -67,7 +67,7 @@ for b in BEATS:
     sb = SC['beats'][b['beat']]
     for acts, t0 in ((sb.get('act', {}), b['t'] - .05), (sb.get('then', {}), b['t'] + b['d'] + .05)):
         for who, al in acts.items():
-            for a, z, t in lesen(b, al, t0): PLAN += [(t, b['until'] + .1, f, a, CAST.get(z)) for f in targets(who)]
+            for a, z, t in lesen(b, al, t0): PLAN += [(t - .6 if t == t0 < S0 + .5 and SI == 0 and a not in PERSIST else t, b['until'] + .1, f, a, CAST.get(z)) for f in targets(who)]   # ganz am Anfang schon mitten in der Bewegung
 KOMMT = {}
 for t, e, f, a, z in PLAN:
     if a in GEHEN and f not in KOMMT: KOMMT[f] = t if a == 'enter' else -99
@@ -232,7 +232,7 @@ def einstellung(b, st, u, phi, nah=1.0):
     """Kameraposition, Ziel, Brennweite, Schaerfepunkt, gemeinte Figuren"""
     kind, who = art_von(b, u); t = u * (b['cut_end'] - b['cut']); f = CAST.get(who[0]) if who else None; d = richtung(phi); ruck = 1 + .14 * math.exp(-t * 10)
     for g, a, ua in st['now']:                                     # Schreck: die Kamera springt heran
-        if g is f and a in ('shock', 'panic', 'freeze') and kind != 'wide': ruck *= 1 - .15 * ss(.02, .14, ua)
+        if g is f and a in ('shock', 'panic', 'freeze') and kind != 'wide': ruck *= 1 - (.08 if kind == 'close' else .15) * ss(.02, .14, ua)
     o = f and da(f, st, b)
     if o and kind in ('close', 'medium', 'low', 'ots'):
         s = f.size * st[f]['m']; hp = anker(f, st) if (o - f.root.location).xy.length < .01 else Vector((o.x, o.y, kopfhoehe(f, st))); boden = st[f]['fly'] * f.size; H = max(.4, hp.z + .6 * f.hs * s - boden); mehr = .3 * H if st[f]['freeze'] is not None or st[f]['mute'] is not None or _traegt('auf', f, T_)[1] else 0
@@ -242,14 +242,17 @@ def einstellung(b, st, u, phi, nah=1.0):
         if kind == 'ots' and len(who) > 1 and who[1] in CAST:       # ueber die Schulter von who[1] auf who[0]
             g = CAST[who[1]]; hg = anker(g, st); v = (hg - hp); v.z = 0; v = v.normalized(); q = Vector((-v.y, v.x, 0)); q = q if q.y < 0 else -q; sg = g.size * st[g]['m']
             return innen(hg + v * 2.9 * sg * ruck * nah + q * (.8 + .9 * abs(phi)) * sg + Vector((0, 0, max(.5, min(1.35, .5 + .9 * (s - sg))) * sg))), hp.lerp(hg, .3), 30, hp, [f, g]
-        if kind == 'close': return innen(hp + d * 3.75 * s * ruck * nah * (1 - .07 * u) + Vector((0, 0, .12 * s))), hp + Vector((0, 0, -.16 * s)), 32, hp, [f]
+        if kind == 'close':                                         # beim Kopf bleiben, damit das Gesicht nicht aus dem Bild rutscht
+            if (o - f.root.location).xy.length < .01: g_ = f.head.matrix_world @ Vector((0, -.25, .5)); hp = Vector((lerp(hp.x, g_.x, .7), lerp(hp.y, g_.y, .7), hp.z))
+            return innen(hp + d * 3.75 * s * ruck * nah * (1 - .07 * u) + Vector((0, 0, .12 * s))), hp + Vector((0, 0, -.16 * s)), 32, hp, [f]
         if kind == 'medium': tg = Vector((hp.x, hp.y, boden + .52 * H)); return innen(tg + d * (1.32 * H + min(.5, .4 * H) + mehr) * ruck * nah * (1 - .06 * u) + Vector((0, 0, .12 * H))), tg, 30, hp, [f]
         o0 = Vector((hp.x, hp.y, boden * .25)); return innen(o0 + d * (max(.75, 1.08 * H) + .75 * boden) * ruck * nah * (1 - .05 * u) + Vector((0, 0, .24 * min(2.4, H)))), Vector((hp.x, hp.y, boden + (.72 if boden < .3 else .5) * H)), 20, hp, [f]
     fs = [CAST[k] for k in who if k in CAST and da(CAST[k], st, b)] if kind == 'two' else []
     fs = fs or [f for f in CAST.values() if da(f, st, b)] or [f for f in CROWD if sichtbar(f, st)] or ALL
-    m = lambda f: f.size * st[f]['m']; quer = Vector((cos(phi), sin(phi), 0)); P_ = [(da(f, st, b) or f.root.location, (1.3 if st[f]['freeze'] is not None else 1.0) * m(f)) for f in fs]
+    hoch_ = {g for t, e, g, a, z in PLAN if a in ('cheer', 'jump', 'dance') and t < b['cut_end'] and e > b['cut'] + .2}          # wer jubelt, springt und reisst die Arme hoch: mehr Platz
+    m = lambda f: f.size * st[f]['m']; quer = Vector((cos(phi), sin(phi), 0)); P_ = [(da(f, st, b) or f.root.location, (1.3 if st[f]['freeze'] is not None or f in hoch_ else 1.0) * m(f)) for f in fs]
     P_ += [(ort(f, st) + Vector((1.75 * f.seite * f.size, 0, 0)), .75 * f.size) for f in fs if st[f]['fall'] > .9 or any(g is f and a in ('slip', 'fall', 'sleep') and t < b['cut_end'] and e > b['cut'] + .2 for t, e, g, a, z in PLAN)]   # wer umkippt, braucht Platz
-    Hm = max(kopfhoehe(f, st) + .6 * f.hs * m(f) + ((.5 if st[f]['freeze'] is not None else 0) + (.95 if _traegt('auf', f, T_)[1] else 0)) * f.size for f in fs); lo, hi = min(p.dot(quer) - q for p, q in P_), max(p.dot(quer) + q for p, q in P_); w = hi - lo
+    Hm = max(kopfhoehe(f, st) + (.6 * f.hs + .5 * (f in hoch_)) * m(f) + ((.5 if st[f]['freeze'] is not None else 0) + (.95 if _traegt('auf', f, T_)[1] else 0)) * f.size for f in fs); lo, hi = min(p.dot(quer) - q for p, q in P_), max(p.dot(quer) + q for p, q in P_); w = hi - lo
     c = quer * (lo + hi) / 2 + d * (sum(p.dot(d) for p, _ in P_) / len(P_)); vorn = max(p.dot(d) for p, _ in P_) - c.dot(d); c.z = Hm * .47
     if kind == 'top': zc = 4.5 if INFO['indoor'] else max(9, 2.2 * Hm); return Vector((c.x + .3 * sin(phi), c.y - .35 * zc, zc * (1 - .06 * u))), Vector((c.x, c.y, 0)), 16 if INFO['indoor'] else 26, None, fs
     dist = max(min(w, 6.6) / 2 / .36, Hm * .56 / .643 * (1.45 if len(fs) == 1 else 1), 2.2) * nah * ruck * (1 - .05 * u); hoch = min(Hm * .55, 2.4) + .25; return innen(c + d * (dist + vorn + .1) + Vector((0, 0, hoch - c.z))), c, 28, None, fs
@@ -272,7 +275,7 @@ def bewerten(b, proben, phi, nah, vorher):
         for f in fs:
             if f not in G: continue
             for p in G[f]:                                         # Augen und Mund muessen frei und im Bild sein
-                q = im_bild(p, pos, tgt, lens); kost += (1.2 if not q or abs(q[0]) > .93 or abs(q[1]) > .95 else 0) / len(proben)
+                q = im_bild(p, pos, tgt, lens); kost += (1.2 if not q or abs(q[0]) > .8 or abs(q[1]) > .95 else 0) / len(proben)
                 for g, L in K.items():
                     if any(verdeckt(pos, c, r, p) for c, r, n in L if g is not f or n == 'hand'): kost += (1.0 if g is f else 1.6) / len(proben); g is f or g in fs or fort.__setitem__(g, 1)
             v = pos - f.head.matrix_world.translation; ist = math.atan2(v.x, -v.y)          # Gesicht soll zur Kamera zeigen
@@ -305,7 +308,7 @@ def shot(b, st, u):
     global T_; T_ = b['cut'] + u * max(.01, b['cut_end'] - b['cut']); CAM.data.dof.use_dof = False; RIM.data.energy = 0; kind, who = art_von(b, u); phi, nah, fort = WAHL[b['beat']]
     if kind == 'see' and who and who[0] in PROPS:
         d = PROPS[who[0]]; c = d.root.location; h = d.h; tg = Vector((c.x, c.y, h * .45))
-        off = Vector(((-.45 if INFO['indoor'] else .5) * (1 if c.x >= 0 else -1) + .1 * (1 if phi > 0 else -1), -1, 0)).normalized() * (1.2 * h + 2.2) * (1 - .2 * u)
+        off = Vector(((-.45 if INFO['indoor'] else .5) * (1 if c.x >= 0 else -1) + .1 * (1 if phi > 0 else -1), -1, 0)).normalized() * (1.2 * h + (1.5 if d.lebt else 2.2)) * (1 - .2 * u)
         cam = tg + off + Vector((0, 0, .3 * h + .4)); aim(cam, tg, 22)
         for f in ALL:                                           # wer zwischen Kamera und Ding steht, wird kurz ausgeblendet
             q = f.root.location - c; t = q.dot(off) / off.length_squared
