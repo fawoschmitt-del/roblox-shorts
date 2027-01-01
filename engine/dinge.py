@@ -355,4 +355,4 @@ def handding(name, parent, gross):
 
 def wippen(dinge, T):
     for d in dinge.values():
-        if d.lebt: d.root.location.z = d.base.z + abs(sin(T * 2.2 + d.seed)) * .06; d.root.rotation_euler.y = sin(T * 1.3 + d.seed) * .04
+        if d.lebt: d.root.location.z = d.base.z + abs(sin(T * 3.4 + d.seed)) * .1; d.root.rotation_euler.y = sin(T * 3.4 + d.seed) * .09

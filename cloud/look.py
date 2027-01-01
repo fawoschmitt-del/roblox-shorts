@@ -75,7 +75,7 @@ def baue(ST, TL):
         sprung = [w[1] for v, w in zip(b['words'], b['words'][1:]) if satzende(v[0]) and nah and w[1] > a + .8 and e - w[1] > .5][-1:]
         m = bild(sprung[0] - .03) if sprung else e
         J.append(f'R({a:.4f},{y},{s0},{s1},{m - a:.4f},"none");')
-        if sprung: J.append(f'R({m:.4f},{y},{s1 * 1.16:.3f},{s1 * 1.22:.3f},{e - m:.4f},"power1.out"); wackel({m:.4f},{12 if i == 0 else 5});')
+        if sprung: J.append(f'R({m:.4f},{y},{s1 * 1.08:.3f},{s1 * 1.13:.3f},{e - m:.4f},"power1.out"); wackel({m:.4f},{12 if i == 0 else 5});')
         if krach: k = bild(b['t'] - .04); J.append(f'blitz({k:.4f},.55); wackel({k:.4f},16);')
     if ST.get('hook'):
         o, u = aufhaenger(ST['hook']); d = max(2.4, BE[1]['cut']) - .01
