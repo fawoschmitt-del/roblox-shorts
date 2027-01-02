@@ -20,5 +20,6 @@
   {"datum": "2026-12-29", "id": "2026-12-29_saying_later_freezes_you", "titel": "Saying Later Freezes You", "regel": "Say later and you freeze for an hour. How often would you be frozen today?", "orte": ["flur", "klasse", "zimmer"], "hochgeladen": false},
   {"datum": "2026-12-30", "id": "2026-12-30_no_please_no_voice", "titel": "Forget Please, Lose Your Voice", "regel": "Forget to say please and you get muted. Would you still have a voice?", "orte": ["laden", "park", "strasse"], "hochgeladen": false},
   {"datum": "2026-12-31", "id": "2026-12-31_cheaters_become_game_pieces", "titel": "Cheaters Become Game Pieces", "regel": "Cheat at a board game and you become a game piece. Who cheats the most in your family?", "orte": ["zimmer"], "hochgeladen": false},
-  {"datum": "2027-01-01", "id": "2027-01-01_helping_gives_superpowers", "titel": "Helping Gives You Superpowers", "regel": "Every good deed gives you a random superpower. Which one do you hope for?", "orte": ["strasse"], "hochgeladen": false}
+  {"datum": "2027-01-01", "id": "2027-01-01_helping_gives_superpowers", "titel": "Helping Gives You Superpowers", "regel": "Every good deed gives you a random superpower. Which one do you hope for?", "orte": ["strasse"], "hochgeladen": false},
+  {"datum": "2027-01-02", "id": "2027-01-02_telling_secrets_makes_you_invisible", "titel": "Telling Secrets Makes You Invisible", "regel": "Tell a secret and only your shoes stay visible. Could you keep this one?", "orte": ["flur", "klasse", "park"], "hochgeladen": false}
 ]
